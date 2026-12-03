@@ -55,13 +55,12 @@
     const ROLLING_BACKUPS_KEY = 'nabhs_auto_rolling_backups_v1';
 
     const SAVED_FIREBASE_DATABASE = {
-      apiKey: "AIzaSyCMDnvK6nwkZsNCbIMIYJfK3erwoFU4oV4",
-      authDomain: "nabhs-38cbc.firebaseapp.com",
-      projectId: "nabhs-38cbc",
-      storageBucket: "nabhs-38cbc.firebasestorage.app",
-      messagingSenderId: "809930954594",
-      appId: "1:809930954594:web:db9909e85e0b9fc4933e3b",
-      measurementId: "G-KG2GP3SJ5G",
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: "",
       roomId: "nabhs_main_group"
     };
 
@@ -78,9 +77,17 @@
       currentUserId: null,
       activeTab: 'home',
       ledgerHistoryTab: 'all',
+      ledgerAllPage: 1,
+      ledgerSavingPage: 1,
+      ledgerLoanPage: 1,
+      homeActivityPage: 1,
+      pipelineReceiptPage: 1,
+      ledgerMemberView: 'grid',
       communityFilter: 'all',
+      communityPostsLimit: 10,
       payLoanSubTab: 'receipt',
       adminSubTab: 'approvals',
+      adminMemberView: 'list',
       adminInspectMemberId: 'm1',
       currentBsYear: 2083,
       currentBsMonthIndex: 7,
@@ -292,7 +299,6 @@
         storageBucket: String(base.storageBucket || '').trim(),
         messagingSenderId: String(base.messagingSenderId || '').trim(),
         appId: String(base.appId || '').trim(),
-        measurementId: String(base.measurementId || '').trim(),
         roomId: (String(base.roomId || '').trim() || 'nabhs_main_group')
       };
     }
@@ -1214,7 +1220,9 @@
       2081: [31, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 31],
       2082: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
       2083: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
-      2084: [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31]
+      2084: [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31],
+      2085: [31, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 31],
+      2086: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30]
     };
 
     function convertAdDateToBsFormatted(adDateObj) {
@@ -1251,6 +1259,46 @@
       const dd = String(bsDay).padStart(2, '0');
       const mName = BS_MONTHS[bsMonthIdx] || BS_MONTHS[0];
       return `${bsYear}-${mm}-${dd} BS (${mName} ${bsDay})`;
+    }
+
+    function getTodayBsParts() {
+      const now = new Date();
+      const refAd = Date.UTC(2024, 3, 13);
+      const targetAd = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      let diffDays = Math.floor((targetAd - refAd) / 86400000);
+      if (diffDays < 0) return null;
+
+      let bsYear = 2081;
+      let bsMonthIdx = 0;
+      let bsDay = 1;
+
+      while (diffDays > 0 && BS_MONTH_DAYS_BY_YEAR[bsYear]) {
+        const daysInMonth = BS_MONTH_DAYS_BY_YEAR[bsYear][bsMonthIdx];
+        const remInMonth = daysInMonth - bsDay;
+        if (diffDays <= remInMonth) {
+          bsDay += diffDays;
+          diffDays = 0;
+        } else {
+          diffDays -= remInMonth + 1;
+          bsDay = 1;
+          bsMonthIdx += 1;
+          if (bsMonthIdx >= 12) {
+            bsMonthIdx = 0;
+            bsYear += 1;
+          }
+        }
+      }
+
+      if (!BS_MONTH_DAYS_BY_YEAR[bsYear]) return null;
+      return { bsYear, bsMonthIdx, bsDay };
+    }
+
+    function syncTodayBsDate() {
+      const todayBs = getTodayBsParts();
+      if (!todayBs) return;
+      state.currentBsYear = todayBs.bsYear;
+      state.currentBsMonthIndex = todayBs.bsMonthIdx;
+      state.currentBsDay = todayBs.bsDay;
     }
 
     function formatBsTimestamp(rawTs, fallbackBsDate = '') {
@@ -1332,7 +1380,7 @@
             canvas.height = h;
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL('image/jpeg', 0.78));
+            resolve(canvas.toDataURL('image/jpeg', 0.65));
           };
           img.onerror = () => resolve('');
           img.src = ev.target.result;
@@ -2153,24 +2201,58 @@
 
         <!-- Recent Group Ledger Activity -->
         <section class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs space-y-2.5">
-          <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5"><span>🕒</span><span>${t('recentActivityTitle')}</span></h3>
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5"><span>🕒</span><span>${t('recentActivityTitle')}</span></h3>
+            <span class="text-[10px] font-bold text-slate-400">${(state.activityLog || []).length} entries</span>
+          </div>
           ${
             (state.activityLog || []).length === 0
               ? `<p class="text-[11px] text-slate-400">No verified transactions recorded yet.</p>`
-              : state.activityLog
-                  .slice(0, 8)
-                  .map(
-                    (a) => `
-                    <div class="p-3 rounded-2xl bg-slate-50/90 border border-slate-200/60 flex items-center justify-between text-xs">
-                      <div class="min-w-0 pr-2">
-                        <p class="font-bold text-slate-800 truncate">${a.title}</p>
-                        <p class="text-[10px] text-slate-400">${a.actor} · ${formatBsTimestamp(a.timestampNpt)}</p>
-                      </div>
-                      <span class="font-extrabold text-indigo-800 shrink-0">${formatRs(a.amount)}</span>
+              : (() => {
+                  const actList = state.activityLog || [];
+                  const pageSize = 10;
+                  const totalPages = Math.max(1, Math.ceil(actList.length / pageSize));
+                  const currentPage = Math.min(Math.max(1, Number(state.homeActivityPage) || 1), totalPages);
+                  const paged = actList.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+                  return `
+                    <div class="overflow-x-auto rounded-2xl border border-slate-200/80">
+                      <table class="w-full text-left border-collapse text-[11px]">
+                        <thead>
+                          <tr class="bg-slate-100/90 text-slate-600 uppercase text-[9px] font-extrabold tracking-wider border-b border-slate-200">
+                            <th class="py-2 px-2.5 whitespace-nowrap">Date (BS)</th>
+                            <th class="py-2 px-2.5">Transaction Details</th>
+                            <th class="py-2 px-2.5 text-right whitespace-nowrap">Amount</th>
+                          </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 bg-white">
+                          ${paged
+                            .map(
+                              (a) => `
+                              <tr class="hover:bg-slate-50/80 transition">
+                                <td class="py-2 px-2.5 whitespace-nowrap font-semibold text-slate-500 align-top">${formatBsTimestamp(a.timestampNpt).split(' ')[0] || '—'}</td>
+                                <td class="py-2 px-2.5 align-top">
+                                  <p class="font-bold text-slate-900">${a.title}</p>
+                                  <p class="text-[9px] text-slate-400 mt-0.5">${a.category || 'TXN'} · By ${a.actor}</p>
+                                </td>
+                                <td class="py-2 px-2.5 text-right whitespace-nowrap font-extrabold text-indigo-800 align-top">${formatRs(a.amount)}</td>
+                              </tr>
+                            `
+                            )
+                            .join('')}
+                        </tbody>
+                      </table>
                     </div>
-                  `
-                  )
-                  .join('')
+                    ${
+                      actList.length > pageSize
+                        ? `<div class="flex items-center justify-between pt-1 text-[11px]">
+                            <button data-home-act-page="${currentPage - 1}" type="button" ${currentPage <= 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 font-bold text-slate-700">← Prev</button>
+                            <span class="font-bold text-slate-500">Page ${currentPage} of ${totalPages}</span>
+                            <button data-home-act-page="${currentPage + 1}" type="button" ${currentPage >= totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 font-bold text-slate-700">Next →</button>
+                          </div>`
+                        : ''
+                    }
+                  `;
+                })()
           }
         </section>
       `;
@@ -2187,10 +2269,18 @@
         (l) => l.memberId === user.id && l.type === 'EMERGENCY' && l.status === 'DISBURSED' && l.remainingPrincipal > 0
       );
 
-      const sugGenPrin = myGenLoan
-        ? Math.min(myGenLoan.remainingPrincipal, Math.round(myGenLoan.principal / Math.max(1, myGenLoan.installmentsTotal)))
-        : 0;
-      const sugGenInt = myGenLoan ? computeLoanDueInterest(myGenLoan) : 0;
+      const isGenLoanDisbursedThisMonth = Boolean(
+        myGenLoan &&
+          Number(myGenLoan.disbursedBsYear ?? myGenLoan.issuedBsYear) === Number(state.currentBsYear) &&
+          Number(myGenLoan.disbursedBsMonthIndex ?? myGenLoan.issuedBsMonthIndex) === Number(state.currentBsMonthIndex)
+      );
+
+      const sugGenPrin =
+        myGenLoan && !isGenLoanDisbursedThisMonth
+          ? Math.min(myGenLoan.remainingPrincipal, Math.round(myGenLoan.principal / Math.max(1, myGenLoan.installmentsTotal)))
+          : 0;
+      const earlyGenInt = myGenLoan ? computeLoanDueInterest(myGenLoan) : 0;
+      const sugGenInt = myGenLoan && !isGenLoanDisbursedThisMonth ? earlyGenInt : 0;
 
       const sugEmgPrin = myEmgLoan ? Number(myEmgLoan.remainingPrincipal) || 0 : 0;
       const sugEmgInt = myEmgLoan ? computeLoanDueInterest(myEmgLoan) : 0;
@@ -2220,7 +2310,7 @@
 
       const myReceipts = state.receipts.filter((r) => r.memberId === user.id).slice().reverse();
       const myLoansAll = state.loans.filter((l) => l.memberId === user.id).slice().reverse();
-      const earlySettlementTotal = myGenLoan ? (Number(myGenLoan.remainingPrincipal) || 0) + sugGenInt : 0;
+      const earlySettlementTotal = myGenLoan ? (Number(myGenLoan.remainingPrincipal) || 0) + earlyGenInt : 0;
 
       return `
         <div class="grid grid-cols-3 gap-1 bg-white p-1.5 rounded-full border border-slate-200/80 shadow-2xs">
@@ -2254,22 +2344,29 @@
                 <h3 class="font-extrabold text-amber-800 flex items-center gap-1.5"><span>2️⃣</span><span>Loan Installment + Interest</span></h3>
                 <span class="text-[11px] font-medium text-slate-400">${myGenLoan ? `Rem: ${formatRs(myGenLoan.remainingPrincipal)}` : 'No active normal loan'}</span>
               </div>
+              ${
+                isGenLoanDisbursedThisMonth
+                  ? `<div class="p-2.5 rounded-2xl bg-amber-50 border border-amber-200/80 text-[11px] text-amber-900 font-semibold">
+                      📅 Active loan disbursed this month — regular installment payments start <b>next month</b>. (Full Early Settlement is available from Day 1 below.)
+                    </div>`
+                  : ''
+              }
               <div class="grid grid-cols-2 gap-2.5">
                 <div>
                   <label class="text-[11px] font-semibold text-slate-500">Principal Installment</label>
-                  <input id="recGenPrincipal" type="number" min="0" value="${sugGenPrin}" class="w-full mt-1 p-3 rounded-2xl bg-slate-50 border border-slate-200/80 font-extrabold text-slate-900" />
+                  <input id="recGenPrincipal" type="number" min="0" value="${sugGenPrin}" ${isGenLoanDisbursedThisMonth ? 'readonly' : ''} class="w-full mt-1 p-3 rounded-2xl bg-slate-50 border border-slate-200/80 font-extrabold text-slate-900 ${isGenLoanDisbursedThisMonth ? 'opacity-70' : ''}" />
                 </div>
                 <div>
                   <label class="text-[11px] font-semibold text-slate-500">Interest (${state.rules.generalInterestRate}%)</label>
-                  <input id="recGenInterest" type="number" min="0" value="${sugGenInt}" class="w-full mt-1 p-3 rounded-2xl bg-slate-50 border border-slate-200/80 font-extrabold text-slate-900" />
+                  <input id="recGenInterest" type="number" min="0" value="${sugGenInt}" ${isGenLoanDisbursedThisMonth ? 'readonly' : ''} class="w-full mt-1 p-3 rounded-2xl bg-slate-50 border border-slate-200/80 font-extrabold text-slate-900 ${isGenLoanDisbursedThisMonth ? 'opacity-70' : ''}" />
                 </div>
               </div>
               ${
                 myGenLoan
                   ? `<div class="space-y-2 pt-0.5">
                       <label class="flex items-center gap-2 text-[11px] font-bold text-indigo-700 cursor-pointer">
-                        <input id="recEarlySettlement" type="checkbox" data-rem="${myGenLoan.remainingPrincipal}" data-sug="${sugGenPrin}" data-int="${sugGenInt}" class="rounded text-indigo-600 focus:ring-indigo-500" />
-                        <span>Full Early Settlement (${formatRs(myGenLoan.remainingPrincipal)} Principal + ${formatRs(sugGenInt)} Int)</span>
+                        <input id="recEarlySettlement" type="checkbox" data-rem="${myGenLoan.remainingPrincipal}" data-sug="${sugGenPrin}" data-int="${earlyGenInt}" data-sug-int="${sugGenInt}" class="rounded text-indigo-600 focus:ring-indigo-500" />
+                        <span>Full Early Settlement (${formatRs(myGenLoan.remainingPrincipal)} Principal + ${formatRs(earlyGenInt)} Int)</span>
                       </label>
                       <div id="earlySettlementCalcBox" class="hidden p-3 rounded-2xl bg-indigo-50/90 border border-indigo-200/80 space-y-1 text-[11px]">
                         <div class="flex items-center justify-between font-extrabold text-indigo-900">
@@ -2277,7 +2374,7 @@
                           <span class="px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[9px]">FULL PAYOFF</span>
                         </div>
                         <div class="flex justify-between text-slate-600"><span>Remaining Principal:</span><b>${formatRs(myGenLoan.remainingPrincipal)}</b></div>
-                        <div class="flex justify-between text-slate-600"><span>Accrued Interest (${state.rules.generalInterestRate}%):</span><b>${formatRs(sugGenInt)}</b></div>
+                        <div class="flex justify-between text-slate-600"><span>Accrued Interest (${state.rules.generalInterestRate}%):</span><b>${formatRs(earlyGenInt)}</b></div>
                         <div class="flex justify-between border-t border-indigo-200/80 pt-1 text-xs font-extrabold text-indigo-900">
                           <span>Total Early Settlement Payoff:</span><span>${formatRs(earlySettlementTotal)}</span>
                         </div>
@@ -2387,7 +2484,7 @@
               </div>
               <div id="loanInstallmentsWrapper" class="${defaultLoanType === 'EMERGENCY' ? 'hidden' : ''}">
                 <label class="font-medium text-slate-500">Installments (Months)</label>
-                <input id="loanInstallmentsInput" type="number" min="1" max="24" value="6" class="w-full mt-1 p-3 rounded-2xl bg-slate-50 border border-slate-200 font-bold" ${defaultLoanType === 'EMERGENCY' ? '' : 'required'} />
+                <input id="loanInstallmentsInput" type="number" min="1" max="60" value="6" class="w-full mt-1 p-3 rounded-2xl bg-slate-50 border border-slate-200 font-bold" ${defaultLoanType === 'EMERGENCY' ? '' : 'required'} />
               </div>
               <div id="emergencyFixedTermBadge" class="${defaultLoanType === 'EMERGENCY' ? '' : 'hidden'}">
                 <label class="font-medium text-slate-500">Repayment Window</label>
@@ -2401,6 +2498,13 @@
               <label class="font-medium text-slate-500">Purpose / Reason</label>
               <input id="loanPurposeInput" type="text" placeholder="e.g. Family medical, business, education" class="w-full mt-1 p-3 rounded-2xl bg-slate-50 border border-slate-200" required />
             </div>
+            ${
+              defaultMaxAvail <= 0
+                ? `<div class="p-2.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-bold">
+                    ⚠️ Loan submission is currently disabled because available group liquidity or your facility limit is Rs. 0.
+                  </div>`
+                : ''
+            }
             <button type="submit" ${defaultMaxAvail <= 0 ? 'disabled' : ''} class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] disabled:opacity-50 text-white font-bold shadow-md shadow-indigo-500/20">
               ${t('submitLoanBtn')}
             </button>
@@ -2409,105 +2513,63 @@
             : `
           <div class="space-y-3">
             <section class="bg-white rounded-3xl p-4 border border-slate-200/80 space-y-2.5">
-              <h3 class="text-xs font-extrabold text-slate-900">My Loan Process Tracker (${myLoansAll.length})</h3>
-              ${
-                myLoansAll.length === 0
-                  ? `<p class="text-[11px] text-slate-400">No loan requests yet.</p>`
-                  : myLoansAll
-                      .map((l) => {
-                        const isRejected = l.status === 'REJECTED';
-                        const isSettled = l.status === 'SETTLED';
-                        const isDisbursed = l.status === 'DISBURSED' || isSettled;
-                        const isApproved = l.status === 'APPROVED' || isDisbursed;
-                        const graceRem = l.type === 'EMERGENCY' ? getEmergencyGraceRemainingDays(l) : 0;
-
-                        const statusBadge = isSettled
-                          ? 'bg-emerald-100 text-emerald-800'
-                          : l.status === 'DISBURSED'
-                          ? 'bg-indigo-100 text-indigo-800'
-                          : l.status === 'APPROVED'
-                          ? 'bg-amber-100 text-amber-800'
-                          : isRejected
-                          ? 'bg-rose-100 text-rose-800'
-                          : 'bg-slate-200 text-slate-700';
-
-                        const stageNote = isRejected
-                          ? `Declined${l.reviewedBy ? ` by ${l.reviewedBy}` : ''}`
-                          : isSettled
-                          ? `Fully Settled · Principal Rs. 0`
-                          : l.status === 'DISBURSED'
-                          ? l.type === 'EMERGENCY'
-                            ? `Disbursed ${l.disbursedDateStr || l.issuedDateStr} BS · ${graceRem > 0 ? `${graceRem}d 0% grace left` : `${l.interestRate}% active`}`
-                            : `Disbursed ${l.disbursedDateStr || l.issuedDateStr} BS · Rem: ${formatRs(l.remainingPrincipal)}`
-                          : l.status === 'APPROVED'
-                          ? l.type === 'EMERGENCY'
-                            ? `Approved by ${l.approvedBy || 'Admin'} · Ready for immediate disbursement`
-                            : `Approved by ${l.approvedBy || 'Admin'} · Disbursement on Meeting Day (${state.rules.meetingDayBs})`
-                          : `Awaiting Admin / Co-Admin approval`;
-
-                        return `
-                          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-2.5 text-xs">
-                            <div class="flex items-start justify-between gap-2">
-                              <div>
-                                <p class="font-extrabold text-slate-900">${l.type === 'EMERGENCY' ? '⚡ Emergency' : '🏦 Normal'} Loan · ${formatRs(l.principal)}</p>
-                                <p class="text-[10px] text-slate-500 mt-0.5">${l.purpose || 'Cooperative Loan'} · Applied ${l.appliedDateStr || l.issuedDateStr} BS${l.type === 'EMERGENCY' ? ` · 7-Day Full Payoff` : ` · ${l.installmentsTotal} mos`}</p>
-                              </div>
-                              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold shrink-0 ${statusBadge}">${l.status}</span>
-                            </div>
-
-                            ${
-                              !isRejected
-                                ? `
-                              <!-- 3-Step Visual Progress Tracker -->
-                              <div class="grid grid-cols-3 gap-1.5 text-center text-[9px] font-extrabold">
-                                <div class="p-1.5 rounded-xl bg-emerald-100 text-emerald-800">✓ 1. Applied</div>
-                                <div class="p-1.5 rounded-xl ${isApproved ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200/70 text-slate-500'}">
-                                  ${isApproved ? '✓' : '2.'} Approved
-                                </div>
-                                <div class="p-1.5 rounded-xl ${isDisbursed ? 'bg-indigo-600 text-white' : 'bg-slate-200/70 text-slate-500'}">
-                                  ${isSettled ? '✓ Settled' : isDisbursed ? '✓ Disbursed' : '3. Disburse'}
-                                </div>
-                              </div>
-                            `
-                                : ''
-                            }
-
-                            <div class="flex items-center justify-between text-[10px] pt-0.5 border-t border-slate-200/60">
-                              <span class="font-semibold text-slate-600">${stageNote}</span>
-                              ${l.status === 'DISBURSED' ? `<span class="font-extrabold text-indigo-800">Rem: ${formatRs(l.remainingPrincipal)}</span>` : ''}
-                            </div>
-                          </div>
-                        `;
-                      })
-                      .join('')
-              }
-            </section>
-
-            <section class="bg-white rounded-3xl p-4 border border-slate-200/80 space-y-2">
               <h3 class="text-xs font-extrabold text-slate-900">My Submitted Receipts (${myReceipts.length})</h3>
               ${
                 myReceipts.length === 0
                   ? `<p class="text-[11px] text-slate-400">No receipts submitted yet.</p>`
-                  : myReceipts
-                      .map((r) => {
-                        const tot = (r.savingAmount || 0) + (r.generalPrincipal || 0) + (r.generalInterest || 0) + (r.emergencyPrincipal || 0) + (r.emergencyInterest || 0);
-                        const badge =
-                          r.status === 'VERIFIED'
-                            ? 'bg-emerald-100 text-emerald-800'
-                            : r.status === 'REJECTED'
-                            ? 'bg-rose-100 text-rose-800'
-                            : 'bg-amber-100 text-amber-800';
-                        return `
-                          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between text-xs">
-                            <div>
-                              <p class="font-bold text-slate-900">${formatRs(tot + (r.fineAmount || 0))} <span class="text-[10px] font-normal text-slate-500">(${r.bsDate} BS)</span>${r.isEarlySettlement ? ` <span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[9px] font-bold">Early Settlement</span>` : ''}</p>
-                              <p class="text-[10px] text-slate-500">${r.paymentMethod}${(r.fineAmount || 0) > 0 ? ` · Fine: ${formatRs(r.fineAmount)}` : ''}${r.rejectReason ? ` · ${r.rejectReason}` : ''}</p>
-                            </div>
-                            <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold ${badge}">${r.status}</span>
-                          </div>
-                        `;
-                      })
-                      .join('')
+                  : (() => {
+                      const pageSize = 10;
+                      const totalPages = Math.max(1, Math.ceil(myReceipts.length / pageSize));
+                      const currentPage = Math.min(Math.max(1, Number(state.pipelineReceiptPage) || 1), totalPages);
+                      const paged = myReceipts.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+                      return `
+                        <div class="overflow-x-auto rounded-2xl border border-slate-200/80">
+                          <table class="w-full text-left border-collapse text-[11px]">
+                            <thead>
+                              <tr class="bg-slate-100/90 text-slate-600 uppercase text-[9px] font-extrabold tracking-wider border-b border-slate-200">
+                                <th class="py-2 px-2.5 whitespace-nowrap">Date (BS)</th>
+                                <th class="py-2 px-2.5">Details</th>
+                                <th class="py-2 px-2.5 text-right whitespace-nowrap">Amount</th>
+                                <th class="py-2 px-2.5 text-right whitespace-nowrap">Status</th>
+                              </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 bg-white">
+                              ${paged
+                                .map((r) => {
+                                  const tot = (r.savingAmount || 0) + (r.generalPrincipal || 0) + (r.generalInterest || 0) + (r.emergencyPrincipal || 0) + (r.emergencyInterest || 0) + (r.fineAmount || 0);
+                                  const badge =
+                                    r.status === 'VERIFIED'
+                                      ? 'bg-emerald-100 text-emerald-800'
+                                      : r.status === 'REJECTED'
+                                      ? 'bg-rose-100 text-rose-800'
+                                      : 'bg-amber-100 text-amber-800';
+                                  return `
+                                    <tr class="hover:bg-slate-50/80 transition">
+                                      <td class="py-2 px-2.5 whitespace-nowrap font-semibold text-slate-600 align-top">${r.bsDate || '—'}</td>
+                                      <td class="py-2 px-2.5 align-top">
+                                        <p class="font-bold text-slate-900">${r.paymentMethod}${r.isEarlySettlement ? ' (Early Settlement)' : ''}</p>
+                                        <p class="text-[9px] text-slate-400 mt-0.5">Sav: ${formatRs(r.savingAmount)} · Loan: ${formatRs((r.generalPrincipal || 0) + (r.emergencyPrincipal || 0))}${(r.fineAmount || 0) > 0 ? ` · Fine: ${formatRs(r.fineAmount)}` : ''}</p>
+                                      </td>
+                                      <td class="py-2 px-2.5 text-right whitespace-nowrap font-extrabold text-slate-900 align-top">${formatRs(tot)}</td>
+                                      <td class="py-2 px-2.5 text-right whitespace-nowrap align-top"><span class="px-2 py-0.5 rounded-lg text-[9px] font-bold ${badge}">${r.status}</span></td>
+                                    </tr>
+                                  `;
+                                })
+                                .join('')}
+                            </tbody>
+                          </table>
+                        </div>
+                        ${
+                          myReceipts.length > pageSize
+                            ? `<div class="flex items-center justify-between pt-1 text-[11px]">
+                                <button data-pipeline-rec-page="${currentPage - 1}" type="button" ${currentPage <= 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 font-bold text-slate-700">← Prev</button>
+                                <span class="font-bold text-slate-500">Page ${currentPage} of ${totalPages}</span>
+                                <button data-pipeline-rec-page="${currentPage + 1}" type="button" ${currentPage >= totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 font-bold text-slate-700">Next →</button>
+                              </div>`
+                            : ''
+                        }
+                      `;
+                    })()
               }
             </section>
           </div>
@@ -2519,6 +2581,7 @@
     function renderLedger(user) {
       const canInspectOthers = isAdminOrCoAdmin(user);
       const activeMembersList = state.members.filter((m) => m.active);
+      const ledgerView = state.ledgerMemberView === 'list' ? 'list' : 'grid';
       const targetMemberId = canInspectOthers ? state.adminInspectMemberId || user.id : user.id;
       const targetMember = canInspectOthers
         ? activeMembersList.find((m) => m.id === targetMemberId) || activeMembersList[0] || user
@@ -2568,7 +2631,7 @@
         hTab === 'all' ? allEntries.length : hTab === 'saving' ? targetReceipts.length : targetLoans.length;
 
       const canAdjustTarget = isAdminOrCoAdmin(user) && targetMember.active && canManageTargetMember(user, targetMember);
-      const canExitTarget = user.role === 'ADMIN' && targetMember.active;
+      const canExitTarget = isAdminOrCoAdmin(user) && targetMember.active && canManageTargetMember(user, targetMember);
 
       const renderMemberAvatar = (m, isSelected = false) => {
         if (m.avatar) {
@@ -2597,24 +2660,49 @@
                   <span>Select Member Ledger (${activeMembersList.length})</span>
                 </h3>
               </div>
-              <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-extrabold shrink-0">Tap to Inspect</span>
+              <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-full shrink-0">
+                <button data-ledger-view="grid" type="button" title="Grid View" aria-label="Grid View" class="p-1.5 rounded-full transition flex items-center justify-center ${
+                  ledgerView === 'grid' ? 'bg-indigo-600 text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900'
+                }">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                    <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                    <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                    <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                  </svg>
+                </button>
+                <button data-ledger-view="list" type="button" title="List View" aria-label="List View" class="p-1.5 rounded-full transition flex items-center justify-center ${
+                  ledgerView === 'list' ? 'bg-indigo-600 text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900'
+                }">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="8" y1="6" x2="21" y2="6"></line>
+                    <line x1="8" y1="12" x2="21" y2="12"></line>
+                    <line x1="8" y1="18" x2="21" y2="18"></line>
+                    <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                    <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                    <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                  </svg>
+                </button>
+              </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-2">
+            <div class="${ledgerView === 'grid' ? 'grid grid-cols-2 gap-2' : 'space-y-2'}">
               ${activeMembersList
                 .map((m) => {
                   const isSelected = m.id === targetMember.id;
                   const mEq = computeMemberEqualEquity(m.id);
                   return `
-                    <button data-inspect-member="${m.id}" type="button" class="p-2.5 rounded-2xl border text-left flex items-center gap-2.5 transition ${
+                    <button data-inspect-member="${m.id}" type="button" class="w-full p-2.5 rounded-2xl border text-left flex items-center gap-2.5 transition ${
                       isSelected
                         ? 'bg-indigo-50/70 border-indigo-500 shadow-2xs'
                         : 'bg-slate-50/80 border-slate-200/70 hover:bg-slate-100/80'
                     }">
                       ${renderMemberAvatar(m, isSelected)}
-                      <div class="min-w-0">
+                      <div class="min-w-0 flex-1">
                         <p class="text-xs font-extrabold text-slate-900 truncate">${m.name}</p>
-                        <p class="text-[10px] font-semibold text-slate-500 truncate">${m.role} · ${formatRs(mEq.totalEquity)}</p>
+                        <p class="text-[10px] font-semibold text-slate-500 truncate">${
+                          ledgerView === 'list' ? `@${m.username} · ` : ''
+                        }${m.role} · ${formatRs(mEq.totalEquity)}</p>
                       </div>
                     </button>
                   `;
@@ -2707,67 +2795,165 @@
               hTab === 'all'
                 ? allEntries.length === 0
                   ? `<p class="text-xs text-slate-400 text-center py-6 font-medium">No transactions recorded yet for ${targetMember.name}.</p>`
-                  : allEntries
-                      .map(
-                        (item) => `
-                        <div class="p-3 rounded-2xl bg-slate-50/90 border border-slate-200/60 flex items-center justify-between text-xs">
-                          <div class="min-w-0 pr-2">
-                            <div class="flex items-center gap-1.5">
-                              <p class="font-bold text-slate-900 truncate">${item.title}</p>
-                              ${item.isAdj ? `<span class="px-1.5 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[9px] font-extrabold shrink-0">ADJ</span>` : ''}
-                              ${item.kind === 'LOAN' ? `<span class="px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[9px] font-extrabold shrink-0">LOAN</span>` : ''}
-                            </div>
-                            <p class="text-[10px] text-slate-500 mt-0.5">${item.sub}</p>
-                          </div>
-                          <span class="font-extrabold shrink-0 ${item.isNegative ? 'text-rose-600' : item.kind === 'LOAN' ? 'text-amber-700' : 'text-emerald-700'}">${
-                          item.amount > 0 && item.isAdj ? '+' : ''
-                        }${formatRs(item.amount)}</span>
+                  : (() => {
+                      const pageSize = 10;
+                      const totalPages = Math.max(1, Math.ceil(allEntries.length / pageSize));
+                      const currentPage = Math.min(Math.max(1, Number(state.ledgerAllPage) || 1), totalPages);
+                      const startIdx = (currentPage - 1) * pageSize;
+                      const pagedEntries = allEntries.slice(startIdx, startIdx + pageSize);
+                      return `
+                        <div class="overflow-x-auto rounded-2xl border border-slate-200/80">
+                          <table class="w-full text-left border-collapse text-[11px]">
+                            <thead>
+                              <tr class="bg-slate-100/90 text-slate-600 uppercase text-[9px] font-extrabold tracking-wider border-b border-slate-200">
+                                <th class="py-2.5 px-2.5 whitespace-nowrap">Date (BS)</th>
+                                <th class="py-2.5 px-2.5">Particulars</th>
+                                <th class="py-2.5 px-2.5 text-right whitespace-nowrap">Amount</th>
+                              </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 bg-white">
+                              ${pagedEntries
+                                .map(
+                                  (item) => `
+                                  <tr class="hover:bg-slate-50/80 transition">
+                                    <td class="py-2.5 px-2.5 whitespace-nowrap font-semibold text-slate-600 align-top">${item.bsDate || '—'}</td>
+                                    <td class="py-2.5 px-2.5 align-top">
+                                      <div class="flex items-center gap-1 flex-wrap">
+                                        <span class="font-bold text-slate-900">${item.title}</span>
+                                        ${item.isAdj ? `<span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[8px] font-extrabold">ADJ</span>` : ''}
+                                        ${item.kind === 'LOAN' ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[8px] font-extrabold">LOAN</span>` : ''}
+                                      </div>
+                                      <p class="text-[9px] text-slate-400 mt-0.5">${item.sub}</p>
+                                    </td>
+                                    <td class="py-2.5 px-2.5 text-right whitespace-nowrap font-extrabold align-top ${
+                                      item.isNegative ? 'text-rose-600' : item.kind === 'LOAN' ? 'text-amber-700' : 'text-emerald-700'
+                                    }">${item.amount > 0 && item.isAdj ? '+' : ''}${formatRs(item.amount)}</td>
+                                  </tr>
+                                `
+                                )
+                                .join('')}
+                            </tbody>
+                          </table>
                         </div>
-                      `
-                      )
-                      .join('')
+                        ${
+                          allEntries.length > pageSize
+                            ? `
+                          <div class="flex items-center justify-between pt-2 text-[11px]">
+                            <button data-ledger-page="${currentPage - 1}" type="button" ${currentPage <= 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 font-bold text-slate-700">← Prev</button>
+                            <span class="font-bold text-slate-500">Page ${currentPage} of ${totalPages}</span>
+                            <button data-ledger-page="${currentPage + 1}" type="button" ${currentPage >= totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 font-bold text-slate-700">Next →</button>
+                          </div>
+                        `
+                            : ''
+                        }
+                      `;
+                    })()
                 : hTab === 'saving'
                 ? targetReceipts.length === 0
                   ? `<p class="text-xs text-slate-400 text-center py-6 font-medium">No saving entries recorded yet for ${targetMember.name}.</p>`
-                  : targetReceipts
-                      .map(
-                        (r) => `
-                        <div class="p-3 rounded-2xl bg-slate-50/90 border border-slate-200/60 flex items-center justify-between text-xs">
-                          <div class="min-w-0 pr-2">
-                            <div class="flex items-center gap-1.5">
-                              <p class="font-bold text-slate-900 truncate">${r.isDirectAdjustment ? `${r.adjustmentRemark || 'Adjustment'}` : r.paymentMethod}</p>
-                              ${r.isDirectAdjustment ? `<span class="px-1.5 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[9px] font-extrabold shrink-0">ADJ</span>` : ''}
-                            </div>
-                            <p class="text-[10px] text-slate-500 mt-0.5">${r.bsDate} BS · ${formatBsTimestamp(r.timestampNpt, r.bsDate)}${r.reviewedBy ? ` · By ${r.reviewedBy}` : ''}</p>
-                          </div>
-                          <span class="font-extrabold shrink-0 ${(r.savingAmount || 0) < 0 ? 'text-rose-600' : 'text-emerald-700'}">${
-                          (r.savingAmount || 0) > 0 && r.isDirectAdjustment ? '+' : ''
-                        }${formatRs(r.savingAmount)}</span>
+                  : (() => {
+                      const pageSize = 10;
+                      const totalPages = Math.max(1, Math.ceil(targetReceipts.length / pageSize));
+                      const currentPage = Math.min(Math.max(1, Number(state.ledgerSavingPage) || 1), totalPages);
+                      const paged = targetReceipts.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+                      return `
+                        <div class="overflow-x-auto rounded-2xl border border-slate-200/80">
+                          <table class="w-full text-left border-collapse text-[11px]">
+                            <thead>
+                              <tr class="bg-slate-100/90 text-slate-600 uppercase text-[9px] font-extrabold tracking-wider border-b border-slate-200">
+                                <th class="py-2.5 px-2.5 whitespace-nowrap">Date (BS)</th>
+                                <th class="py-2.5 px-2.5">Particulars</th>
+                                <th class="py-2.5 px-2.5 text-right whitespace-nowrap">Amount</th>
+                              </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 bg-white">
+                              ${paged
+                                .map(
+                                  (r) => `
+                                  <tr class="hover:bg-slate-50/80 transition">
+                                    <td class="py-2.5 px-2.5 whitespace-nowrap font-semibold text-slate-600 align-top">${r.bsDate || '—'}</td>
+                                    <td class="py-2.5 px-2.5 align-top">
+                                      <div class="flex items-center gap-1 flex-wrap">
+                                        <span class="font-bold text-slate-900">${r.isDirectAdjustment ? r.adjustmentRemark || 'Adjustment' : r.paymentMethod}</span>
+                                        ${r.isDirectAdjustment ? `<span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[8px] font-extrabold">ADJ</span>` : ''}
+                                      </div>
+                                      <p class="text-[9px] text-slate-400 mt-0.5">${formatBsTimestamp(r.timestampNpt, r.bsDate)}${r.reviewedBy ? ` · By ${r.reviewedBy}` : ''}</p>
+                                    </td>
+                                    <td class="py-2.5 px-2.5 text-right whitespace-nowrap font-extrabold align-top ${(r.savingAmount || 0) < 0 ? 'text-rose-600' : 'text-emerald-700'}">${(r.savingAmount || 0) > 0 && r.isDirectAdjustment ? '+' : ''}${formatRs(r.savingAmount)}</td>
+                                  </tr>
+                                `
+                                )
+                                .join('')}
+                            </tbody>
+                          </table>
                         </div>
-                      `
-                      )
-                      .join('')
+                        ${
+                          targetReceipts.length > pageSize
+                            ? `<div class="flex items-center justify-between pt-2 text-[11px]">
+                                <button data-ledger-saving-page="${currentPage - 1}" type="button" ${currentPage <= 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 font-bold text-slate-700">← Prev</button>
+                                <span class="font-bold text-slate-500">Page ${currentPage} of ${totalPages}</span>
+                                <button data-ledger-saving-page="${currentPage + 1}" type="button" ${currentPage >= totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 font-bold text-slate-700">Next →</button>
+                              </div>`
+                            : ''
+                        }
+                      `;
+                    })()
                 : targetLoans.length === 0
                 ? `<p class="text-xs text-slate-400 text-center py-6 font-medium">No loan entries recorded yet for ${targetMember.name}.</p>`
-                : targetLoans
-                    .map(
-                      (l) => `
-                      <div class="p-3 rounded-2xl bg-slate-50/90 border border-slate-200/60 flex items-center justify-between text-xs">
-                        <div class="min-w-0 pr-2">
-                          <p class="font-bold text-slate-900">${l.type} · ${formatRs(l.principal)}</p>
-                          <p class="text-[10px] text-slate-500 mt-0.5">Rem: ${formatRs(l.remainingPrincipal)} · ${l.issuedDateStr} BS${l.purpose ? ` · ${l.purpose}` : ''}</p>
-                        </div>
-                        <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold shrink-0 ${
-                          l.status === 'DISBURSED'
-                            ? 'bg-amber-100 text-amber-800'
-                            : l.status === 'SETTLED'
-                            ? 'bg-emerald-100 text-emerald-800'
-                            : 'bg-slate-200 text-slate-700'
-                        }">${l.status}</span>
+                : (() => {
+                    const pageSize = 10;
+                    const totalPages = Math.max(1, Math.ceil(targetLoans.length / pageSize));
+                    const currentPage = Math.min(Math.max(1, Number(state.ledgerLoanPage) || 1), totalPages);
+                    const paged = targetLoans.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+                    return `
+                      <div class="overflow-x-auto rounded-2xl border border-slate-200/80">
+                        <table class="w-full text-left border-collapse text-[11px]">
+                          <thead>
+                            <tr class="bg-slate-100/90 text-slate-600 uppercase text-[9px] font-extrabold tracking-wider border-b border-slate-200">
+                              <th class="py-2.5 px-2.5 whitespace-nowrap">Date (BS)</th>
+                              <th class="py-2.5 px-2.5">Loan Details</th>
+                              <th class="py-2.5 px-2.5 text-right whitespace-nowrap">Principal</th>
+                              <th class="py-2.5 px-2.5 text-right whitespace-nowrap">Status</th>
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-slate-100 bg-white">
+                            ${paged
+                              .map(
+                                (l) => `
+                                <tr class="hover:bg-slate-50/80 transition">
+                                  <td class="py-2.5 px-2.5 whitespace-nowrap font-semibold text-slate-600 align-top">${l.issuedDateStr || '—'}</td>
+                                  <td class="py-2.5 px-2.5 align-top">
+                                    <p class="font-bold text-slate-900">${l.type} Loan</p>
+                                    <p class="text-[9px] text-slate-400 mt-0.5">Rem: ${formatRs(l.remainingPrincipal)}${l.purpose ? ` · ${l.purpose}` : ''}</p>
+                                  </td>
+                                  <td class="py-2.5 px-2.5 text-right whitespace-nowrap font-extrabold text-amber-700 align-top">${formatRs(l.principal)}</td>
+                                  <td class="py-2.5 px-2.5 text-right whitespace-nowrap align-top">
+                                    <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold ${
+                                      l.status === 'DISBURSED'
+                                        ? 'bg-amber-100 text-amber-800'
+                                        : l.status === 'SETTLED'
+                                        ? 'bg-emerald-100 text-emerald-800'
+                                        : 'bg-slate-200 text-slate-700'
+                                    }">${l.status}</span>
+                                  </td>
+                                </tr>
+                              `
+                              )
+                              .join('')}
+                          </tbody>
+                        </table>
                       </div>
-                    `
-                    )
-                    .join('')
+                      ${
+                        targetLoans.length > pageSize
+                          ? `<div class="flex items-center justify-between pt-2 text-[11px]">
+                              <button data-ledger-loan-page="${currentPage - 1}" type="button" ${currentPage <= 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 font-bold text-slate-700">← Prev</button>
+                              <span class="font-bold text-slate-500">Page ${currentPage} of ${totalPages}</span>
+                              <button data-ledger-loan-page="${currentPage + 1}" type="button" ${currentPage >= totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 font-bold text-slate-700">Next →</button>
+                            </div>`
+                          : ''
+                      }
+                    `;
+                  })()
             }
           </div>
         </section>
@@ -2863,8 +3049,13 @@
             ${
               filteredPosts.length === 0
                 ? `<div class="bg-white rounded-3xl p-6 text-center text-xs text-slate-400 border border-slate-200/80">No posts yet. Start the conversation above!</div>`
-                : filteredPosts
-                    .map((p) => {
+                : (() => {
+                    const postLimit = Number(state.communityPostsLimit) || 10;
+                    const visiblePosts = filteredPosts.slice(0, postLimit);
+                    const remainingPosts = filteredPosts.length - visiblePosts.length;
+                    return (
+                      visiblePosts
+                        .map((p) => {
                       const isBot = p.authorId === 'AI_BOT';
                       const author = isBot
                         ? { name: 'NABHS Smart AI', username: 'ai_assistant', role: 'AI BOT' }
@@ -2939,7 +3130,14 @@
                         </article>
                       `;
                     })
-                    .join('')
+                    .join('') +
+                      (remainingPosts > 0
+                        ? `<button id="loadMorePostsBtn" type="button" class="w-full py-3 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 text-indigo-700 font-extrabold text-xs shadow-2xs transition">
+                            Load More Old Posts (${remainingPosts} remaining)
+                          </button>`
+                        : '')
+                    );
+                  })()
             }
           </div>
         `
@@ -3096,27 +3294,56 @@
             : sub === 'members'
             ? `
           <section class="bg-white rounded-3xl p-4 border border-slate-200/80 space-y-3">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
               <h3 class="text-xs font-extrabold text-slate-900">Cooperative Members (${state.members.filter((m) => m.active).length})</h3>
-              ${
-                isAdminOrCoAdmin(user)
-                  ? `<button id="openAddMemberBtn" type="button" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white text-[11px] font-bold">+ Add Member</button>`
-                  : ''
-              }
+              <div class="flex items-center gap-1.5">
+                <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-full">
+                  <button data-admin-member-view="list" type="button" title="List View" aria-label="List View" class="p-1.5 rounded-full transition flex items-center justify-center ${
+                    (state.adminMemberView || 'list') === 'list' ? 'bg-indigo-600 text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900'
+                  }">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="8" y1="6" x2="21" y2="6"></line>
+                      <line x1="8" y1="12" x2="21" y2="12"></line>
+                      <line x1="8" y1="18" x2="21" y2="18"></line>
+                      <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                      <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                      <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                    </svg>
+                  </button>
+                  <button data-admin-member-view="grid" type="button" title="Grid View" aria-label="Grid View" class="p-1.5 rounded-full transition flex items-center justify-center ${
+                    state.adminMemberView === 'grid' ? 'bg-indigo-600 text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900'
+                  }">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                      <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                      <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                      <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                    </svg>
+                  </button>
+                </div>
+                ${
+                  isAdminOrCoAdmin(user)
+                    ? `<button id="openAddMemberBtn" type="button" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white text-[11px] font-bold">+ Add Member</button>`
+                    : ''
+                }
+              </div>
             </div>
-            <div class="space-y-2">
+            <div class="${state.adminMemberView === 'grid' ? 'grid grid-cols-2 gap-2' : 'space-y-2'}">
               ${state.members
                 .filter((m) => m.active)
                 .map((m) => {
                   const canManageThisMember = canManageTargetMember(user, m);
+                  const isGrid = state.adminMemberView === 'grid';
                   return `
-                  <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-between gap-2 text-xs">
+                  <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100 flex ${
+                    isGrid ? 'flex-col justify-between gap-2' : 'items-center justify-between gap-2'
+                  } text-xs">
                     <div class="min-w-0">
                       <p class="font-bold text-slate-900 truncate">${m.name} <span class="text-[10px] font-normal text-slate-500">@${m.username}</span></p>
                       <p class="text-[10px] text-slate-500">DOB: ${m.dobBs || '—'} · Active</p>
                       ${m.pinResetRequested ? `<span class="inline-block mt-1 px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[9px] font-bold">PIN Reset Requested</span>` : ''}
                     </div>
-                    <div class="flex items-center gap-1.5 shrink-0">
+                    <div class="flex items-center gap-1.5 shrink-0 ${isGrid ? 'flex-wrap pt-1 border-t border-slate-200/60' : ''}">
                       ${
                         canManageThisMember
                           ? `<button data-reset-pin-member="${m.id}" type="button" title="Reset PIN to 1111" class="px-2 py-1 rounded-lg bg-amber-50 text-amber-800 text-[10px] font-bold">Reset PIN</button>`
@@ -3422,6 +3649,10 @@
               <input id="profEmailInput" type="email" value="${user.email || ''}" placeholder="member@email.com" class="w-full mt-0.5 p-2.5 rounded-xl border border-slate-200" />
             </div>
             <div>
+              <label class="font-medium text-slate-500">Phone Number</label>
+              <input id="profPhoneInput" type="tel" value="${user.phone || ''}" placeholder="+977 98..." class="w-full mt-0.5 p-2.5 rounded-xl border border-slate-200 font-bold" />
+            </div>
+            <div>
               <label class="font-medium text-slate-500">Profile Photo</label>
               <input id="profAvatarInput" type="file" accept="image/*" class="w-full mt-0.5 text-[11px]" />
             </div>
@@ -3452,6 +3683,7 @@
         }
         user.pin = document.getElementById('profPinInput').value.trim() || user.pin;
         user.email = document.getElementById('profEmailInput').value.trim();
+        user.phone = document.getElementById('profPhoneInput').value.trim();
         user.avatar = newAvatar;
         runAutomatedBotChecks();
         closeModal();
@@ -3910,8 +4142,8 @@
           if (genInput) {
             genInput.value = earlyChk.checked ? earlyChk.getAttribute('data-rem') : earlyChk.getAttribute('data-sug');
           }
-          if (intInput && earlyChk.checked) {
-            intInput.value = earlyChk.getAttribute('data-int');
+          if (intInput) {
+            intInput.value = earlyChk.checked ? earlyChk.getAttribute('data-int') : earlyChk.getAttribute('data-sug-int');
           }
           if (calcBox) {
             calcBox.classList.toggle('hidden', !earlyChk.checked);
@@ -3925,7 +4157,7 @@
         proofFile.onchange = async (e) => {
           const file = e.target.files && e.target.files[0];
           if (!file) return;
-          pendingProofDataUrl = await compressImageFile(file, 520);
+          pendingProofDataUrl = await compressImageFile(file, 360);
           const box = document.getElementById('recProofPreviewBox');
           const img = document.getElementById('recProofPreviewImg');
           if (box && img && pendingProofDataUrl) {
@@ -4037,7 +4269,7 @@
           const availableBalance = Math.max(0, Number(summary.availableLiquidity) || 0);
           const type = document.getElementById('loanTypeSelect').value;
           const principal = Math.max(0, Number(document.getElementById('loanAmountInput').value) || 0);
-          const installmentsTotal = type === 'EMERGENCY' ? 1 : Math.max(1, Number(document.getElementById('loanInstallmentsInput').value) || 1);
+          const installmentsTotal = type === 'EMERGENCY' ? 1 : Math.min(60, Math.max(1, Number(document.getElementById('loanInstallmentsInput').value) || 1));
           const purpose = document.getElementById('loanPurposeInput').value.trim();
 
           if (type !== 'EMERGENCY') {
@@ -4126,6 +4358,48 @@
       document.querySelectorAll('[data-ledgertab]').forEach((btn) => {
         btn.onclick = () => {
           state.ledgerHistoryTab = btn.getAttribute('data-ledgertab');
+          state.ledgerAllPage = 1;
+          saveState(true);
+          render();
+        };
+      });
+
+      document.querySelectorAll('[data-ledger-page]').forEach((btn) => {
+        btn.onclick = () => {
+          const nextPage = Number(btn.getAttribute('data-ledger-page')) || 1;
+          state.ledgerAllPage = Math.max(1, nextPage);
+          saveState(true);
+          render();
+        };
+      });
+
+      document.querySelectorAll('[data-ledger-saving-page]').forEach((btn) => {
+        btn.onclick = () => {
+          state.ledgerSavingPage = Math.max(1, Number(btn.getAttribute('data-ledger-saving-page')) || 1);
+          saveState(true);
+          render();
+        };
+      });
+
+      document.querySelectorAll('[data-ledger-loan-page]').forEach((btn) => {
+        btn.onclick = () => {
+          state.ledgerLoanPage = Math.max(1, Number(btn.getAttribute('data-ledger-loan-page')) || 1);
+          saveState(true);
+          render();
+        };
+      });
+
+      document.querySelectorAll('[data-home-act-page]').forEach((btn) => {
+        btn.onclick = () => {
+          state.homeActivityPage = Math.max(1, Number(btn.getAttribute('data-home-act-page')) || 1);
+          saveState(true);
+          render();
+        };
+      });
+
+      document.querySelectorAll('[data-pipeline-rec-page]').forEach((btn) => {
+        btn.onclick = () => {
+          state.pipelineReceiptPage = Math.max(1, Number(btn.getAttribute('data-pipeline-rec-page')) || 1);
           saveState(true);
           render();
         };
@@ -4138,184 +4412,162 @@
             return;
           }
           state.adminInspectMemberId = btn.getAttribute('data-inspect-member');
+          state.ledgerAllPage = 1;
           saveState(true);
           render();
         };
       });
 
-      const openDirectAdjustmentModal = (defaultMemberId) => {
-        if (!isAdminOrCoAdmin(user)) return;
-        const adjustableMembers = state.members.filter((m) => m.active && canManageTargetMember(user, m));
-        if (adjustableMembers.length === 0) {
-          showToast('No eligible member accounts available for adjustment.', 'error');
+      document.querySelectorAll('[data-ledger-view]').forEach((btn) => {
+        btn.onclick = () => {
+          state.ledgerMemberView = btn.getAttribute('data-ledger-view') === 'list' ? 'list' : 'grid';
+          saveState(true);
+          render();
+        };
+      });
+
+      const openDirectAdjustModal = (preselectMemberId) => {
+        if (!isAdminOrCoAdmin(user)) {
+          showToast('Only Admin or Co-Admin can perform direct adjustments.', 'error');
           return;
         }
+        const activeList = state.members.filter((m) => m.active && canManageTargetMember(user, m));
+        if (activeList.length === 0) {
+          showToast('No manageable active members found.', 'error');
+          return;
+        }
+        const defaultId = activeList.some((m) => m.id === preselectMemberId) ? preselectMemberId : activeList[0].id;
         openModal(`
           <div class="space-y-3 text-xs">
-            <div class="flex items-center justify-between">
-              <h3 class="text-base font-extrabold text-slate-900">Direct Ledger Adjustment</h3>
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+              <h3 class="text-base font-extrabold text-slate-900">⚖️ Direct Ledger Adjustment</h3>
               <button onclick="closeModal()" class="text-slate-400 text-xl font-bold">&times;</button>
             </div>
-            <p class="text-slate-600">Post a direct credit (+) or debit (-) entry to reconcile a member's saving balance mismatch.</p>
-            <form id="directLedgerAdjustForm" class="space-y-2.5">
+            <p class="text-[11px] text-slate-500">Reconcile a member's saving balance directly (use positive to add, negative to deduct).</p>
+            <form id="directAdjustForm" class="space-y-2.5">
               <div>
-                <label class="font-medium text-slate-500">Select Member</label>
-                <select id="adjMemberSelect" class="w-full p-2.5 rounded-xl border border-slate-200 font-bold mt-0.5">
-                  ${adjustableMembers
-                    .map((m) => `<option value="${m.id}" ${m.id === defaultMemberId ? 'selected' : ''}>${m.name} (@${m.username})</option>`)
+                <label class="font-bold text-slate-700">Member</label>
+                <select id="adjMemberSelect" class="w-full mt-1 p-2.5 rounded-xl border border-slate-200 font-bold">
+                  ${activeList
+                    .map((m) => `<option value="${m.id}" ${m.id === defaultId ? 'selected' : ''}>${m.name} (@${m.username})</option>`)
                     .join('')}
                 </select>
               </div>
-              <div class="grid grid-cols-2 gap-2">
-                <div>
-                  <label class="font-medium text-slate-500">Entry Type</label>
-                  <select id="adjDirectionSelect" class="w-full p-2.5 rounded-xl border border-slate-200 font-bold mt-0.5">
-                    <option value="CREDIT">+ Credit (Add Balance)</option>
-                    <option value="DEBIT">- Debit (Deduct Balance)</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="font-medium text-slate-500">Amount (Rs.)</label>
-                  <input id="adjAmountInput" type="number" min="1" placeholder="500" class="w-full p-2.5 rounded-xl border border-slate-200 font-bold mt-0.5" required />
-                </div>
+              <div>
+                <label class="font-bold text-slate-700">Adjustment Amount (Rs.)</label>
+                <input id="adjAmountInput" type="number" placeholder="e.g. 500 or -500" class="w-full mt-1 p-2.5 rounded-xl border border-slate-200 font-extrabold" required />
               </div>
               <div>
-                <label class="font-medium text-slate-500">Audit Remark / Reason (Required)</label>
-                <input id="adjRemarkInput" type="text" placeholder="e.g. Reconciling Kartik bank deposit mismatch" class="w-full p-2.5 rounded-xl border border-slate-200 mt-0.5" required />
+                <label class="font-bold text-slate-700">Remark / Reason</label>
+                <input id="adjRemarkInput" type="text" placeholder="e.g. Opening balance reconciliation" class="w-full mt-1 p-2.5 rounded-xl border border-slate-200" required />
               </div>
-              <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white font-bold">Post Direct Ledger Entry</button>
+              <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white font-bold">Post Direct Adjustment</button>
             </form>
           </div>
         `);
-
-        document.getElementById('directLedgerAdjustForm').onsubmit = (e) => {
+        document.getElementById('directAdjustForm').onsubmit = (e) => {
           e.preventDefault();
-          const mId = document.getElementById('adjMemberSelect').value;
-          const dir = document.getElementById('adjDirectionSelect').value;
-          const rawAmt = Math.max(0, Number(document.getElementById('adjAmountInput').value) || 0);
+          const targetId = document.getElementById('adjMemberSelect').value;
+          const amt = Number(document.getElementById('adjAmountInput').value) || 0;
           const remark = document.getElementById('adjRemarkInput').value.trim();
-          const target = state.members.find((m) => m.id === mId);
-          if (!target || !canManageTargetMember(user, target)) {
-            showToast('You do not have permission to adjust this account.', 'error');
+          if (amt === 0 || !remark) {
+            showToast('Enter a non-zero amount and a remark.', 'error');
             return;
           }
-          if (rawAmt <= 0 || !remark) {
-            showToast('Please enter a valid amount and remark.', 'error');
-            return;
-          }
-          const signedAmount = dir === 'DEBIT' ? -rawAmt : rawAmt;
-          const entryId = 'adj_' + Date.now();
-          const ts = getKathmanduTimestamp();
-
+          const targetM = state.members.find((m) => m.id === targetId);
           state.receipts.push({
-            id: entryId,
-            memberId: target.id,
+            id: 'adj_' + Date.now(),
+            memberId: targetId,
             bsYear: state.currentBsYear,
             bsMonthIndex: state.currentBsMonthIndex,
             bsDate: getCurrentBsDateStr(),
-            savingAmount: signedAmount,
+            savingAmount: amt,
             generalPrincipal: 0,
             generalInterest: 0,
             emergencyPrincipal: 0,
             emergencyInterest: 0,
             fineAmount: 0,
-            isEarlySettlement: false,
+            paymentMethod: 'Direct Adjustment',
+            referenceNo: '',
+            proofImage: '',
             isDirectAdjustment: true,
             adjustmentRemark: remark,
-            paymentMethod: 'Admin Ledger Adjustment',
-            referenceNo: entryId.toUpperCase(),
-            proofImage: '',
             status: 'VERIFIED',
             reviewedBy: user.name,
-            rejectReason: '',
-            timestampNpt: ts
+            timestampNpt: getKathmanduTimestamp()
           });
-
-          if (!Array.isArray(state.adjustments)) state.adjustments = [];
-          state.adjustments.unshift({
-            id: entryId,
-            memberId: target.id,
-            memberName: target.name,
-            amount: signedAmount,
-            remark,
-            adjustedBy: user.name,
-            timestampNpt: ts
-          });
-
-          logGroupTransaction(
-            'ADJUSTMENT',
-            `Ledger Adjustment (${signedAmount >= 0 ? '+' : '-'}${formatRs(rawAmt)}) — ${target.name}: ${remark}`,
-            rawAmt,
-            user.name
-          );
+          logGroupTransaction('ADJUSTMENT', `Direct Adjustment (${targetM ? targetM.name : 'Member'}): ${remark}`, amt, user.name);
           closeModal();
           saveState();
-          showToast(`Direct ledger entry posted for ${target.name}!`, 'success');
+          showToast('Direct ledger adjustment posted!', 'success');
           render();
         };
       };
 
-      const directAdjBtn = document.getElementById('openDirectAdjustModalBtn');
-      if (directAdjBtn && isAdminOrCoAdmin(user)) {
-        directAdjBtn.onclick = () => openDirectAdjustmentModal(directAdjBtn.getAttribute('data-adjust-member'));
+      const directAdjLedgerBtn = document.getElementById('openDirectAdjustModalBtn');
+      if (directAdjLedgerBtn) {
+        directAdjLedgerBtn.onclick = () => openDirectAdjustModal(directAdjLedgerBtn.getAttribute('data-adjust-member'));
       }
 
-      const adminSettingsDirectAdjBtn = document.getElementById('adminSettingsDirectAdjustBtn');
-      if (adminSettingsDirectAdjBtn && isAdminOrCoAdmin(user)) {
-        adminSettingsDirectAdjBtn.onclick = () => openDirectAdjustmentModal(state.adminInspectMemberId || user.id);
+      const directAdjAdminBtn = document.getElementById('adminSettingsDirectAdjustBtn');
+      if (directAdjAdminBtn) {
+        directAdjAdminBtn.onclick = () => openDirectAdjustModal(state.adminInspectMemberId);
       }
 
-      const exitBtn = document.getElementById('openFinalExitModalBtn');
-      if (exitBtn && user.role === 'ADMIN') {
-        exitBtn.onclick = () => {
-          if (user.role !== 'ADMIN') {
-            showToast('Only Primary Admin can perform final settlement & member exit.', 'error');
+      const finalExitBtn = document.getElementById('openFinalExitModalBtn');
+      if (finalExitBtn) {
+        finalExitBtn.onclick = () => {
+          const targetId = finalExitBtn.getAttribute('data-exit-member');
+          const targetM = state.members.find((m) => m.id === targetId && m.active);
+          if (!targetM || !canManageTargetMember(user, targetM)) {
+            showToast('You do not have permission to exit this member.', 'error');
             return;
           }
-          const mId = exitBtn.getAttribute('data-exit-member');
-          const m = state.members.find((x) => x.id === mId);
-          if (!m) return;
-          const eq = computeMemberEqualEquity(m.id);
-          const mLoans = state.loans.filter((l) => l.memberId === m.id && l.status === 'DISBURSED' && l.remainingPrincipal > 0);
-          const loanDue = mLoans.reduce((s, l) => s + (Number(l.remainingPrincipal) || 0) + computeLoanDueInterest(l), 0);
-          const netPayout = eq.totalEquity - loanDue;
+          const activeLoans = state.loans.filter(
+            (l) => l.memberId === targetM.id && l.status === 'DISBURSED' && (Number(l.remainingPrincipal) || 0) > 0
+          );
+          const loanRem = activeLoans.reduce((s, l) => s + (Number(l.remainingPrincipal) || 0), 0);
+          const eq = computeMemberEqualEquity(targetM.id);
+          const netPayout = eq.totalEquity - loanRem;
 
           openModal(`
             <div class="space-y-3 text-xs">
-              <div class="flex items-center justify-between">
-                <h3 class="text-base font-extrabold text-rose-700">Final Settlement & Exit</h3>
+              <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                <h3 class="text-base font-extrabold text-rose-700">🚪 Final Settlement &amp; Exit</h3>
                 <button onclick="closeModal()" class="text-slate-400 text-xl font-bold">&times;</button>
               </div>
-              <p class="text-slate-600">Closing cooperative membership for <b>${m.name}</b>:</p>
-              <div class="p-3 rounded-2xl bg-slate-50 space-y-1.5 font-bold">
-                <div class="flex justify-between"><span>Gross Member Equity:</span><span>${formatRs(eq.totalEquity)}</span></div>
-                <div class="flex justify-between text-rose-600"><span>Less Unpaid Loan + Interest:</span><span>-${formatRs(loanDue)}</span></div>
-                <div class="flex justify-between text-sm font-extrabold border-t border-slate-200 pt-1.5 text-emerald-700">
-                  <span>Net Exit Settlement Payout:</span><span>${formatRs(netPayout)}</span>
+              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+                <p class="font-extrabold text-slate-900">${targetM.name} (@${targetM.username})</p>
+                <div class="flex justify-between"><span>Equal Saving:</span><b>${formatRs(eq.equalBaseSaving)}</b></div>
+                <div class="flex justify-between"><span>Profit Share:</span><b class="text-emerald-700">+${formatRs(eq.equalProfitShare)}</b></div>
+                <div class="flex justify-between"><span>Active Loan Balance:</span><b class="text-rose-600">-${formatRs(loanRem)}</b></div>
+                <div class="flex justify-between border-t border-slate-200 pt-1.5 text-sm font-extrabold text-indigo-900">
+                  <span>Net Final Settlement:</span><span>${formatRs(netPayout)}</span>
                 </div>
               </div>
-              <button id="confirmFinalExitBtn" type="button" class="w-full py-3 rounded-2xl bg-rose-600 text-white font-bold">
-                Confirm Final Settlement & Close Account
-              </button>
+              ${
+                loanRem > 0
+                  ? `<div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 font-semibold">
+                      ⚠️ This member still has ${formatRs(loanRem)} in active loans. Settle or deduct it before exiting.
+                    </div>`
+                  : ''
+              }
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <button onclick="closeModal()" type="button" class="py-2.5 rounded-2xl bg-slate-100 text-slate-700 font-bold">Cancel</button>
+                <button id="confirmFinalExitBtn" type="button" class="py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold">Confirm Exit</button>
+              </div>
             </div>
           `);
 
           document.getElementById('confirmFinalExitBtn').onclick = () => {
-            mLoans.forEach((l) => {
-              l.remainingPrincipal = 0;
-              l.status = 'SETTLED';
-            });
-            m.active = false;
-            m.exitedBs = getCurrentBsDateStr();
-            if (state.adminInspectMemberId === m.id) {
-              const nextActive = state.members.find((x) => x.active && x.id !== m.id);
-              state.adminInspectMemberId = nextActive ? nextActive.id : user.id;
-            }
-            logGroupTransaction('EXIT', `Final Settlement & Exit — ${m.name}`, netPayout, user.name);
-            if (state.currentUserId === m.id) state.currentUserId = null;
+            targetM.active = false;
+            targetM.exitedBs = getCurrentBsDateStr();
+            const nextActive = state.members.find((m) => m.active);
+            state.adminInspectMemberId = nextActive ? nextActive.id : user.id;
+            logGroupTransaction('EXIT', `Final Settlement & Exit — ${targetM.name}`, netPayout, user.name);
             closeModal();
             saveState();
-            showToast(`${m.name} settled & exited (${formatRs(netPayout)}).`, 'success');
+            showToast(`${targetM.name} has been settled and exited.`, 'success');
             render();
           };
         };
@@ -4324,10 +4576,20 @@
       document.querySelectorAll('[data-cfilter]').forEach((btn) => {
         btn.onclick = () => {
           state.communityFilter = btn.getAttribute('data-cfilter');
+          state.communityPostsLimit = 10;
           saveState(true);
           render();
         };
       });
+
+      const loadMorePostsBtn = document.getElementById('loadMorePostsBtn');
+      if (loadMorePostsBtn) {
+        loadMorePostsBtn.onclick = () => {
+          state.communityPostsLimit = (Number(state.communityPostsLimit) || 10) + 10;
+          saveState(true);
+          render();
+        };
+      }
 
       const markReadBtn = document.getElementById('markAllReadBtn');
       if (markReadBtn) {
@@ -4476,46 +4738,95 @@
         };
       });
 
-      document.querySelectorAll('[data-approve-rec]').forEach((btn) => {
+      document.querySelectorAll('[data-admin-member-view]').forEach((btn) => {
         btn.onclick = () => {
-          const rec = state.receipts.find((r) => r.id === btn.getAttribute('data-approve-rec'));
-          if (!rec || rec.status !== 'PENDING') return;
+          state.adminMemberView = btn.getAttribute('data-admin-member-view') === 'grid' ? 'grid' : 'list';
+          saveState(true);
+          render();
+        };
+      });
+
+      document.querySelectorAll('[data-approve-rec]').forEach((btn) => {
+        btn.onclick = (e) => {
+          e.preventDefault();
+          if (!isAdminOrCoAdmin(user)) {
+            showToast('Only Admin or Co-Admin can verify receipts.', 'error');
+            return;
+          }
+          const targetId = String(btn.getAttribute('data-approve-rec') || '');
+          const rec = state.receipts.find((r) => String(r.id) === targetId);
+          if (!rec) {
+            showToast('Receipt not found.', 'error');
+            return;
+          }
+          if (rec.status !== 'PENDING') {
+            showToast(`Receipt is already ${rec.status}.`, 'info');
+            render();
+            return;
+          }
+
           rec.status = 'VERIFIED';
           rec.reviewedBy = user.name;
 
-          if ((rec.generalPrincipal || 0) > 0) {
-            const gLoan = state.loans.find(
-              (l) => l.memberId === rec.memberId && l.type !== 'EMERGENCY' && l.status === 'DISBURSED' && l.remainingPrincipal > 0
+          if ((Number(rec.generalPrincipal) || 0) > 0) {
+            const genLoan = state.loans.find(
+              (l) =>
+                String(l.memberId) === String(rec.memberId) &&
+                l.type !== 'EMERGENCY' &&
+                l.status === 'DISBURSED' &&
+                (Number(l.remainingPrincipal) || 0) > 0
             );
-            if (gLoan) {
-              gLoan.remainingPrincipal = Math.max(0, gLoan.remainingPrincipal - rec.generalPrincipal);
-              gLoan.installmentsPaid = Math.min(gLoan.installmentsTotal, (gLoan.installmentsPaid || 0) + 1);
-              if (gLoan.remainingPrincipal === 0) gLoan.status = 'SETTLED';
+            if (genLoan) {
+              genLoan.remainingPrincipal = Math.max(0, (Number(genLoan.remainingPrincipal) || 0) - Number(rec.generalPrincipal));
+              genLoan.installmentsPaid = (Number(genLoan.installmentsPaid) || 0) + 1;
+              if (genLoan.remainingPrincipal <= 0 || rec.isEarlySettlement) {
+                genLoan.remainingPrincipal = 0;
+                genLoan.status = 'SETTLED';
+              }
             }
           }
 
-          if ((rec.emergencyPrincipal || 0) > 0) {
-            const eLoan = state.loans.find(
-              (l) => l.memberId === rec.memberId && l.type === 'EMERGENCY' && l.status === 'DISBURSED' && l.remainingPrincipal > 0
+          if ((Number(rec.emergencyPrincipal) || 0) > 0) {
+            const emgLoan = state.loans.find(
+              (l) =>
+                String(l.memberId) === String(rec.memberId) &&
+                l.type === 'EMERGENCY' &&
+                l.status === 'DISBURSED' &&
+                (Number(l.remainingPrincipal) || 0) > 0
             );
-            if (eLoan) {
-              eLoan.remainingPrincipal = Math.max(0, eLoan.remainingPrincipal - rec.emergencyPrincipal);
-              eLoan.installmentsPaid = Math.min(eLoan.installmentsTotal, (eLoan.installmentsPaid || 0) + 1);
-              if (eLoan.remainingPrincipal === 0) eLoan.status = 'SETTLED';
+            if (emgLoan) {
+              emgLoan.remainingPrincipal = Math.max(0, (Number(emgLoan.remainingPrincipal) || 0) - Number(rec.emergencyPrincipal));
+              emgLoan.installmentsPaid = (Number(emgLoan.installmentsPaid) || 0) + 1;
+              if (emgLoan.remainingPrincipal <= 0) {
+                emgLoan.remainingPrincipal = 0;
+                emgLoan.status = 'SETTLED';
+              }
             }
           }
 
-          const m = state.members.find((x) => x.id === rec.memberId) || { name: 'Member' };
-          const tot =
-            (rec.savingAmount || 0) +
-            (rec.generalPrincipal || 0) +
-            (rec.generalInterest || 0) +
-            (rec.emergencyPrincipal || 0) +
-            (rec.emergencyInterest || 0) +
-            (rec.fineAmount || 0);
-          logGroupTransaction('RECEIPT', `Payment Verified — ${m.name}`, tot, user.name);
+          const m = state.members.find((x) => String(x.id) === String(rec.memberId)) || { name: 'Member' };
+          const totalAmt =
+            (Number(rec.savingAmount) || 0) +
+            (Number(rec.generalPrincipal) || 0) +
+            (Number(rec.generalInterest) || 0) +
+            (Number(rec.emergencyPrincipal) || 0) +
+            (Number(rec.emergencyInterest) || 0) +
+            (Number(rec.fineAmount) || 0);
+
+          if (!Array.isArray(state.notifications)) state.notifications = [];
+          state.notifications.unshift({
+            id: 'rec_ver_' + Date.now(),
+            targetUserId: rec.memberId,
+            type: 'RECEIPT',
+            title: `✅ Payment Verified (${formatRs(totalAmt)})`,
+            body: `Your ${rec.paymentMethod || 'payment'} receipt for ${rec.bsDate} BS was verified by ${user.name}.`,
+            readBy: [],
+            timestampNpt: getKathmanduTimestamp()
+          });
+
+          logGroupTransaction('RECEIPT', `Payment Verified — ${m.name}`, totalAmt, user.name);
           saveState();
-          showToast('Payment verified & posted to ledger!', 'success');
+          showToast(`Receipt verified for ${m.name}!`, 'success');
           render();
         };
       });
@@ -4534,42 +4845,63 @@
       });
 
       document.querySelectorAll('[data-approve-loan]').forEach((btn) => {
-        btn.onclick = () => {
-          if (!isAdminOrCoAdmin(user)) return;
-          const loan = state.loans.find((l) => l.id === btn.getAttribute('data-approve-loan'));
-          if (!loan || loan.status !== 'PENDING') return;
-          loan.status = 'APPROVED';
-          loan.approvedBy = user.name;
-          loan.approvedDateStr = getCurrentBsDateStr();
-          const m = state.members.find((x) => x.id === loan.memberId) || { name: 'Member' };
-          state.notifications.unshift({
-            id: 'loan_app_' + Date.now(),
-            targetUserId: loan.memberId,
-            type: 'LOAN',
-            title: `✅ ${loan.type} Loan Approved (${formatRs(loan.principal)})`,
-            body:
+        btn.onclick = (e) => {
+          e.preventDefault();
+          try {
+            if (!isAdminOrCoAdmin(user)) {
+              showToast('Only Admin or Co-Admin can approve loans.', 'error');
+              return;
+            }
+            const targetId = String(btn.getAttribute('data-approve-loan') || '');
+            const loan = state.loans.find((l) => String(l.id) === targetId);
+            if (!loan) {
+              showToast('Loan record not found.', 'error');
+              return;
+            }
+            if (loan.status !== 'PENDING') {
+              showToast(`Loan is already ${loan.status}.`, 'info');
+              render();
+              return;
+            }
+            loan.status = 'APPROVED';
+            loan.approvedBy = user.name;
+            loan.approvedDateStr = getCurrentBsDateStr();
+            const m = state.members.find((x) => String(x.id) === String(loan.memberId)) || { name: 'Member' };
+            if (!Array.isArray(state.notifications)) state.notifications = [];
+            state.notifications.unshift({
+              id: 'loan_app_' + Date.now(),
+              targetUserId: loan.memberId,
+              type: 'LOAN',
+              title: `✅ ${loan.type} Loan Approved (${formatRs(loan.principal)})`,
+              body:
+                loan.type === 'EMERGENCY'
+                  ? `Approved by ${user.name}. Ready for disbursement on any day (7 days interest-free upon disbursement).`
+                  : `Approved by ${user.name}. Scheduled for disbursement on Meeting Day (Day ${state.rules.meetingDayBs}).`,
+              readBy: [],
+              timestampNpt: getKathmanduTimestamp()
+            });
+            logGroupTransaction('LOAN', `${loan.type} Loan Approved — ${m.name}`, loan.principal, user.name);
+            saveState();
+            showToast(
               loan.type === 'EMERGENCY'
-                ? `Approved by ${user.name}. Ready for disbursement on any day (7 days interest-free upon disbursement).`
-                : `Approved by ${user.name}. Scheduled for disbursement on Meeting Day (Day ${state.rules.meetingDayBs}).`,
-            readBy: [],
-            timestampNpt: getKathmanduTimestamp()
-          });
-          logGroupTransaction('LOAN', `${loan.type} Loan Approved — ${m.name}`, loan.principal, user.name);
-          saveState();
-          showToast(
-            loan.type === 'EMERGENCY'
-              ? 'Emergency loan approved! Ready to disburse anytime.'
-              : `Normal loan approved! Queued for Meeting Day (Day ${state.rules.meetingDayBs}).`,
-            'success'
-          );
-          render();
+                ? 'Emergency loan approved! Ready to disburse anytime.'
+                : `Normal loan approved! Queued for Meeting Day (Day ${state.rules.meetingDayBs}).`,
+              'success'
+            );
+            render();
+          } catch (err) {
+            console.error('Approve loan error:', err);
+            showToast('Could not approve loan: ' + (err && err.message ? err.message : 'Unknown error'), 'error');
+          }
         };
       });
 
       document.querySelectorAll('[data-disburse-loan]').forEach((btn) => {
-        btn.onclick = () => {
+        btn.onclick = (e) => {
+          e.preventDefault();
           if (!isAdminOrCoAdmin(user)) return;
-          const loan = state.loans.find((l) => l.id === btn.getAttribute('data-disburse-loan'));
+          const targetId = String(btn.getAttribute('data-disburse-loan') || '');
+          const loan = state.loans.find((l) => String(l.id) === targetId);
           if (!loan || (loan.status !== 'APPROVED' && loan.status !== 'PENDING')) return;
           loan.status = 'DISBURSED';
           if (!loan.approvedBy) loan.approvedBy = user.name;
@@ -4928,12 +5260,6 @@
       if (downloadHtmlBtn && user.role === 'ADMIN') {
         downloadHtmlBtn.onclick = () => {
           const cloneDoc = document.documentElement.cloneNode(true);
-          // Strip runtime-injected Tailwind style tags so exported index.html stays clean & compact
-          cloneDoc.querySelectorAll('head style').forEach((styleEl) => {
-            if ((styleEl.textContent || '').includes('--tw-')) {
-              styleEl.remove();
-            }
-          });
           ['topbarContainer', 'mainContent', 'bottomNavContainer', 'toastContainer', 'modalBox'].forEach((id) => {
             const el = cloneDoc.querySelector('#' + id);
             if (el) el.innerHTML = '';
@@ -5123,10 +5449,12 @@
 
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', () => {
+        syncTodayBsDate();
         render();
         initCloudSync();
       });
     } else {
+      syncTodayBsDate();
       render();
       initCloudSync();
     }
