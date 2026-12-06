@@ -66,6 +66,22 @@
       roomId: 'nabhs_main_group'
     };
 
+    const FB_CONFIG_STORAGE_KEY = 'NABHS_FB_CONFIG_ONLY';
+
+    function loadSavedFirebaseConfig() {
+      if (hasValidFirebaseConfig(RUNTIME_FIREBASE_CONFIG)) {
+        return { ...RUNTIME_FIREBASE_CONFIG };
+      }
+      try {
+        const raw = localStorage.getItem(FB_CONFIG_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (hasValidFirebaseConfig(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return { ...RUNTIME_FIREBASE_CONFIG };
+    }
+
     function createEmptyGroupData() {
       return {
         groupName: 'NABHS Cooperative',
@@ -99,7 +115,7 @@
 
     let state = {
       ...createEmptyGroupData(),
-      firebaseConfig: { ...RUNTIME_FIREBASE_CONFIG },
+      firebaseConfig: loadSavedFirebaseConfig(),
       language: 'EN',
       currentUserId: null,
       activeTab: 'home',
@@ -4047,6 +4063,9 @@
           appId: document.getElementById('fbAppId').value.trim(),
           roomId: document.getElementById('fbRoomId').value.trim() || 'nabhs_main_group'
         };
+        try {
+          localStorage.setItem(FB_CONFIG_STORAGE_KEY, JSON.stringify(state.firebaseConfig));
+        } catch (err) {}
         firestoreDb = null;
         closeModal();
         initFirebaseAuthAndStream();
