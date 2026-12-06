@@ -1,9 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" __gcrremoteframetoken="ee457ece20606b01b3455260b0df4dbd"><head>
+<html lang="en">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>NABHS — Cooperative Saving &amp; Loan System</title>
-  <script src="https://apis.google.com/_/scs/abc-static/_/js/k=gapi.lb.en.smUXTMp7CeY.O/m=gapi_iframes/rt=j/sv=1/d=1/ed=1/rs=AHpOoo_-UMASGI-dbLvJPxfO6N46l3l46A/cb=gapi.loaded_0?le=scs" async=""></script><script src="https://cdn.tailwindcss.com"></script>
+  <meta name="application-name" content="NABHS">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="NABHS">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#071936">
+  <link id="appleTouchIconLink" rel="apple-touch-icon" href="">
+  <link id="pwaManifestLink" rel="manifest" href="">
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
@@ -27,272 +35,42 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
     .animate-pop { animation: popIn 0.2s ease-out forwards; }
+    @media print {
+      body {
+        background-color: #ffffff !important;
+        color: #0f172a !important;
+      }
+      #appShell {
+        max-width: 100% !important;
+        box-shadow: none !important;
+        background-color: #ffffff !important;
+      }
+      header,
+      nav,
+      #openAiBtn,
+      #toastContainer,
+      #modalBackdrop,
+      .no-print {
+        display: none !important;
+      }
+      #mainContent {
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      section {
+        box-shadow: none !important;
+        border-color: #cbd5e1 !important;
+        break-inside: avoid;
+      }
+    }
   </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.left-1\/2{left:50%}.top-4{top:1rem}.bottom-0{bottom:0px}.bottom-20{bottom:5rem}.right-4{right:1rem}.top-0{top:0px}.z-50{z-index:50}.z-30{z-index:30}.mx-1{margin-left:0.25rem;margin-right:0.25rem}.mb-1{margin-bottom:0.25rem}.mb-0\.5{margin-bottom:0.125rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-16{height:4rem}.h-4{height:1rem}.h-4\/5{height:80%}.h-8{height:2rem}.h-1\.5{height:0.375rem}.h-9{height:2.25rem}.h-full{height:100%}.h-11{height:2.75rem}.max-h-\[90vh\]{max-height:90vh}.min-h-screen{min-height:100vh}.w-\[92\%\]{width:92%}.w-full{width:100%}.w-16{width:4rem}.w-4{width:1rem}.w-4\/5{width:80%}.w-8{width:2rem}.w-9{width:2.25rem}.w-11{width:2.75rem}.min-w-0{min-width:0px}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-pointer{cursor:pointer}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2\.5{gap:0.625rem}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-0\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.125rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.125rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.overflow-x-hidden{overflow-x:hidden}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-pre-line{white-space:pre-line}.rounded-2xl{border-radius:1rem}.rounded-\[2rem\]{border-radius:2rem}.rounded-full{border-radius:9999px}.rounded-3xl{border-radius:1.5rem}.rounded-xl{border-radius:0.75rem}.rounded-t-3xl{border-top-left-radius:1.5rem;border-top-right-radius:1.5rem}.border{border-width:1px}.border-t{border-top-width:1px}.border-b{border-bottom-width:1px}.border-rose-200\/80{border-color:rgb(254 205 211 / 0.8)}.border-sky-400\/20{border-color:rgb(56 189 248 / 0.2)}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/80{border-color:rgb(226 232 240 / 0.8)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-indigo-200\/80{border-color:rgb(199 210 254 / 0.8)}.border-amber-200\/80{border-color:rgb(253 230 138 / 0.8)}.border-amber-200\/70{border-color:rgb(253 230 138 / 0.7)}.border-emerald-200\/70{border-color:rgb(167 243 208 / 0.7)}.border-emerald-600{--tw-border-opacity:1;border-color:rgb(5 150 105 / var(--tw-border-opacity, 1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254 / var(--tw-border-opacity, 1))}.border-indigo-200\/70{border-color:rgb(199 210 254 / 0.7)}.border-rose-200\/70{border-color:rgb(254 205 211 / 0.7)}.border-sky-200\/80{border-color:rgb(186 230 253 / 0.8)}.border-slate-200\/60{border-color:rgb(226 232 240 / 0.6)}.border-slate-200\/70{border-color:rgb(226 232 240 / 0.7)}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-emerald-200\/80{border-color:rgb(167 243 208 / 0.8)}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(253 164 175 / var(--tw-border-opacity, 1))}.bg-slate-200\/70{background-color:rgb(226 232 240 / 0.7)}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-900\/50{background-color:rgb(15 23 42 / 0.5)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-\[\#071936\]{--tw-bg-opacity:1;background-color:rgb(7 25 54 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-100\/90{background-color:rgb(241 245 249 / 0.9)}.bg-indigo-50\/90{background-color:rgb(238 242 255 / 0.9)}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-50\/70{background-color:rgb(255 251 235 / 0.7)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-emerald-50\/70{background-color:rgb(236 253 245 / 0.7)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-emerald-800{--tw-bg-opacity:1;background-color:rgb(6 95 70 / var(--tw-bg-opacity, 1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-rose-50\/70{background-color:rgb(255 241 242 / 0.7)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-slate-200\/80{background-color:rgb(226 232 240 / 0.8)}.bg-slate-50\/90{background-color:rgb(248 250 252 / 0.9)}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-white\/15{background-color:rgb(255 255 255 / 0.15)}.bg-indigo-50\/20{background-color:rgb(238 242 255 / 0.2)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-\[\#047857\]{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.bg-\[\#0f172a\]{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-\[\#be123c\]{--tw-bg-opacity:1;background-color:rgb(190 18 60 / var(--tw-bg-opacity, 1))}.bg-\[\#f59e0b\]{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-50\/75{background-color:rgb(236 253 245 / 0.75)}.bg-emerald-50\/90{background-color:rgb(236 253 245 / 0.9)}.bg-rose-50\/75{background-color:rgb(255 241 242 / 0.75)}.bg-rose-700{--tw-bg-opacity:1;background-color:rgb(190 18 60 / var(--tw-bg-opacity, 1))}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.from-\[\#0f172a\]{--tw-gradient-from:#0f172a var(--tw-gradient-from-position);--tw-gradient-to:rgb(15 23 42 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#5b21b6\]{--tw-gradient-from:#5b21b6 var(--tw-gradient-from-position);--tw-gradient-to:rgb(91 33 182 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#1e1b4b\]{--tw-gradient-from:#1e1b4b var(--tw-gradient-from-position);--tw-gradient-to:rgb(30 27 75 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-indigo-50\/90{--tw-gradient-from:rgb(238 242 255 / 0.9) var(--tw-gradient-from-position);--tw-gradient-to:rgb(238 242 255 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-\[\#1e1b4b\]{--tw-gradient-to:rgb(30 27 75 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #1e1b4b var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-\[\#312e81\]{--tw-gradient-to:rgb(49 46 129 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #312e81 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-\[\#17153b\]{--tw-gradient-to:#17153b var(--tw-gradient-to-position)}.to-\[\#6d28d9\]{--tw-gradient-to:#6d28d9 var(--tw-gradient-to-position)}.to-\[\#4c1d95\]{--tw-gradient-to:#4c1d95 var(--tw-gradient-to-position)}.to-slate-50{--tw-gradient-to:#f8fafc var(--tw-gradient-to-position)}.p-0{padding:0px}.p-5{padding:1.25rem}.p-3\.5{padding:0.875rem}.p-6{padding:1.5rem}.p-0\.5{padding:0.125rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-1\.5{padding:0.375rem}.p-2\.5{padding:0.625rem}.px-4{padding-left:1rem;padding-right:1rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-8{padding-top:2rem;padding-bottom:2rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.pt-3\.5{padding-top:0.875rem}.pt-1{padding-top:0.25rem}.pb-0\.5{padding-bottom:0.125rem}.pt-0\.5{padding-top:0.125rem}.pb-2{padding-bottom:0.5rem}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.font-normal{font-weight:400}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-tight{line-height:1.25}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163 / var(--tw-text-opacity, 1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-indigo-900{--tw-text-opacity:1;color:rgb(49 46 129 / var(--tw-text-opacity, 1))}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11 / var(--tw-text-opacity, 1))}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-700\/80{color:rgb(180 83 9 / 0.8)}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-emerald-600\/80{color:rgb(5 150 105 / 0.8)}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-indigo-200{--tw-text-opacity:1;color:rgb(199 210 254 / var(--tw-text-opacity, 1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-rose-600\/80{color:rgb(225 29 72 / 0.8)}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57 / var(--tw-text-opacity, 1))}.text-sky-200{--tw-text-opacity:1;color:rgb(186 230 253 / var(--tw-text-opacity, 1))}.text-sky-500{--tw-text-opacity:1;color:rgb(14 165 233 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-rose-900{--tw-text-opacity:1;color:rgb(136 19 55 / var(--tw-text-opacity, 1))}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-indigo-600\/25{--tw-shadow-color:rgb(79 70 229 / 0.25);--tw-shadow:var(--tw-shadow-colored)}.shadow-indigo-600\/30{--tw-shadow-color:rgb(79 70 229 / 0.3);--tw-shadow:var(--tw-shadow-colored)}.shadow-indigo-500\/20{--tw-shadow-color:rgb(99 102 241 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-600:hover{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-800:hover{--tw-bg-opacity:1;background-color:rgb(6 95 70 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-100:hover{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-800:hover{--tw-bg-opacity:1;background-color:rgb(159 18 57 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200\/80:hover{background-color:rgb(226 232 240 / 0.8)}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.hover\:from-\[\#4c1d95\]:hover{--tw-gradient-from:#4c1d95 var(--tw-gradient-from-position);--tw-gradient-to:rgb(76 29 149 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-\[\#5b21b6\]:hover{--tw-gradient-to:#5b21b6 var(--tw-gradient-to-position)}.hover\:text-slate-700:hover{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.hover\:opacity-90:hover{opacity:0.9}.hover\:opacity-95:hover{opacity:0.95}.focus\:border-indigo-600:focus{--tw-border-opacity:1;border-color:rgb(79 70 229 / var(--tw-border-opacity, 1))}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}@media (min-width: 640px){.sm\:items-center{align-items:center}.sm\:rounded-3xl{border-radius:1.5rem}.sm\:p-4{padding:1rem}}</style><script src="https://apis.google.com/js/api.js?onload=__iframefcb759638" type="text/javascript" charset="UTF-8" gapi_processed="true"></script></head>
+</head>
 <body class="min-h-screen flex flex-col items-center bg-slate-200/70">
   <!-- Mobile App Shell -->
   <div id="appShell" class="w-full max-w-md min-h-screen bg-slate-50 shadow-xl flex flex-col relative overflow-x-hidden">
-    <div id="topbarContainer">
-        <header class="sticky top-0 z-30 bg-white border-b border-slate-200/80 px-3.5 py-2.5 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5 min-w-0">
-            
-        <div class="w-9 h-9 rounded-2xl bg-[#071936] flex items-center justify-center shadow-sm border border-sky-400/20 shrink-0">
-          <svg viewBox="0 0 64 64" class="w-4/5 h-4/5" fill="none">
-            <path d="M32 6L12 14V30C12 43.5 20.5 55.2 32 59C43.5 55.2 52 43.5 52 30V14L32 6Z" stroke="url(#nabhsGrad)" stroke-width="4" stroke-linejoin="round"></path>
-            <path d="M18 39L27 30L34 36L46 22" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
-            <path d="M39 22H46V29" stroke="#facc15" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
-            <defs>
-              <linearGradient id="nabhsGrad" x1="12" y1="6" x2="52" y2="59" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#38bdf8"></stop>
-                <stop offset="1" stop-color="#4ade80"></stop>
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
-      
-            <div class="min-w-0">
-              <h1 class="text-sm font-extrabold text-slate-900 truncate leading-tight">NABHS Group</h1>
-              <p class="text-[11px] font-medium text-slate-500 truncate">Mangsir 2083 · Day 20</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            
-        <button id="topbarLangToggleBtn" type="button" title="Switch Language (English / नेपाली)" class="px-2 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-[10px] font-bold text-slate-700 flex items-center gap-1">
-          <span>🇺🇸</span>
-          <span>EN</span>
-        </button>
-      
-            
-        <button id="topbarLiveCloudBtn" type="button" title="Live Cloud Auto-Synced" class="w-8 h-8 rounded-full border bg-sky-50 border-sky-200/80 hover:opacity-90 transition flex items-center justify-center">
-          <svg class="w-4 h-4 text-sky-500" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"></path>
-          </svg>
-        </button>
-      
-            <button id="topbarNotifBtn" type="button" class="relative w-8 h-8 rounded-full bg-amber-50 border border-amber-200/70 hover:bg-amber-100 flex items-center justify-center text-sm">
-              <span>🔔</span>
-              
-            </button>
-            <button id="openProfileBtn" type="button" title="My Profile" class="rounded-full hover:opacity-90">
-              <div class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-800 font-extrabold text-xs flex items-center justify-center border border-indigo-200">B</div>
-            </button>
-          </div>
-        </header>
-      </div>
-    <main id="mainContent" class="flex-1 px-4 pt-3.5 safe-pb space-y-4 overflow-y-auto">
-        <div class="grid grid-cols-3 gap-1 bg-white p-1.5 rounded-full border border-slate-200/80 shadow-2xs">
-          <button data-admintab="approvals" type="button" class="py-2 px-1.5 rounded-full text-[11px] font-extrabold transition flex items-center justify-center gap-1 text-slate-700"><span>✅</span><span>Approvals (0)</span></button>
-          <button data-admintab="members" type="button" class="py-2 px-1.5 rounded-full text-[11px] font-extrabold transition flex items-center justify-center gap-1 text-slate-700"><span>👥</span><span>Members</span></button>
-          <button data-admintab="settings" type="button" class="py-2 px-1.5 rounded-full text-[11px] font-extrabold transition flex items-center justify-center gap-1 bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white shadow-xs"><span>⚙️</span><span>Settings</span></button>
-        </div>
-
-        
-          <form id="groupBrandingForm" class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs space-y-3 text-xs">
-            <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5"><span>🏛️</span><span>Group Identity &amp; Logo</span></h3>
-            <div class="flex items-center gap-2.5">
-              
-        <div class="w-11 h-11 rounded-2xl bg-[#071936] flex items-center justify-center shadow-sm border border-sky-400/20 shrink-0">
-          <svg viewBox="0 0 64 64" class="w-4/5 h-4/5" fill="none">
-            <path d="M32 6L12 14V30C12 43.5 20.5 55.2 32 59C43.5 55.2 52 43.5 52 30V14L32 6Z" stroke="url(#nabhsGrad)" stroke-width="4" stroke-linejoin="round"></path>
-            <path d="M18 39L27 30L34 36L46 22" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
-            <path d="M39 22H46V29" stroke="#facc15" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
-            <defs>
-              <linearGradient id="nabhsGrad" x1="12" y1="6" x2="52" y2="59" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#38bdf8"></stop>
-                <stop offset="1" stop-color="#4ade80"></stop>
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
-      
-              <label for="groupLogoFileInput" class="px-3.5 py-2 rounded-full bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] hover:opacity-95 text-white font-bold text-[11px] cursor-pointer inline-flex items-center gap-1.5 shadow-xs">
-                <span>🖼️</span>
-                <span>Upload Group Logo</span>
-              </label>
-              <input id="groupLogoFileInput" type="file" accept="image/*" class="hidden">
-              <button id="removeGroupLogoBtn" type="button" class="px-3 py-2 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px]">Remove</button>
-            </div>
-            <div class="space-y-2">
-              <input id="settingGroupName" type="text" value="NABHS Group" class="w-full p-3.5 rounded-2xl bg-slate-50/90 border border-slate-200/80 font-extrabold text-slate-900 focus:bg-white focus:outline-none focus:border-indigo-600" required="">
-              <input id="settingGroupSubtitle" type="text" value="Better Saving | Smart lending" class="w-full p-3.5 rounded-2xl bg-slate-50/90 border border-slate-200/80 font-medium text-slate-700 focus:bg-white focus:outline-none focus:border-indigo-600">
-            </div>
-            <button type="submit" class="w-full py-3.5 rounded-2xl bg-[#0f172a] hover:bg-slate-800 text-white font-bold text-xs shadow-xs transition">Save Group Branding</button>
-          </form>
-
-          <form id="groupRulesForm" class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs space-y-3 text-xs">
-            <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5"><span>📐</span><span>Group Saving, Loan Limits &amp; Meeting Rules</span></h3>
-            <div class="grid grid-cols-2 gap-2.5">
-              <div>
-                <label class="text-[11px] text-slate-500 font-medium">Monthly Deposit (Rs.)</label>
-                <input id="ruleDeposit" type="number" value="3000" class="w-full mt-1 p-3 rounded-2xl bg-slate-50/90 border border-slate-200/80 font-extrabold text-slate-900">
-              </div>
-              <div>
-                <label class="text-[11px] text-slate-500 font-medium">Monthly Meeting Day (BS)</label>
-                <input id="ruleMeetingDay" type="number" value="30" class="w-full mt-1 p-3 rounded-2xl bg-slate-50/90 border border-slate-200/80 font-extrabold text-slate-900">
-              </div>
-              <div>
-                <label class="text-[11px] text-slate-500 font-medium">Max Normal Loan (Rs.)</label>
-                <input id="ruleMaxGenLoan" type="number" value="300000" class="w-full mt-1 p-3 rounded-2xl bg-slate-50/90 border border-slate-200/80 font-extrabold text-slate-900">
-              </div>
-              <div>
-                <label class="text-[11px] text-slate-500 font-medium">Max Emergency Loan (Rs.)</label>
-                <input id="ruleMaxEmgLoan" type="number" value="50000" class="w-full mt-1 p-3 rounded-2xl bg-slate-50/90 border border-slate-200/80 font-extrabold text-slate-900">
-              </div>
-            </div>
-            <div class="grid grid-cols-3 gap-2">
-              <div>
-                <label class="text-[11px] text-slate-500 font-medium">Normal Rate %</label>
-                <input id="ruleGenRate" type="number" step="0.1" value="0.5" class="w-full mt-1 p-3 rounded-2xl bg-slate-50/90 border border-slate-200/80 font-extrabold text-slate-900">
-              </div>
-              <div>
-                <label class="text-[11px] text-slate-500 font-medium">Emg. Rate %</label>
-                <input id="ruleEmgRate" type="number" step="0.1" value="2" class="w-full mt-1 p-3 rounded-2xl bg-slate-50/90 border border-slate-200/80 font-extrabold text-slate-900">
-              </div>
-              <div>
-                <label class="text-[11px] text-slate-500 font-medium">Emg. Free Days</label>
-                <input id="ruleGraceDays" type="number" value="7" class="w-full mt-1 p-3 rounded-2xl bg-slate-50/90 border border-slate-200/80 font-extrabold text-slate-900">
-              </div>
-            </div>
-            <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] hover:opacity-95 text-white font-bold text-xs shadow-md shadow-indigo-500/20 transition">Update Rules</button>
-          </form>
-
-          <section class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs space-y-3 text-xs">
-            <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5"><span>📅</span><span>Cycle &amp; Fiscal Year Close</span></h3>
-            <div class="grid grid-cols-2 gap-2.5">
-              <button id="advanceBsMonthBtn" type="button" class="py-3 rounded-2xl bg-[#f59e0b] hover:bg-amber-600 text-white font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-2xs transition">
-                <span>⏭️</span>
-                <span>Close Month</span>
-              </button>
-              <button id="closeFiscalYearBtn" type="button" class="py-3 rounded-2xl bg-[#be123c] hover:bg-rose-800 text-white font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-2xs transition">
-                <span>📕</span>
-                <span>Close Fiscal Year</span>
-              </button>
-            </div>
-
-            <button id="adminSettingsDirectAdjustBtn" type="button" class="w-full py-3 rounded-2xl bg-indigo-50/90 hover:bg-indigo-100 text-indigo-800 font-extrabold text-xs flex items-center justify-center gap-1.5 transition">
-              <span>⚖️</span>
-              <span>Direct Member Balance Adjustment (With Remarks)</span>
-            </button>
-
-            <div class="grid grid-cols-2 gap-2.5 pt-0.5">
-              <form id="addIncomeForm" class="p-3 rounded-2xl bg-emerald-50/75 border border-emerald-200/70 space-y-2">
-                <p class="text-[11px] font-extrabold text-emerald-800">+ Shared Income</p>
-                <input id="incTitle" type="text" placeholder="Title" class="w-full p-2.5 rounded-xl bg-white border border-emerald-200/80 text-xs font-medium" required="">
-                <input id="incAmount" type="number" placeholder="Rs." class="w-full p-2.5 rounded-xl bg-white border border-emerald-200/80 text-xs font-bold" required="">
-                <button type="submit" class="w-full py-2.5 rounded-xl bg-[#047857] hover:bg-emerald-800 text-white font-extrabold text-xs">Add</button>
-              </form>
-
-              <form id="addExpenseForm" class="p-3 rounded-2xl bg-rose-50/75 border border-rose-200/70 space-y-2">
-                <p class="text-[11px] font-extrabold text-rose-800">- Group Expense</p>
-                <input id="expTitle" type="text" placeholder="Title" class="w-full p-2.5 rounded-xl bg-white border border-rose-200/80 text-xs font-medium" required="">
-                <input id="expAmount" type="number" placeholder="Rs." class="w-full p-2.5 rounded-xl bg-white border border-rose-200/80 text-xs font-bold" required="">
-                <button type="submit" class="w-full py-2.5 rounded-xl bg-[#be123c] hover:bg-rose-800 text-white font-extrabold text-xs">Deduct</button>
-              </form>
-            </div>
-          </section>
-
-          
-        <section class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs space-y-3">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5"><span>🗂️</span><span>Closed Cycle Archives</span></h3>
-              <p class="text-[11px] font-medium text-indigo-600 mt-0.5">Monthly &amp; Fiscal Year Snapshots</p>
-            </div>
-            <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-extrabold shrink-0">0 Closed</span>
-          </div>
-
-          <div class="space-y-1.5">
-            <p class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700 flex items-center gap-1.5"><span>📕</span><span>FISCAL YEAR CLOSED SUMMARY</span></p>
-            <div class="p-3.5 rounded-2xl bg-slate-50/90 border border-slate-200/70 text-center text-[11px] font-medium text-slate-500">No fiscal year closed yet. Close Fiscal Year above to archive.</div>
-          </div>
-
-          <div class="space-y-1.5">
-            <p class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-800 flex items-center gap-1.5"><span>📅</span><span>MONTHLY CLOSED SUMMARY</span></p>
-            <div class="p-3.5 rounded-2xl bg-slate-50/90 border border-slate-200/70 text-center text-[11px] font-medium text-slate-500">No monthly cycle closed yet. Close Month above to log.</div>
-          </div>
-        </section>
-      
-
-          <section class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs space-y-3 text-xs">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5"><span>☁️</span><span>Cloud Sync &amp; Live Export</span></h3>
-              <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold uppercase">
-                SYNCED
-              </span>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2.5">
-              <button id="openFirebaseConfigBtn" type="button" class="py-3 px-2 rounded-2xl bg-indigo-50/90 hover:bg-indigo-100 text-indigo-800 font-extrabold text-[11px] flex items-center justify-center gap-1.5">
-                <span>🔌</span>
-                <span>Configure Firebase</span>
-              </button>
-              <button id="downloadLiveHtmlBtn" type="button" class="py-3 px-2 rounded-2xl bg-emerald-50/90 hover:bg-emerald-100 text-emerald-800 font-extrabold text-[11px] flex items-center justify-center gap-1.5">
-                <span>🌐</span>
-                <span>Live HTML</span>
-              </button>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2.5">
-              <button id="exportJsonBtn" type="button" class="py-3 px-2 rounded-2xl bg-slate-100 hover:bg-slate-200/80 text-slate-800 font-extrabold text-[11px] flex items-center justify-center gap-1.5">
-                <span>📥</span>
-                <span>JSON Backup</span>
-              </button>
-              <label for="importJsonInput" class="py-3 px-2 rounded-2xl bg-slate-100 hover:bg-slate-200/80 text-slate-800 font-extrabold text-[11px] flex items-center justify-center gap-1.5 cursor-pointer">
-                <span>📤</span>
-                <span>Restore JSON</span>
-              </label>
-              <input id="importJsonInput" type="file" accept=".json" class="hidden">
-            </div>
-
-            <button id="freshResetDataBtn" type="button" class="w-full py-3 px-3 rounded-2xl bg-rose-50 hover:bg-rose-100 border border-rose-200/80 text-rose-700 font-extrabold text-[11px] flex items-center justify-center gap-1.5 transition">
-                    <span>🗑️</span>
-                    <span>Fresh Start / Reset All Financial Data (Keep Members &amp; Firebase)</span>
-                  </button>
-          </section>
-        
-      </main>
-    <div id="bottomNavContainer">
-        <button id="openAiBtn" type="button" title="NABHS Smart AI" class="fixed bottom-20 right-4 z-30 flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white text-xs font-extrabold shadow-lg shadow-indigo-600/30 hover:opacity-95 transition">
-          <span>🤖</span>
-          <span>AI</span>
-        </button>
-
-        <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-white border-t border-slate-200/80 nav-pb">
-          <div class="grid grid-cols-5 py-1.5 px-1">
-            
-                  <button data-nav="home" type="button" class="relative mx-1 py-1.5 rounded-2xl flex flex-col items-center justify-center text-[10px] font-bold transition text-slate-500 hover:text-slate-700">
-                    <span class="text-base leading-none mb-0.5">🏠</span>
-                    <span>Home</span>
-                    
-                  </button>
-                
-                  <button data-nav="payloan" type="button" class="relative mx-1 py-1.5 rounded-2xl flex flex-col items-center justify-center text-[10px] font-bold transition text-slate-500 hover:text-slate-700">
-                    <span class="text-base leading-none mb-0.5">💸</span>
-                    <span>Pay/Loan</span>
-                    
-                  </button>
-                
-                  <button data-nav="ledger" type="button" class="relative mx-1 py-1.5 rounded-2xl flex flex-col items-center justify-center text-[10px] font-bold transition text-slate-500 hover:text-slate-700">
-                    <span class="text-base leading-none mb-0.5">📒</span>
-                    <span>Ledger</span>
-                    
-                  </button>
-                
-                  <button data-nav="community" type="button" class="relative mx-1 py-1.5 rounded-2xl flex flex-col items-center justify-center text-[10px] font-bold transition text-slate-500 hover:text-slate-700">
-                    <span class="text-base leading-none mb-0.5">💬</span>
-                    <span>Community</span>
-                    
-                  </button>
-                
-                  <button data-nav="admin" type="button" class="relative mx-1 py-1.5 rounded-2xl flex flex-col items-center justify-center text-[10px] font-bold transition bg-indigo-50/90 text-indigo-800">
-                    <span class="text-base leading-none mb-0.5">🛡️</span>
-                    <span>Admin</span>
-                    
-                  </button>
-                
-          </div>
-        </nav>
-      </div>
+    <div id="topbarContainer"></div>
+    <main id="mainContent" class="flex-1 px-4 pt-3.5 safe-pb space-y-4 overflow-y-auto"></main>
+    <div id="bottomNavContainer"></div>
   </div>
 
   <!-- Toast Notification -->
@@ -300,26 +78,7 @@
 
   <!-- Modal Backdrop -->
   <div id="modalBackdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 items-end sm:items-center justify-center p-0 sm:p-4 hidden">
-    <div id="modalBox" class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[90vh] overflow-y-auto p-5 animate-pop">
-            <div class="space-y-3 text-xs">
-              <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-                <h3 class="text-base font-extrabold text-rose-700">🗑️ Fresh Start / Reset Financial Data</h3>
-                <button onclick="closeModal()" class="text-slate-400 text-xl font-bold">×</button>
-              </div>
-              <div class="p-3 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 space-y-1">
-                <p class="font-extrabold">This will permanently clear in Firestore:</p>
-                <p>• All Payment Receipts, Loans, Incomes &amp; Expenses</p>
-                <p>• All Closed Monthly / Fiscal Year Archives</p>
-                <p>• All Community Posts, Notifications &amp; Activity Logs</p>
-                <p class="text-emerald-800 font-bold pt-1">✅ Keeps: Member Accounts &amp; Cooperative Rules.</p>
-              </div>
-              <div>
-                <label class="font-bold text-slate-700">Type <span class="text-rose-700 font-mono">RESET</span> to confirm:</label>
-                <input id="confirmResetWordInput" type="text" placeholder="Type RESET" class="w-full mt-1 p-2.5 rounded-xl border border-rose-300 font-extrabold uppercase" __gcruniqueid="31">
-              </div>
-              <button id="executeFreshResetBtn" type="button" class="w-full py-3 rounded-2xl bg-rose-700 hover:bg-rose-800 text-white font-extrabold">Confirm &amp; Reset in Firestore</button>
-            </div>
-          </div>
+    <div id="modalBox" class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[90vh] overflow-y-auto p-5 animate-pop"></div>
   </div>
 
   <script>
@@ -333,14 +92,14 @@
 
     // Live Firebase configuration is entered in-memory at runtime (never persisted to localStorage or cookies)
     const RUNTIME_FIREBASE_CONFIG = {
-      "apiKey": "AIzaSyCzjMcz86iNOFQMzHrMAhnXRWow0elOsNY",
-      "authDomain": "nabhs-2ebf5.firebaseapp.com",
-      "projectId": "nabhs-2ebf5",
-      "storageBucket": "",
-      "messagingSenderId": "",
-      "appId": "1:44473469847:web:bae7596462be477fffd2d2",
-      "roomId": "nabhs_main_group"
-};
+      apiKey: '',
+      authDomain: '',
+      projectId: '',
+      storageBucket: '',
+      messagingSenderId: '',
+      appId: '',
+      roomId: 'nabhs_main_group'
+    };
 
     const FB_CONFIG_STORAGE_KEY = 'NABHS_FB_CONFIG_ONLY';
 
@@ -421,6 +180,190 @@
     let cloudSyncStatus = 'DISCONNECTED';
     let lastCloudError = '';
     let googleSignedInEmail = '';
+    let unknownLoginAttempts = 0;
+    let unknownLockUntil = 0;
+    let activeCloudWriteCount = 0;
+    let deferredInstallPrompt = null;
+
+    const SUBCOLLECTION_KEYS = [
+      'members',
+      'receipts',
+      'loans',
+      'incomes',
+      'expenses',
+      'posts',
+      'notifications',
+      'cycleClosures',
+      'activityLog'
+    ];
+    let subcollectionUnsubs = [];
+    let lastRemoteGroupMeta = null;
+
+    function buildNabhsIconDataUrl() {
+      if (state.groupLogo && isSafeDataUrl(state.groupLogo)) {
+        return state.groupLogo;
+      }
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+        <rect width="192" height="192" rx="44" fill="#071936"/>
+        <path d="M96 22L38 46V92C38 131.5 62.7 165.6 96 176C129.3 165.6 154 131.5 154 92V46L96 22Z" stroke="#38bdf8" stroke-width="11" stroke-linejoin="round" fill="none"/>
+        <path d="M56 118L82 92L102 110L136 70" stroke="#38bdf8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M116 70H136V90" stroke="#facc15" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>`;
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    }
+
+    function syncPwaManifestAndIcons() {
+      const iconUrl = buildNabhsIconDataUrl();
+      const appleLink = document.getElementById('appleTouchIconLink');
+      if (appleLink) appleLink.href = iconUrl;
+
+      const manifestLink = document.getElementById('pwaManifestLink');
+      if (manifestLink) {
+        if (manifestLink.dataset.blobUrl) {
+          try { URL.revokeObjectURL(manifestLink.dataset.blobUrl); } catch (e) {}
+        }
+        const manifestObj = {
+          name: 'NABHS — Cooperative Saving & Loan System',
+          short_name: 'NABHS',
+          description: state.groupSubtitle || 'Better Saving | Smart lending',
+          start_url: './',
+          scope: './',
+          display: 'standalone',
+          background_color: '#071936',
+          theme_color: '#071936',
+          icons: [
+            {
+              src: iconUrl,
+              sizes: '192x192',
+              type: iconUrl.startsWith('data:image/svg') ? 'image/svg+xml' : 'image/jpeg',
+              purpose: 'any maskable'
+            },
+            {
+              src: iconUrl,
+              sizes: '512x512',
+              type: iconUrl.startsWith('data:image/svg') ? 'image/svg+xml' : 'image/jpeg',
+              purpose: 'any maskable'
+            }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const blobUrl = URL.createObjectURL(blob);
+        manifestLink.dataset.blobUrl = blobUrl;
+        manifestLink.href = blobUrl;
+      }
+    }
+
+    function openInstallHomeScreenModal() {
+      syncPwaManifestAndIcons();
+      const iconUrl = buildNabhsIconDataUrl();
+      const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+      openModal(`
+        <div class="space-y-3.5 text-xs">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <h3 class="text-base font-extrabold text-slate-900">📲 Add NABHS to Home Screen</h3>
+            <button onclick="closeModal()" class="text-slate-400 text-xl font-bold">&times;</button>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-[#071936] text-white flex items-center gap-3 shadow-xs">
+            <img src="${escapeHtml(iconUrl)}" alt="NABHS" class="w-12 h-12 rounded-2xl object-cover border border-sky-400/30 shrink-0" />
+            <div>
+              <p class="text-sm font-extrabold tracking-tight">NABHS</p>
+              <p class="text-[11px] text-sky-200">${escapeHtml(state.groupName)} · Mobile App Shortcut</p>
+            </div>
+          </div>
+
+          ${
+            deferredInstallPrompt
+              ? `<button id="modalTriggerNativeInstallBtn" type="button" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white font-extrabold text-xs shadow-md">
+                  📌 Pin NABHS to Home Screen Now
+                </button>`
+              : isIos
+              ? `<div class="p-3 rounded-2xl bg-indigo-50 border border-indigo-200/80 space-y-1.5 text-[11px] text-indigo-950">
+                  <p class="font-extrabold">On iPhone / iPad (Safari):</p>
+                  <p>1. Tap the <b>Share</b> icon (<span class="font-mono">⎙</span>) at the bottom/top of Safari.</p>
+                  <p>2. Scroll down and tap <b>Add to Home Screen</b>.</p>
+                  <p>3. Confirm the name <b>NABHS</b> and tap <b>Add</b>.</p>
+                </div>`
+              : `<div class="p-3 rounded-2xl bg-indigo-50 border border-indigo-200/80 space-y-1.5 text-[11px] text-indigo-950">
+                  <p class="font-extrabold">On Android / Mobile Browser:</p>
+                  <p>1. Tap the browser menu (<b>⋮</b>) in the top corner.</p>
+                  <p>2. Tap <b>Add to Home screen</b> or <b>Install app</b>.</p>
+                  <p>3. Confirm <b>NABHS</b> to launch it like a mobile app.</p>
+                </div>`
+          }
+        </div>
+      `);
+
+      const nativeBtn = document.getElementById('modalTriggerNativeInstallBtn');
+      if (nativeBtn && deferredInstallPrompt) {
+        nativeBtn.onclick = async () => {
+          const promptEvt = deferredInstallPrompt;
+          deferredInstallPrompt = null;
+          closeModal();
+          try {
+            promptEvt.prompt();
+            await promptEvt.userChoice;
+          } catch (e) {}
+          render();
+        };
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      render();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      showToast('NABHS pinned to your home screen!', 'success');
+      render();
+    });
+
+    function setButtonSavingState(btn, isSaving, savingLabel = 'Saving...') {
+      if (!btn) return;
+      if (isSaving) {
+        if (!btn.dataset.origHtml) {
+          btn.dataset.origHtml = btn.innerHTML;
+        }
+        if (!btn.dataset.origDisabled) {
+          btn.dataset.origDisabled = btn.disabled ? '1' : '0';
+        }
+        btn.disabled = true;
+        btn.dataset.saving = '1';
+        btn.classList.add('opacity-70', 'cursor-not-allowed');
+        btn.innerHTML = `<span class="inline-flex items-center justify-center gap-1.5"><span class="animate-spin">⏳</span><span>${escapeHtml(savingLabel)}</span></span>`;
+      } else {
+        delete btn.dataset.saving;
+        btn.classList.remove('opacity-70', 'cursor-not-allowed');
+        if (btn.dataset.origHtml !== undefined) {
+          btn.innerHTML = btn.dataset.origHtml;
+          delete btn.dataset.origHtml;
+        }
+        btn.disabled = btn.dataset.origDisabled === '1';
+        delete btn.dataset.origDisabled;
+      }
+    }
+
+    async function runWithButtonSaving(triggerEl, mutatorFn, successMessage = '', savingLabel = 'Saving...') {
+      const btn = triggerEl && triggerEl.tagName === 'BUTTON'
+        ? triggerEl
+        : triggerEl && typeof triggerEl.querySelector === 'function'
+        ? triggerEl.querySelector('button[type="submit"], button:not([type="button"])')
+        : null;
+
+      if (btn && btn.dataset.saving === '1') {
+        return false;
+      }
+
+      setButtonSavingState(btn, true, savingLabel);
+      try {
+        return await commitCloudMutation(mutatorFn, successMessage);
+      } finally {
+        setButtonSavingState(btn, false);
+      }
+    }
 
     function hasValidFirebaseConfig(cfg = state.firebaseConfig) {
       return Boolean(
@@ -449,6 +392,30 @@
       }
       const roomId = (state.firebaseConfig.roomId || 'nabhs_main_group').trim() || 'nabhs_main_group';
       return firestoreDb.collection('nabhs_groups').doc(roomId);
+    }
+
+    function getSubcollectionRef(subKey) {
+      const docRef = getFirestoreDocRef();
+      if (!docRef) return null;
+      return docRef.collection(subKey);
+    }
+
+    function getItemDocId(item, index = 0) {
+      if (item && typeof item.id === 'string' && item.id.trim().length > 0) {
+        return item.id.trim().replace(/[\/\\]/g, '_');
+      }
+      return `item_${index}_${Date.now()}`;
+    }
+
+    function clearSubcollectionListeners() {
+      if (Array.isArray(subcollectionUnsubs) && subcollectionUnsubs.length > 0) {
+        subcollectionUnsubs.forEach((unsub) => {
+          try {
+            if (typeof unsub === 'function') unsub();
+          } catch (e) {}
+        });
+      }
+      subcollectionUnsubs = [];
     }
 
     function isUserActivelyEnteringData() {
@@ -500,33 +467,57 @@
         currentBsMonthIndex: Number(source.currentBsMonthIndex) || base.currentBsMonthIndex,
         currentBsDay: Number(source.currentBsDay) || base.currentBsDay,
         rules: { ...base.rules, ...(source.rules || {}) },
+        welcomedMemberIds: Array.isArray(source.welcomedMemberIds) ? source.welcomedMemberIds : [],
         members: Array.isArray(source.members) ? source.members : [],
         receipts: Array.isArray(source.receipts) ? source.receipts : [],
         loans: Array.isArray(source.loans) ? source.loans : [],
         incomes: Array.isArray(source.incomes) ? source.incomes : [],
         expenses: Array.isArray(source.expenses) ? source.expenses : [],
         posts: Array.isArray(source.posts) ? source.posts : [],
-        welcomedMemberIds: Array.isArray(source.welcomedMemberIds) ? source.welcomedMemberIds : [],
         notifications: Array.isArray(source.notifications) ? source.notifications : [],
         cycleClosures: Array.isArray(source.cycleClosures) ? source.cycleClosures : [],
         activityLog: Array.isArray(source.activityLog) ? source.activityLog : []
       };
     }
 
+    function extractGroupMetaDocPayload(source) {
+      const full = extractGroupPayload(source);
+      return {
+        groupName: full.groupName,
+        groupSubtitle: full.groupSubtitle,
+        groupLogo: full.groupLogo,
+        currentBsYear: full.currentBsYear,
+        currentBsMonthIndex: full.currentBsMonthIndex,
+        currentBsDay: full.currentBsDay,
+        rules: full.rules,
+        welcomedMemberIds: full.welcomedMemberIds,
+        storageMode: 'SUBCOLLECTIONS'
+      };
+    }
+
     function applyRemoteSnapshotData(remoteData) {
       const fresh = createEmptyGroupData();
-      const normalized = {
+      const mergedMeta = {
         ...fresh,
         ...(remoteData || {}),
         rules: { ...fresh.rules, ...((remoteData && remoteData.rules) || {}) }
       };
-      ['members', 'receipts', 'loans', 'incomes', 'expenses', 'posts', 'welcomedMemberIds', 'notifications', 'cycleClosures', 'activityLog'].forEach((key) => {
-        if (!Array.isArray(normalized[key])) normalized[key] = [];
+
+      SUBCOLLECTION_KEYS.forEach((key) => {
+        if (Array.isArray(remoteData && remoteData[key])) {
+          mergedMeta[key] = remoteData[key];
+        } else if (Array.isArray(state[key])) {
+          mergedMeta[key] = state[key];
+        } else {
+          mergedMeta[key] = [];
+        }
       });
+
+      if (!Array.isArray(mergedMeta.welcomedMemberIds)) mergedMeta.welcomedMemberIds = [];
 
       state = {
         ...state,
-        ...normalized
+        ...mergedMeta
       };
 
       if (state.currentUserId) {
@@ -540,8 +531,85 @@
       }
     }
 
-    // Direct write to Firestore — no browser storage or delayed offline queue
+    async function syncDraftToSubcollections(docRef, prevDraft, nextDraft) {
+      const batch = firestoreDb.batch();
+      let opsCount = 0;
+      const flushBatch = async () => {
+        if (opsCount > 0) {
+          await batch.commit();
+        }
+      };
+
+      const prevMetaStr = JSON.stringify(extractGroupMetaDocPayload(prevDraft || {}));
+      const nextMetaPayload = extractGroupMetaDocPayload(nextDraft);
+      const nextMetaStr = JSON.stringify(nextMetaPayload);
+
+      if (prevMetaStr !== nextMetaStr || !lastRemoteGroupMeta) {
+        batch.set(
+          docRef,
+          {
+            ...nextMetaPayload,
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          },
+          { merge: true }
+        );
+        opsCount += 1;
+      }
+
+      for (const subKey of SUBCOLLECTION_KEYS) {
+        const subRef = docRef.collection(subKey);
+        const prevArr = Array.isArray(prevDraft && prevDraft[subKey]) ? prevDraft[subKey] : [];
+        const nextArr = Array.isArray(nextDraft && nextDraft[subKey]) ? nextDraft[subKey] : [];
+
+        const prevMap = new Map();
+        prevArr.forEach((item, idx) => {
+          const docId = getItemDocId(item, idx);
+          prevMap.set(docId, { item, idx, raw: JSON.stringify(item) });
+        });
+
+        const nextMap = new Map();
+        nextArr.forEach((item, idx) => {
+          const docId = getItemDocId(item, idx);
+          nextMap.set(docId, { item, idx, raw: JSON.stringify(item) });
+        });
+
+        for (const [docId, entry] of nextMap.entries()) {
+          const prevEntry = prevMap.get(docId);
+          if (!prevEntry || prevEntry.raw !== entry.raw || prevEntry.idx !== entry.idx) {
+            const payload = {
+              ...entry.item,
+              id: entry.item.id || docId,
+              _sortOrder: entry.idx
+            };
+            batch.set(subRef.doc(docId), payload, { merge: false });
+            opsCount += 1;
+            if (opsCount >= 400) {
+              await batch.commit();
+              opsCount = 0;
+            }
+          }
+        }
+
+        for (const [docId] of prevMap.entries()) {
+          if (!nextMap.has(docId)) {
+            batch.delete(subRef.doc(docId));
+            opsCount += 1;
+            if (opsCount >= 400) {
+              await batch.commit();
+              opsCount = 0;
+            }
+          }
+        }
+      }
+
+      await flushBatch();
+    }
+
+    // Direct write to Firestore subcollections — no browser storage or delayed offline queue
     async function commitCloudMutation(mutatorFn, successMessage = '') {
+      if (activeCloudWriteCount > 0) {
+        return false;
+      }
       const docRef = getFirestoreDocRef();
       if (!docRef) {
         showToast('Connect Firestore first so changes can be saved directly to cloud.', 'error');
@@ -552,667 +620,30 @@
         return false;
       }
 
+      activeCloudWriteCount += 1;
       try {
+        const prevSnapshot = JSON.parse(JSON.stringify(extractGroupPayload(state)));
         const draft = JSON.parse(JSON.stringify(extractGroupPayload(state)));
         if (typeof mutatorFn === 'function') {
           await mutatorFn(draft);
         }
-        draft.updatedAt = firebase.firestore.FieldValue.serverTimestamp();
-        await docRef.set(draft, { merge: false });
+        await syncDraftToSubcollections(docRef, prevSnapshot, draft);
         applyRemoteSnapshotData(draft);
+        lastRemoteGroupMeta = extractGroupMetaDocPayload(draft);
         cloudSyncStatus = 'SYNCED';
         lastCloudError = '';
         if (successMessage) showToast(successMessage, 'success');
         return true;
       } catch (err) {
-        console.warn('Direct Firestore write error:', err);
+        console.warn('Direct Firestore subcollection write error:', err);
         cloudSyncStatus = 'ERROR';
         lastCloudError = err && err.message ? err.message : 'Cloud write failed';
         showToast(`Cloud save failed: ${lastCloudError}`, 'error');
         render();
         return false;
-      }
-    }
-
-    async function pullLatestFromCloud(silent = false) {
-      const docRef = getFirestoreDocRef();
-      if (!docRef) {
-        cloudSyncStatus = 'DISCONNECTED';
-        if (!silent) showToast('Firestore is not connected yet.', 'error');
-        requestBackgroundRender();
-        return false;
-      }
-      try {
-        const snap = await docRef.get();
-        cloudSyncStatus = 'SYNCED';
-        lastCloudError = '';
-        if (snap.exists) {
-          applyRemoteSnapshotData(snap.data());
-        } else {
-          applyRemoteSnapshotData(createEmptyGroupData());
-        }
-        runAutomatedBotChecks();
-        if (!silent) showToast('Synced live with Firestore!', 'success');
-        requestBackgroundRender();
-        return true;
-      } catch (err) {
-        console.warn('Firestore pull error:', err);
-        cloudSyncStatus = 'ERROR';
-        lastCloudError = err && err.message ? err.message : 'Firestore read failed';
-        if (!silent) showToast(`Firestore read failed: ${lastCloudError}`, 'error');
-        requestBackgroundRender();
-        return false;
-      }
-    }
-
-    function attachGoogleAuthListener() {
-      if (!hasValidFirebaseConfig(state.firebaseConfig) || typeof firebase === 'undefined' || !firebase.auth) return;
-      try {
-        getFirebaseAppInstance();
-        if (authUnsub) authUnsub();
-        authUnsub = firebase.auth().onAuthStateChanged(async (fbUser) => {
-          googleSignedInEmail = fbUser && fbUser.email ? String(fbUser.email).trim().toLowerCase() : '';
-          if (googleSignedInEmail && !state.currentUserId) {
-            await pullLatestFromCloud(true);
-            const matched = state.members.find(
-              (m) => m.active && String(m.email || '').trim().toLowerCase() === googleSignedInEmail
-            );
-            if (matched) {
-              state.currentUserId = matched.id;
-              state.activeTab = 'home';
-              requestBackgroundRender();
-            } else {
-              try { await firebase.auth().signOut(); } catch (e) {}
-              googleSignedInEmail = '';
-            }
-          }
-        });
-      } catch (e) {}
-    }
-
-    async function signInWithGoogleMember() {
-      if (!hasValidFirebaseConfig(state.firebaseConfig) || typeof firebase === 'undefined' || !firebase.auth) {
-        showToast('Connect Firebase first before signing in with Google.', 'error');
-        return;
-      }
-      try {
-        getFirebaseAppInstance();
-        const provider = new firebase.auth.GoogleAuthProvider();
-        provider.setCustomParameters({ prompt: 'select_account' });
-        const result = await firebase.auth().signInWithPopup(provider);
-        const signedEmail = String((result && result.user && result.user.email) || '').trim().toLowerCase();
-
-        if (!signedEmail) {
-          await firebase.auth().signOut();
-          showToast('Google account did not provide a verified email address.', 'error');
-          return;
-        }
-
-        // Fetch latest Admin-created member list directly from Firestore
-        await pullLatestFromCloud(true);
-
-        const matchedMember = state.members.find(
-          (m) => m.active && String(m.email || '').trim().toLowerCase() === signedEmail
-        );
-
-        if (!matchedMember) {
-          await firebase.auth().signOut();
-          googleSignedInEmail = '';
-          showToast(`Access denied: ${signedEmail} is not registered by an Admin.`, 'error');
-          render();
-          return;
-        }
-
-        googleSignedInEmail = signedEmail;
-        state.currentUserId = matchedMember.id;
-        state.activeTab = 'home';
-
-        const welcomeDraft = postFirstLoginWelcome(matchedMember);
-        if (welcomeDraft) {
-          await commitCloudMutation((draft) => {
-            draft.members = welcomeDraft.members;
-            draft.posts = welcomeDraft.posts;
-            draft.welcomedMemberIds = welcomeDraft.welcomedMemberIds;
-          });
-        }
-
-        runAutomatedBotChecks();
-        showToast(`Signed in with Google as ${matchedMember.name}!`, 'success');
-        render();
-      } catch (err) {
-        if (err && err.code === 'auth/popup-closed-by-user') return;
-        const msg = err && err.message ? err.message : 'Google Sign-In failed';
-        showToast(`Google Sign-In failed: ${msg}`, 'error');
-      }
-    }
-
-    async function signOutMemberSession() {
-      try {
-        if (typeof firebase !== 'undefined' && firebase.auth && firebase.apps.length) {
-          await firebase.auth().signOut();
-        }
-      } catch (e) {}
-      googleSignedInEmail = '';
-      state.currentUserId = null;
-      state.activeTab = 'home';
-      render();
-    }
-
-    function initCloudSync() {
-      attachGoogleAuthListener();
-      const docRef = getFirestoreDocRef();
-      if (!docRef) {
-        cloudSyncStatus = 'DISCONNECTED';
-        lastCloudError = 'Configure Firebase to connect live cloud';
-        requestBackgroundRender();
-        return;
-      }
-
-      if (firestoreUnsub) {
-        try { firestoreUnsub(); } catch (e) {}
-      }
-
-      cloudSyncStatus = 'CONNECTING';
-      lastCloudError = '';
-      requestBackgroundRender();
-
-      try {
-        firestoreUnsub = docRef.onSnapshot(
-          { includeMetadataChanges: false },
-          (docSnap) => {
-            cloudSyncStatus = 'SYNCED';
-            lastCloudError = '';
-            if (docSnap.exists) {
-              applyRemoteSnapshotData(docSnap.data());
-            } else {
-              applyRemoteSnapshotData(createEmptyGroupData());
-            }
-            runAutomatedBotChecks();
-            requestBackgroundRender();
-          },
-          (err) => {
-            console.warn('Realtime snapshot listener error:', err);
-            cloudSyncStatus = 'ERROR';
-            lastCloudError = err && err.message ? err.message : 'Snapshot stream error';
-            requestBackgroundRender();
-          }
-        );
-      } catch (e) {
-        cloudSyncStatus = 'ERROR';
-        lastCloudError = e && e.message ? e.message : 'Failed to open live stream';
-        requestBackgroundRender();
-      }
-    }
-
-    async function signOutGoogleMember() {
-      try {
-        if (typeof firebase !== 'undefined' && firebase.auth && firebase.apps.length) {
-          await firebase.auth().signOut();
-        }
-      } catch (e) {}
-      googleSignedInEmail = '';
-      state.currentUserId = null;
-      saveState(true);
-      render();
-    }
-
-    function attachGoogleAuthListener() {
-      if (!hasValidFirebaseConfig(state.firebaseConfig) || typeof firebase === 'undefined' || !firebase.auth) return;
-      try {
-        getFirebaseAppInstance();
-        firebase.auth().onAuthStateChanged((fbUser) => {
-          googleSignedInEmail = fbUser && fbUser.email ? String(fbUser.email).toLowerCase() : '';
-        });
-      } catch (e) {}
-    }
-
-    function getStateTotalRecordsCount(st) {
-      if (!st || typeof st !== 'object') return 0;
-      return [
-        st.members, st.receipts, st.loans, st.incomes, st.expenses, st.posts, st.cycleClosures
-      ].reduce((sum, arr) => sum + (Array.isArray(arr) ? arr.length : 0), 0);
-    }
-
-    function isUserActivelyEnteringData() {
-      const activeEl = document.activeElement;
-      if (activeEl && /^(INPUT|TEXTAREA|SELECT)$/i.test(activeEl.tagName)) return true;
-      const modalBackdrop = document.getElementById('modalBackdrop');
-      if (modalBackdrop && !modalBackdrop.classList.contains('hidden')) return true;
-      const loginIdent = document.getElementById('loginIdentifierInput');
-      const loginPin = document.getElementById('loginPinInput');
-      return Boolean((loginIdent && loginIdent.value.trim().length > 0) || (loginPin && loginPin.value.trim().length > 0));
-    }
-
-    function flushPendingBackgroundRender() {
-      if (hasPendingBackgroundRender && !isUserActivelyEnteringData()) {
-        hasPendingBackgroundRender = false;
-        render();
-      }
-    }
-
-    function requestBackgroundRender() {
-      if (isUserActivelyEnteringData()) {
-        hasPendingBackgroundRender = true;
-        return;
-      }
-      hasPendingBackgroundRender = false;
-      render();
-    }
-
-    function sanitizeFirebaseConfigForBake(cfg) {
-      const base = cfg && typeof cfg === 'object' ? cfg : {};
-      return {
-        apiKey: String(base.apiKey || '').trim(),
-        authDomain: String(base.authDomain || '').trim(),
-        projectId: String(base.projectId || '').trim(),
-        storageBucket: String(base.storageBucket || '').trim(),
-        messagingSenderId: String(base.messagingSenderId || '').trim(),
-        appId: String(base.appId || '').trim(),
-        roomId: String(base.roomId || '').trim() || 'nabhs_main_group'
-      };
-    }
-
-    function getFirestoreInstance() {
-      const app = getFirebaseAppInstance();
-      if (!app) return null;
-      if (!firestoreDb) {
-        firestoreDb = firebase.firestore();
-        try {
-          firestoreDb.settings({ experimentalForceLongPolling: true });
-        } catch (settingsErr) {
-          console.warn('Firestore settings note:', settingsErr);
-        }
-      }
-      return firestoreDb;
-    }
-
-    function saveState(skipCloudPush = false) {
-      if (!skipCloudPush && !isSkeletonDefaultState(state)) {
-        state.lastUpdatedAt = Date.now();
-      }
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        recordRollingLocalBackup(state);
-      } catch (e) {
-        console.warn('Local storage save warning:', e);
-      }
-      if (!skipCloudPush && !isApplyingRemoteSnapshot && hasValidFirebaseConfig(state.firebaseConfig)) {
-        if (!hasVerifiedCloudRead || !initialCloudPullCompleted) return;
-        const hasCustomBranding = state.groupName !== DEFAULT_STATE.groupName || Boolean(state.groupLogo);
-        if (isSkeletonDefaultState(state) && !state.lastResetAt && !hasCustomBranding) return;
-        pushStateToCloud(true);
-      }
-    }
-
-    function mergeByIdUnion(localArr, remoteArr, itemMerger) {
-      const map = new Map();
-      const order = [];
-      const addList = (arr) => {
-        if (!Array.isArray(arr)) return;
-        arr.forEach((item) => {
-          if (!item || typeof item !== 'object') return;
-          if (!item.id) {
-            order.push(item);
-            return;
-          }
-          if (!map.has(item.id)) {
-            map.set(item.id, JSON.parse(JSON.stringify(item)));
-            order.push(item.id);
-          } else {
-            const prev = map.get(item.id);
-            map.set(item.id, itemMerger ? itemMerger(prev, item) : { ...prev, ...item });
-          }
-        });
-      };
-      addList(remoteArr);
-      addList(localArr);
-      return order.map((key) => (typeof key === 'string' ? map.get(key) : key));
-    }
-
-    function mergeMemberItem(remoteM, localM) {
-      const rTs = Number(remoteM.updatedAt) || 0;
-      const lTs = Number(localM.updatedAt) || 0;
-      const merged = rTs > lTs ? { ...localM, ...remoteM } : { ...remoteM, ...localM };
-      if (remoteM.active === false || localM.active === false) {
-        merged.active = false;
-        merged.exitedBs = localM.exitedBs || remoteM.exitedBs || '';
-      }
-      merged.avatar = (rTs > lTs ? remoteM.avatar : localM.avatar) || localM.avatar || remoteM.avatar || '';
-      merged.dobBs = (rTs > lTs ? remoteM.dobBs : localM.dobBs) || localM.dobBs || remoteM.dobBs || '';
-      merged.birthdayBs = (rTs > lTs ? remoteM.birthdayBs : localM.birthdayBs) || localM.birthdayBs || remoteM.birthdayBs || '';
-      merged.email = (rTs > lTs ? remoteM.email : localM.email) || localM.email || remoteM.email || '';
-      return merged;
-    }
-
-    function mergeReceiptItem(remoteR, localR) {
-      const rank = { PENDING: 1, VERIFIED: 2, REJECTED: 2 };
-      const rRank = rank[remoteR.status] || 0;
-      const lRank = rank[localR.status] || 0;
-      return rRank > lRank ? { ...localR, ...remoteR } : { ...remoteR, ...localR };
-    }
-
-    function mergeLoanItem(remoteL, localL) {
-      const rank = { PENDING: 1, APPROVED: 2, DISBURSED: 3, REJECTED: 4, SETTLED: 5 };
-      const rRank = rank[remoteL.status] || 0;
-      const lRank = rank[localL.status] || 0;
-      const winner = rRank > lRank ? { ...localL, ...remoteL } : { ...remoteL, ...localL };
-      if (winner.status === 'DISBURSED') {
-        const remR = Number(remoteL.remainingPrincipal);
-        const remL = Number(localL.remainingPrincipal);
-        if (!Number.isNaN(remR) && !Number.isNaN(remL)) {
-          winner.remainingPrincipal = Math.min(remR, remL);
-        }
-        winner.installmentsPaid = Math.max(Number(remoteL.installmentsPaid) || 0, Number(localL.installmentsPaid) || 0);
-      }
-      if (winner.status === 'SETTLED') {
-        winner.remainingPrincipal = 0;
-      }
-      return winner;
-    }
-
-    function mergePostItem(remoteP, localP) {
-      const merged = { ...remoteP, ...localP };
-      merged.comments = mergeByIdUnion(localP.comments || [], remoteP.comments || []);
-      const reactions = {};
-      const allEmojis = new Set([
-        ...Object.keys(remoteP.reactions || {}),
-        ...Object.keys(localP.reactions || {})
-      ]);
-      allEmojis.forEach((em) => {
-        reactions[em] = Array.from(
-          new Set([
-            ...((remoteP.reactions && remoteP.reactions[em]) || []),
-            ...((localP.reactions && localP.reactions[em]) || [])
-          ])
-        );
-      });
-      merged.reactions = reactions;
-      if (Array.isArray(remoteP.pollOptions) || Array.isArray(localP.pollOptions)) {
-        merged.pollOptions = mergeByIdUnion(localP.pollOptions || [], remoteP.pollOptions || [], (rOpt, lOpt) => ({
-          ...rOpt,
-          ...lOpt,
-          votes: Array.from(new Set([...(rOpt.votes || []), ...(lOpt.votes || [])]))
-        }));
-      }
-      return merged;
-    }
-
-    function mergeNotificationItem(remoteN, localN) {
-      return {
-        ...remoteN,
-        ...localN,
-        readBy: Array.from(new Set([...(remoteN.readBy || []), ...(localN.readBy || [])]))
-      };
-    }
-
-    function mergeCooperativeStates(localSt, remoteSt) {
-      const localTs = Number(localSt.lastUpdatedAt) || 0;
-      const remoteTs = Number(remoteSt.lastUpdatedAt) || 0;
-      const newerIsRemote = remoteTs >= localTs;
-      const primary = newerIsRemote ? remoteSt : localSt;
-      const secondary = newerIsRemote ? localSt : remoteSt;
-
-      const merged = {
-        ...cloneDefaultState(),
-        ...secondary,
-        ...primary,
-        rules: {
-          ...DEFAULT_STATE.rules,
-          ...(secondary.rules || {}),
-          ...(primary.rules || {})
-        },
-        members: mergeByIdUnion(localSt.members, remoteSt.members, mergeMemberItem),
-        receipts: mergeByIdUnion(localSt.receipts, remoteSt.receipts, mergeReceiptItem),
-        loans: mergeByIdUnion(localSt.loans, remoteSt.loans, mergeLoanItem),
-        incomes: mergeByIdUnion(localSt.incomes, remoteSt.incomes),
-        expenses: mergeByIdUnion(localSt.expenses, remoteSt.expenses),
-        posts: mergeByIdUnion(localSt.posts, remoteSt.posts, mergePostItem),
-        notifications: mergeByIdUnion(localSt.notifications, remoteSt.notifications, mergeNotificationItem),
-        cycleClosures: mergeByIdUnion(localSt.cycleClosures, remoteSt.cycleClosures),
-        activityLog: mergeByIdUnion(localSt.activityLog, remoteSt.activityLog).slice(0, 60),
-        welcomedMemberIds: Array.from(
-          new Set([...(remoteSt.welcomedMemberIds || []), ...(localSt.welcomedMemberIds || [])])
-        ),
-        lastUpdatedAt: Math.max(localTs, remoteTs)
-      };
-
-      const lCal = (Number(localSt.currentBsYear) || 0) * 12 + (Number(localSt.currentBsMonthIndex) || 0);
-      const rCal = (Number(remoteSt.currentBsYear) || 0) * 12 + (Number(remoteSt.currentBsMonthIndex) || 0);
-      if (rCal > lCal) {
-        merged.currentBsYear = remoteSt.currentBsYear;
-        merged.currentBsMonthIndex = remoteSt.currentBsMonthIndex;
-        merged.currentBsDay = remoteSt.currentBsDay;
-      } else if (lCal > rCal) {
-        merged.currentBsYear = localSt.currentBsYear;
-        merged.currentBsMonthIndex = localSt.currentBsMonthIndex;
-        merged.currentBsDay = localSt.currentBsDay;
-      }
-
-      if (!Array.isArray(merged.members) || merged.members.length === 0) {
-        merged.members = cloneDefaultState().members;
-      }
-      return merged;
-    }
-
-    function applyRemoteCloudData(remoteData, forceOverride = false) {
-      if (!remoteData || typeof remoteData !== 'object') return false;
-      const remoteTs = Number(remoteData.lastUpdatedAt) || 0;
-      const localTs = Number(state.lastUpdatedAt) || 0;
-      const remoteResetAt = Number(remoteData.lastResetAt) || 0;
-      const localResetAt = Number(state.lastResetAt) || 0;
-
-      if (remoteResetAt > localResetAt && remoteResetAt >= localTs) {
-        forceOverride = true;
-      } else if (!forceOverride && isSkeletonDefaultState(remoteData) && !isSkeletonDefaultState(state)) {
-        return false;
-      }
-
-      const volatileKeys = [
-        'currentUserId', 'firebaseConfig', 'lastUpdatedAt', 'activeTab',
-        'payLoanSubTab', 'ledgerHistoryTab', 'adminSubTab', 'adminInspectMemberId',
-        'communityFilter', 'aiHistory'
-      ];
-      const normalizeForCompare = (obj) => {
-        const copy = { ...obj };
-        volatileKeys.forEach((k) => delete copy[k]);
-        return JSON.stringify(copy);
-      };
-
-      const isDifferentContent = normalizeForCompare(remoteData) !== normalizeForCompare(state);
-      const localIsEmpty = isSkeletonDefaultState(state) && !isSkeletonDefaultState(remoteData);
-      if (!forceOverride && !localIsEmpty && !isDifferentContent && remoteTs <= localTs) return false;
-
-      isApplyingRemoteSnapshot = true;
-      try {
-        const preserved = {
-          firebaseConfig: { ...state.firebaseConfig },
-          language: state.language || 'EN',
-          currentUserId: state.currentUserId,
-          activeTab: state.activeTab,
-          payLoanSubTab: state.payLoanSubTab,
-          ledgerHistoryTab: state.ledgerHistoryTab,
-          adminSubTab: state.adminSubTab,
-          adminInspectMemberId: state.adminInspectMemberId,
-          communityFilter: state.communityFilter,
-          aiHistory: state.aiHistory
-        };
-
-        const mergedState = forceOverride && localIsEmpty
-          ? { ...cloneDefaultState(), ...remoteData }
-          : mergeCooperativeStates(state, remoteData);
-
-        state = {
-          ...mergedState,
-          ...preserved,
-          lastUpdatedAt: Math.max(remoteTs, localTs)
-        };
-        if (!Array.isArray(state.members) || state.members.length === 0) {
-          state.members = cloneDefaultState().members;
-        }
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        recordRollingLocalBackup(state);
       } finally {
-        isApplyingRemoteSnapshot = false;
+        activeCloudWriteCount = Math.max(0, activeCloudWriteCount - 1);
       }
-      return true;
-    }
-
-    function toFirestoreValue(val) {
-      if (val === null || val === undefined) return { nullValue: null };
-      if (typeof val === 'boolean') return { booleanValue: val };
-      if (typeof val === 'number') {
-        return Number.isInteger(val) && Math.abs(val) <= 2147483647
-          ? { integerValue: String(val) }
-          : { doubleValue: val };
-      }
-      if (typeof val === 'string') return { stringValue: val };
-      if (Array.isArray(val)) {
-        return { arrayValue: { values: val.map((item) => toFirestoreValue(item)) } };
-      }
-      if (typeof val === 'object') {
-        const fields = {};
-        Object.keys(val).forEach((k) => {
-          if (val[k] !== undefined) fields[k] = toFirestoreValue(val[k]);
-        });
-        return { mapValue: { fields } };
-      }
-      return { stringValue: String(val) };
-    }
-
-    function fromFirestoreValue(fVal) {
-      if (!fVal || typeof fVal !== 'object') return null;
-      if ('nullValue' in fVal) return null;
-      if ('booleanValue' in fVal) return Boolean(fVal.booleanValue);
-      if ('integerValue' in fVal) return Number(fVal.integerValue);
-      if ('doubleValue' in fVal) return Number(fVal.doubleValue);
-      if ('stringValue' in fVal) return String(fVal.stringValue);
-      if ('arrayValue' in fVal) {
-        return ((fVal.arrayValue && fVal.arrayValue.values) || []).map((item) => fromFirestoreValue(item));
-      }
-      if ('mapValue' in fVal) {
-        const out = {};
-        const fields = (fVal.mapValue && fVal.mapValue.fields) || {};
-        Object.keys(fields).forEach((k) => {
-          out[k] = fromFirestoreValue(fields[k]);
-        });
-        return out;
-      }
-      return null;
-    }
-
-    function getFirestoreRestDocUrl(roomId, subPath = '') {
-      const pid = encodeURIComponent(String(state.firebaseConfig.projectId || '').trim());
-      const key = encodeURIComponent(String(state.firebaseConfig.apiKey || '').trim());
-      const docId = encodeURIComponent(roomId);
-      const suffix = subPath ? `/${subPath}` : '';
-      return `https://firestore.googleapis.com/v1/projects/${pid}/databases/(default)/documents/nabhs_groups/${docId}${suffix}?key=${key}`;
-    }
-
-    async function writeImmutableJournalEntry(roomId, payload) {
-      if (!hasValidFirebaseConfig(state.firebaseConfig) || isSkeletonDefaultState(payload)) return;
-      const entryId = `j_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-      const journalDoc = {
-        entryId,
-        createdAt: Date.now(),
-        actorId: state.currentUserId || 'system',
-        recordCount: getStateTotalRecordsCount(payload),
-        snapshotJson: JSON.stringify(payload)
-      };
-      const db = getFirestoreInstance();
-      try {
-        if (db) {
-          await Promise.race([
-            db.collection('nabhs_groups').doc(roomId).collection('journal').doc(entryId).set(journalDoc),
-            new Promise((_, reject) => setTimeout(() => reject(new Error('Journal SDK timeout')), 4000))
-          ]);
-          return;
-        }
-      } catch (e) {}
-      try {
-        const fields = {};
-        Object.keys(journalDoc).forEach((k) => {
-          fields[k] = toFirestoreValue(journalDoc[k]);
-        });
-        await fetch(`${getFirestoreRestDocUrl(roomId, `journal/${encodeURIComponent(entryId)}`)}`, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ fields })
-        });
-      } catch (e) {}
-    }
-
-    async function replayLatestJournalSnapshots(roomId) {
-      if (!hasValidFirebaseConfig(state.firebaseConfig)) return false;
-      let mergedAny = false;
-      const applyJournalDoc = (jData) => {
-        if (!jData || typeof jData.snapshotJson !== 'string') return;
-        try {
-          const parsed = JSON.parse(jData.snapshotJson);
-          if (parsed && !isSkeletonDefaultState(parsed) && applyRemoteCloudData(parsed, false)) {
-            mergedAny = true;
-          }
-        } catch (e) {}
-      };
-
-      const db = getFirestoreInstance();
-      try {
-        if (db) {
-          const qSnap = await Promise.race([
-            db.collection('nabhs_groups').doc(roomId).collection('journal').orderBy('createdAt', 'desc').limit(15).get(),
-            new Promise((_, reject) => setTimeout(() => reject(new Error('Journal read timeout')), 4500))
-          ]);
-          if (qSnap && !qSnap.empty) {
-            qSnap.forEach((doc) => applyJournalDoc(doc.data()));
-            return mergedAny;
-          }
-        }
-      } catch (e) {}
-
-      try {
-        const res = await fetch(`${getFirestoreRestDocUrl(roomId, 'journal')}?pageSize=15`, {
-          method: 'GET',
-          cache: 'no-store'
-        });
-        if (res.ok) {
-          const json = await res.json();
-          const docs = Array.isArray(json.documents) ? json.documents : [];
-          docs.forEach((d) => {
-            if (!d.fields) return;
-            const decoded = {};
-            Object.keys(d.fields).forEach((k) => {
-              decoded[k] = fromFirestoreValue(d.fields[k]);
-            });
-            applyJournalDoc(decoded);
-          });
-        }
-      } catch (e) {}
-      return mergedAny;
-    }
-
-    async function resolveCloudDocument(roomId, docData, exists) {
-      const db = getFirestoreInstance();
-      let applied = false;
-      if (exists && docData) {
-        if (isSkeletonDefaultState(docData)) {
-          const backupSnap = await db.collection('nabhs_groups').doc(`${roomId}_backup`).get();
-          if (backupSnap.exists && !isSkeletonDefaultState(backupSnap.data())) {
-            applied = applyRemoteCloudData(backupSnap.data(), true);
-          } else {
-            applied = applyRemoteCloudData(docData, false);
-          }
-        } else {
-          applied = applyRemoteCloudData(docData, false);
-        }
-      } else {
-        const backupSnap = await db.collection('nabhs_groups').doc(`${roomId}_backup`).get();
-        if (backupSnap.exists && !isSkeletonDefaultState(backupSnap.data())) {
-          applied = applyRemoteCloudData(backupSnap.data(), true);
-        }
-      }
-      if (await replayLatestJournalSnapshots(roomId)) {
-        applied = true;
-      }
-      return applied;
     }
 
     async function pullLatestFromCloud(silent = true) {
@@ -1225,15 +656,37 @@
       }
       try {
         const snap = await docRef.get();
+        const combined = snap.exists ? { ...snap.data() } : createEmptyGroupData();
+
+        // Backward-compatibility migration if legacy arrays still exist on parent doc
+        const hasLegacyArrays = SUBCOLLECTION_KEYS.some(
+          (k) => Array.isArray(combined[k]) && combined[k].length > 0
+        );
+
+        await Promise.all(
+          SUBCOLLECTION_KEYS.map(async (subKey) => {
+            const subSnap = await docRef.collection(subKey).get();
+            if (!subSnap.empty) {
+              const docs = subSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+              docs.sort((a, b) => (Number(a._sortOrder ?? 0) - Number(b._sortOrder ?? 0)));
+              combined[subKey] = docs.map(({ _sortOrder, ...rest }) => rest);
+            } else if (!hasLegacyArrays) {
+              combined[subKey] = [];
+            }
+          })
+        );
+
         cloudSyncStatus = 'SYNCED';
         lastCloudError = '';
-        if (snap.exists) {
-          applyRemoteSnapshotData(snap.data());
-        } else {
-          applyRemoteSnapshotData(createEmptyGroupData());
+        applyRemoteSnapshotData(combined);
+        lastRemoteGroupMeta = extractGroupMetaDocPayload(combined);
+
+        if (hasLegacyArrays) {
+          await syncDraftToSubcollections(docRef, createEmptyGroupData(), combined);
         }
+
         runAutomatedBotChecks();
-        if (!silent) showToast('Synced live with Firestore!', 'success');
+        if (!silent) showToast('Synced live with Firestore subcollections!', 'success');
         requestBackgroundRender();
         return true;
       } catch (err) {
@@ -1258,10 +711,28 @@
       if (firestoreUnsub) {
         try { firestoreUnsub(); } catch (e) {}
       }
+      clearSubcollectionListeners();
 
       cloudSyncStatus = 'CONNECTING';
       lastCloudError = '';
       requestBackgroundRender();
+
+      const checkGoogleMemberMatch = () => {
+        if (googleSignedInEmail && !state.currentUserId && state.members.length > 0) {
+          const matched = state.members.find(
+            (m) => m.active && String(m.email || '').trim().toLowerCase() === googleSignedInEmail
+          );
+          if (matched) {
+            state.currentUserId = matched.id;
+            state.activeTab = 'home';
+            showToast(`Welcome, ${matched.name}!`, 'success');
+          } else {
+            firebase.auth().signOut().catch(() => {});
+            googleSignedInEmail = '';
+            showToast('Access denied: This Google account is not registered by an Admin.', 'error');
+          }
+        }
+      };
 
       try {
         firestoreUnsub = docRef.onSnapshot(
@@ -1270,36 +741,57 @@
             cloudSyncStatus = 'SYNCED';
             lastCloudError = '';
             if (docSnap.exists) {
-              applyRemoteSnapshotData(docSnap.data());
+              const metaData = docSnap.data() || {};
+              lastRemoteGroupMeta = extractGroupMetaDocPayload(metaData);
+              applyRemoteSnapshotData(metaData);
             } else {
+              lastRemoteGroupMeta = null;
               applyRemoteSnapshotData(createEmptyGroupData());
             }
-
-            if (googleSignedInEmail && !state.currentUserId && state.members.length > 0) {
-              const matched = state.members.find(
-                (m) => m.active && String(m.email || '').trim().toLowerCase() === googleSignedInEmail
-              );
-              if (matched) {
-                state.currentUserId = matched.id;
-                state.activeTab = 'home';
-                showToast(`Welcome, ${matched.name}!`, 'success');
-              } else {
-                firebase.auth().signOut().catch(() => {});
-                googleSignedInEmail = '';
-                showToast(`Access denied: ${googleSignedInEmail || 'This account'} is not registered by an Admin.`, 'error');
-              }
-            }
-
+            checkGoogleMemberMatch();
             runAutomatedBotChecks();
             requestBackgroundRender();
           },
           (err) => {
-            console.warn('Realtime snapshot listener error:', err);
+            console.warn('Realtime group doc listener error:', err);
             cloudSyncStatus = 'ERROR';
             lastCloudError = err && err.message ? err.message : 'Snapshot stream error';
             requestBackgroundRender();
           }
         );
+
+        SUBCOLLECTION_KEYS.forEach((subKey) => {
+          const unsub = docRef.collection(subKey).onSnapshot(
+            { includeMetadataChanges: false },
+            (subSnap) => {
+              cloudSyncStatus = 'SYNCED';
+              lastCloudError = '';
+              const rows = subSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+              rows.sort((a, b) => (Number(a._sortOrder ?? 0) - Number(b._sortOrder ?? 0)));
+              const cleaned = rows.map(({ _sortOrder, ...rest }) => rest);
+              state = {
+                ...state,
+                [subKey]: cleaned
+              };
+              if (subKey === 'members') {
+                if (state.currentUserId) {
+                  const activeMatch = state.members.find((m) => m.id === state.currentUserId && m.active);
+                  if (!activeMatch) state.currentUserId = null;
+                }
+                if (!state.adminInspectMemberId && state.members.length > 0) {
+                  state.adminInspectMemberId = (state.members.find((m) => m.active) || state.members[0]).id;
+                }
+                checkGoogleMemberMatch();
+              }
+              runAutomatedBotChecks();
+              requestBackgroundRender();
+            },
+            (err) => {
+              console.warn(`Subcollection ${subKey} listener error:`, err);
+            }
+          );
+          subcollectionUnsubs.push(unsub);
+        });
       } catch (e) {
         cloudSyncStatus = 'ERROR';
         lastCloudError = e && e.message ? e.message : 'Failed to open live stream';
@@ -1330,6 +822,7 @@
             try { firestoreUnsub(); } catch (e) {}
             firestoreUnsub = null;
           }
+          clearSubcollectionListeners();
           cloudSyncStatus = 'AWAITING_AUTH';
           lastCloudError = '';
           requestBackgroundRender();
@@ -1491,7 +984,8 @@
     function getKathmanduTimestamp() {
       const mName = BS_MONTHS[state.currentBsMonthIndex] || BS_MONTHS[0];
       const dayNum = Number(state.currentBsDay) || 1;
-      return `${getCurrentBsDateStr()} BS (${mName} ${dayNum})`;
+      const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      return `${getCurrentBsDateStr()} BS (${mName} ${dayNum}) · ${timeStr}`;
     }
 
     const BS_MONTH_DAYS_BY_YEAR = {
@@ -1559,14 +1053,19 @@
     function formatBsTimestamp(rawTs, fallbackBsDate = '') {
       const str = String(rawTs || '').trim();
       if (!str) {
-        return fallbackBsDate ? `${fallbackBsDate} BS` : getKathmanduTimestamp();
+        return escapeHtml(fallbackBsDate ? `${fallbackBsDate} BS` : getKathmanduTimestamp());
       }
       if (/\bBS\b/i.test(str) || /^20[789]\d-\d{2}-\d{2}/.test(str)) {
-        return /\bBS\b/i.test(str) ? str : `${str} BS`;
+        return escapeHtml(/\bBS\b/i.test(str) ? str : `${str} BS`);
       }
       const converted = convertAdDateToBsFormatted(new Date(str));
-      if (converted) return converted;
-      return fallbackBsDate ? `${fallbackBsDate} BS` : getKathmanduTimestamp();
+      if (converted) return escapeHtml(converted);
+      return escapeHtml(fallbackBsDate ? `${fallbackBsDate} BS` : getKathmanduTimestamp());
+    }
+
+    function isSafeDataUrl(url) {
+      const s = String(url || '').trim();
+      return /^data:(?!text\/html)/i.test(s);
     }
 
     function showToast(message, type = 'info') {
@@ -2083,6 +1582,23 @@
       `;
     }
 
+    function renderPaginationBar(attrName, currentPage, totalItems, pageSize) {
+      const totalPages = Math.max(1, Math.ceil((Number(totalItems) || 0) / Math.max(1, Number(pageSize) || 10)));
+      if (totalPages <= 1) return '';
+      const safePage = Math.min(Math.max(1, Number(currentPage) || 1), totalPages);
+      return `
+        <div class="no-print flex items-center justify-between gap-2 pt-2 text-[10px]">
+          <button type="button" data-${attrName}="${Math.max(1, safePage - 1)}" ${
+            safePage <= 1 ? 'disabled' : ''
+          } class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 font-bold text-slate-700">← Prev</button>
+          <span class="font-extrabold text-slate-500">Page ${safePage} of ${totalPages}</span>
+          <button type="button" data-${attrName}="${Math.min(totalPages, safePage + 1)}" ${
+            safePage >= totalPages ? 'disabled' : ''
+          } class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 font-bold text-slate-700">Next →</button>
+        </div>
+      `;
+    }
+
     const I18N = {
       EN: {
         googleSignIn: 'Sign in with Google (Gmail)',
@@ -2277,6 +1793,10 @@
                 <div class="flex items-center justify-center gap-2 pt-1">
                   ${getCloudBadgeHtml('loginCloudStatusBtn')}
                   ${getLangToggleHtml('loginLangToggleBtn')}
+                  <button id="loginPinHomeBtn" type="button" title="Add NABHS to Home Screen" class="px-2.5 h-8 rounded-full bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 text-[10px] font-extrabold text-indigo-800 flex items-center gap-1 transition">
+                    <span>📌</span>
+                    <span>NABHS</span>
+                  </button>
                 </div>
               </div>
               <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-1">
@@ -2285,43 +1805,6 @@
               </div>
               <button id="connectFirebaseFirstBtn" type="button" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white font-bold text-sm shadow-lg">
                 Connect Firebase Firestore
-              </button>
-            </div>
-          </div>
-        `;
-      }
-
-      if (isAwaitingAuth) {
-        return `
-          <div class="min-h-screen w-full bg-gradient-to-b from-[#0f172a] via-[#1e1b4b] to-[#17153b] flex flex-col justify-center px-5 py-8">
-            <div class="bg-white rounded-[2rem] p-6 shadow-2xl space-y-5 animate-pop">
-              <div class="text-center space-y-2">
-                ${logoHtml}
-                <h1 class="text-xl font-extrabold text-slate-900 tracking-tight pt-1">${escapeHtml(state.groupName)}</h1>
-                <p class="text-xs font-medium text-slate-500">${escapeHtml(state.groupSubtitle || 'Better Saving | Smart lending')}</p>
-                <div class="flex items-center justify-center gap-2 pt-1">
-                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-[11px] font-extrabold uppercase tracking-wide">
-                    <span>📅</span>
-                    <span>${getCurrentBsMonthLabel()}</span>
-                  </span>
-                  ${getCloudBadgeHtml('loginCloudStatusBtn')}
-                  ${getLangToggleHtml('loginLangToggleBtn')}
-                </div>
-              </div>
-
-              <div class="p-3.5 rounded-2xl bg-indigo-50/90 border border-indigo-200/80 text-xs text-indigo-900 space-y-1">
-                <p class="font-extrabold">🔐 Google Authentication Required</p>
-                <p class="text-[11px]">Sign in with your registered Gmail to unlock live Firestore streaming.</p>
-              </div>
-
-              <button id="googleSignInBtn" type="button" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] hover:from-[#4c1d95] hover:to-[#5b21b6] text-white font-bold text-sm shadow-lg shadow-indigo-600/25 transition flex items-center justify-center gap-2.5">
-                <svg class="w-4 h-4 shrink-0 bg-white rounded-full p-0.5" viewBox="0 0 24 24">
-                  <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.78-2.4 3.63v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.76z"/>
-                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.94-2.91l-3.88-3.01c-1.08.72-2.45 1.16-4.06 1.16-3.12 0-5.77-2.11-6.72-4.96H1.26v3.11C3.24 21.3 7.31 24 12 24z"/>
-                  <path fill="#FBBC05" d="M5.28 14.28c-.24-.72-.38-1.49-.38-2.28s.14-1.56.38-2.28V6.61H1.26C.46 8.21 0 10.04 0 12s.46 3.79 1.26 5.39l4.02-3.11z"/>
-                  <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.24 2.7 1.26 6.61l4.02 3.11c.95-2.85 3.6-4.97 6.72-4.97z"/>
-                </svg>
-                <span>${t('googleSignIn')}</span>
               </button>
             </div>
           </div>
@@ -2378,6 +1861,10 @@
                 </span>
                 ${getCloudBadgeHtml('loginCloudStatusBtn')}
                 ${getLangToggleHtml('loginLangToggleBtn')}
+                <button id="loginPinHomeBtn" type="button" title="Add NABHS to Home Screen" class="px-2.5 h-8 rounded-full bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 text-[10px] font-extrabold text-indigo-800 flex items-center gap-1 transition">
+                  <span>📌</span>
+                  <span>NABHS</span>
+                </button>
               </div>
             </div>
 
@@ -2446,6 +1933,10 @@
           <div class="flex items-center gap-1.5 shrink-0">
             ${getLangToggleHtml('topbarLangToggleBtn')}
             ${getCloudBadgeHtml('topbarLiveCloudBtn')}
+            <button id="topbarPinHomeBtn" type="button" title="Add NABHS to Home Screen" class="px-2 h-8 rounded-full bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 text-[10px] font-extrabold text-indigo-800 flex items-center gap-1 transition">
+              <span>📌</span>
+              <span>NABHS</span>
+            </button>
             <button id="topbarNotifBtn" type="button" class="relative w-8 h-8 rounded-full bg-amber-50 border border-amber-200/70 hover:bg-amber-100 flex items-center justify-center text-sm">
               <span>🔔</span>
               ${unreadCount > 0 ? `<span class="absolute -top-1 -right-1 px-1 min-w-[16px] h-4 rounded-full bg-rose-600 text-white text-[9px] font-bold flex items-center justify-center">${unreadCount}</span>` : ''}
@@ -2483,15 +1974,19 @@
         <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-white border-t border-slate-200/80 nav-pb">
           <div class="grid grid-cols-${items.length} py-1.5 px-1">
             ${items
-              .map((it) => {
-                const active = state.activeTab === it.id;
+              .map((item) => {
+                const active = state.activeTab === item.id;
                 return `
-                  <button data-nav="${it.id}" type="button" class="relative mx-1 py-1.5 rounded-2xl flex flex-col items-center justify-center text-[10px] font-bold transition ${
-                    active ? 'bg-indigo-50/90 text-indigo-800' : 'text-slate-500 hover:text-slate-700'
+                  <button data-nav="${item.id}" type="button" class="relative flex flex-col items-center justify-center py-1 rounded-2xl transition ${
+                    active ? 'text-indigo-700 font-extrabold bg-indigo-50/70' : 'text-slate-500 font-semibold hover:text-slate-800'
                   }">
-                    <span class="text-base leading-none mb-0.5">${it.icon}</span>
-                    <span>${it.label}</span>
-                    ${it.badge > 0 ? `<span class="absolute top-0.5 right-2 px-1.5 rounded-full bg-rose-600 text-white text-[9px] font-bold">${it.badge}</span>` : ''}
+                    <span class="text-base leading-none">${item.icon}</span>
+                    <span class="text-[10px] mt-1">${item.label}</span>
+                    ${
+                      item.badge > 0
+                        ? `<span class="absolute top-0.5 right-2 px-1.5 min-w-[16px] h-4 rounded-full bg-rose-600 text-white text-[9px] font-bold flex items-center justify-center">${item.badge}</span>`
+                        : ''
+                    }
                   </button>
                 `;
               })
@@ -2714,7 +2209,10 @@
                         .map(
                           (a) => `
                           <tr class="hover:bg-slate-50/80 transition">
-                            <td class="py-2 px-2.5 whitespace-nowrap font-semibold text-slate-500 align-top">${formatBsTimestamp(a.timestampNpt).split(' ')[0] || '—'}</td>
+                            <td class="py-2 px-2.5 whitespace-nowrap font-semibold text-slate-500 align-top">
+                              <div>${formatBsTimestamp(a.timestampNpt).split(' ')[0] || '—'}</div>
+                              <div class="text-[9px] text-slate-400 font-medium">${escapeHtml((a.timestampNpt || '').split('·')[1] || '')}</div>
+                            </td>
                             <td class="py-2 px-2.5 align-top">
                               <p class="font-bold text-slate-900">${escapeHtml(a.title)}</p>
                               <p class="text-[9px] text-slate-400 mt-0.5">${escapeHtml(a.category || 'TXN')} · By ${escapeHtml(a.actor)}</p>
@@ -2738,65 +2236,80 @@
       const sub = state.payLoanSubTab || 'receipt';
       const summary = computeFinancialSummary();
       const availableBalance = Math.max(0, Number(summary.availableLiquidity) || 0);
-      const myGenLoan = state.loans.find(
+      const myGenLoans = state.loans.filter(
         (l) => l.memberId === user.id && l.type !== 'EMERGENCY' && l.status === 'DISBURSED' && l.remainingPrincipal > 0
       );
       const myEmgLoan = state.loans.find(
         (l) => l.memberId === user.id && l.type === 'EMERGENCY' && l.status === 'DISBURSED' && l.remainingPrincipal > 0
       );
 
-      const isGenLoanDisbursedThisMonth = Boolean(
-        myGenLoan &&
-          Number(myGenLoan.disbursedBsYear ?? myGenLoan.issuedBsYear) === Number(state.currentBsYear) &&
-          Number(myGenLoan.disbursedBsMonthIndex ?? myGenLoan.issuedBsMonthIndex) === Number(state.currentBsMonthIndex)
-      );
+      const isLoanDisbursedThisMonth = (loan) =>
+        Boolean(
+          loan &&
+            Number(loan.disbursedBsYear ?? loan.issuedBsYear) === Number(state.currentBsYear) &&
+            Number(loan.disbursedBsMonthIndex ?? loan.issuedBsMonthIndex) === Number(state.currentBsMonthIndex)
+        );
 
-      const sugGenPrin =
-        myGenLoan && !isGenLoanDisbursedThisMonth
-          ? Math.min(myGenLoan.remainingPrincipal, Math.round(myGenLoan.principal / Math.max(1, myGenLoan.installmentsTotal)))
-          : 0;
-      const earlyGenInt = myGenLoan ? computeLoanDueInterest(myGenLoan) : 0;
-      const sugGenInt = myGenLoan && !isGenLoanDisbursedThisMonth ? earlyGenInt : 0;
+      const totalGenRemaining = myGenLoans.reduce((s, l) => s + (Number(l.remainingPrincipal) || 0), 0);
+      const allGenDisbursedThisMonth = myGenLoans.length > 0 && myGenLoans.every((l) => isLoanDisbursedThisMonth(l));
+
+      const sugGenPrin = myGenLoans.reduce((s, l) => {
+        if (isLoanDisbursedThisMonth(l)) return s;
+        return s + Math.min(l.remainingPrincipal, Math.round(l.principal / Math.max(1, l.installmentsTotal)));
+      }, 0);
+      const earlyGenInt = myGenLoans.reduce((s, l) => s + computeLoanDueInterest(l), 0);
+      const sugGenInt = myGenLoans.reduce((s, l) => (isLoanDisbursedThisMonth(l) ? s : s + computeLoanDueInterest(l)), 0);
 
       const sugEmgPrin = myEmgLoan ? Number(myEmgLoan.remainingPrincipal) || 0 : 0;
       const sugEmgInt = myEmgLoan ? computeLoanDueInterest(myEmgLoan) : 0;
       const sugEmgFine = myEmgLoan ? computeEmergencyLoanLateFine(myEmgLoan) : 0;
 
-      const hasActiveGeneralLoan = state.loans.some(
-        (l) =>
-          l.memberId === user.id &&
-          l.type !== 'EMERGENCY' &&
-          (l.status === 'PENDING' || l.status === 'APPROVED' || (l.status === 'DISBURSED' && (Number(l.remainingPrincipal) || 0) > 0))
+      const meetingDay = Number(state.rules.meetingDayBs) || 15;
+      const curDay = Number(state.currentBsDay) || 1;
+      const standardFine = Number(state.rules.lateFineAmount) || 100;
+      const hasSubmittedMonthlySaving = state.receipts.some(
+        (r) =>
+          r.memberId === user.id &&
+          Number(r.bsYear) === Number(state.currentBsYear) &&
+          Number(r.bsMonthIndex) === Number(state.currentBsMonthIndex) &&
+          !r.isDirectAdjustment &&
+          (r.status === 'VERIFIED' || r.status === 'PENDING') &&
+          (Number(r.savingAmount) || 0) > 0
       );
+      const isMonthlySavingOverdue = curDay > meetingDay && !hasSubmittedMonthlySaving && standardFine > 0;
+      const sugTotalFine = sugEmgFine + (isMonthlySavingOverdue ? standardFine : 0);
 
-      const existingEmgExp = state.loans
+      const existingGenExp = state.loans
         .filter(
           (l) =>
             l.memberId === user.id &&
-            l.type === 'EMERGENCY' &&
+            l.type !== 'EMERGENCY' &&
             (l.status === 'PENDING' || l.status === 'APPROVED' || (l.status === 'DISBURSED' && (Number(l.remainingPrincipal) || 0) > 0))
         )
         .reduce((s, l) => s + (Number(l.remainingPrincipal) || 0), 0);
 
-      const maxGenAvail = hasActiveGeneralLoan ? 0 : Math.max(0, Math.min(Number(state.rules.maxGeneralLoan) || 0, availableBalance));
-      const maxEmgAvail = Math.max(0, Math.min((Number(state.rules.maxEmergencyLoan) || 0) - existingEmgExp, availableBalance));
-      const defaultLoanType = hasActiveGeneralLoan ? 'EMERGENCY' : 'GENERAL';
+      const hasActiveEmergencyLoan = state.loans.some(
+        (l) =>
+          l.memberId === user.id &&
+          l.type === 'EMERGENCY' &&
+          (l.status === 'PENDING' || l.status === 'APPROVED' || (l.status === 'DISBURSED' && (Number(l.remainingPrincipal) || 0) > 0))
+      );
+
+      const maxGenAvail = Math.max(0, Math.min((Number(state.rules.maxGeneralLoan) || 0) - existingGenExp, availableBalance));
+      const maxEmgAvail = hasActiveEmergencyLoan ? 0 : Math.max(0, Math.min(Number(state.rules.maxEmergencyLoan) || 0, availableBalance));
+      const defaultLoanType = maxGenAvail <= 0 && !hasActiveEmergencyLoan ? 'EMERGENCY' : 'GENERAL';
       const defaultMaxAvail = defaultLoanType === 'EMERGENCY' ? maxEmgAvail : maxGenAvail;
 
       const myReceipts = state.receipts.filter((r) => r.memberId === user.id).slice().reverse();
       const myLoansAll = state.loans.filter((l) => l.memberId === user.id).slice().reverse();
-      const earlySettlementTotal = myGenLoan ? (Number(myGenLoan.remainingPrincipal) || 0) + earlyGenInt : 0;
-
       const recPageSize = 10;
       const recTotalPages = Math.max(1, Math.ceil(myReceipts.length / recPageSize));
       const recCurrentPage = Math.min(Math.max(1, Number(state.pipelineReceiptPage) || 1), recTotalPages);
+      const earlySettlementTotal = totalGenRemaining + earlyGenInt;
       const pagedReceipts = myReceipts.slice((recCurrentPage - 1) * recPageSize, recCurrentPage * recPageSize);
 
       return `
-        <div class="grid grid-cols-3 gap-1 bg-white p-1.5 rounded-full border border-slate-200/80 shadow-2xs">
-          <button data-paytab="receipt" type="button" class="py-2 px-2 rounded-full text-[11px] font-bold transition flex items-center justify-center gap-1 ${
-            sub === 'receipt' ? 'bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white shadow-xs' : 'text-slate-600'
-          }"><span>🧾</span><span>${t('tabSubmitReceipt')}</span></button>
+        <div class="grid grid-cols-3 gap-1 bg-white p-1.5 rounded-full border border-slate-200/80 shadow-2xs no-print">
           <button data-paytab="loan" type="button" class="py-2 px-2 rounded-full text-[11px] font-bold transition flex items-center justify-center gap-1 ${
             sub === 'loan' ? 'bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white shadow-xs' : 'text-slate-600'
           }"><span>🏦</span><span>${t('tabRequestLoan')}</span></button>
@@ -2820,10 +2333,10 @@
             <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs space-y-2.5">
               <div class="flex items-center justify-between">
                 <h3 class="font-extrabold text-amber-800 flex items-center gap-1.5"><span>2️⃣</span><span>Loan Installment + Interest</span></h3>
-                <span class="text-[11px] font-medium text-slate-400">${myGenLoan ? `Rem: ${formatRs(myGenLoan.remainingPrincipal)}` : 'No active normal loan'}</span>
+                <span class="text-[11px] font-medium text-slate-400">${myGenLoans.length > 0 ? `Total Rem (${myGenLoans.length}): ${formatRs(totalGenRemaining)}` : 'No active normal loan'}</span>
               </div>
               ${
-                isGenLoanDisbursedThisMonth
+                allGenDisbursedThisMonth
                   ? `<div class="p-2.5 rounded-2xl bg-amber-50 border border-amber-200/80 text-[11px] text-amber-900 font-semibold">
                       📅 Active loan disbursed this month — regular installment payments start <b>next month</b>. (Full Early Settlement is available from Day 1 below.)
                     </div>`
@@ -2832,26 +2345,26 @@
               <div class="grid grid-cols-2 gap-2.5">
                 <div>
                   <label class="text-[11px] font-semibold text-slate-500">Principal Installment</label>
-                  <input id="recGenPrincipal" type="number" min="0" value="${sugGenPrin}" ${isGenLoanDisbursedThisMonth ? 'readonly' : ''} class="w-full mt-1 p-3 rounded-2xl bg-slate-50 border border-slate-200/80 font-extrabold text-slate-900 ${isGenLoanDisbursedThisMonth ? 'opacity-70' : ''}" />
+                  <input id="recGenPrincipal" type="number" min="0" value="${sugGenPrin}" ${allGenDisbursedThisMonth ? 'readonly' : ''} class="w-full mt-1 p-3 rounded-2xl bg-slate-50 border border-slate-200/80 font-extrabold text-slate-900 ${allGenDisbursedThisMonth ? 'opacity-70' : ''}" />
                 </div>
                 <div>
                   <label class="text-[11px] font-semibold text-slate-500">Interest (${state.rules.generalInterestRate}%)</label>
-                  <input id="recGenInterest" type="number" min="0" value="${sugGenInt}" ${isGenLoanDisbursedThisMonth ? 'readonly' : ''} class="w-full mt-1 p-3 rounded-2xl bg-slate-50 border border-slate-200/80 font-extrabold text-slate-900 ${isGenLoanDisbursedThisMonth ? 'opacity-70' : ''}" />
+                  <input id="recGenInterest" type="number" min="0" value="${sugGenInt}" ${allGenDisbursedThisMonth ? 'readonly' : ''} class="w-full mt-1 p-3 rounded-2xl bg-slate-50 border border-slate-200/80 font-extrabold text-slate-900 ${allGenDisbursedThisMonth ? 'opacity-70' : ''}" />
                 </div>
               </div>
               ${
-                myGenLoan
+                myGenLoans.length > 0
                   ? `<div class="space-y-2 pt-0.5">
                       <label class="flex items-center gap-2 text-[11px] font-bold text-indigo-700 cursor-pointer">
-                        <input id="recEarlySettlement" type="checkbox" data-rem="${myGenLoan.remainingPrincipal}" data-sug="${sugGenPrin}" data-int="${earlyGenInt}" data-sug-int="${sugGenInt}" class="rounded text-indigo-600 focus:ring-indigo-500" />
-                        <span>Full Early Settlement (${formatRs(myGenLoan.remainingPrincipal)} Principal + ${formatRs(earlyGenInt)} Int)</span>
+                        <input id="recEarlySettlement" type="checkbox" data-rem="${totalGenRemaining}" data-sug="${sugGenPrin}" data-int="${earlyGenInt}" data-sug-int="${sugGenInt}" class="rounded text-indigo-600 focus:ring-indigo-500" />
+                        <span>Full Early Settlement (${formatRs(totalGenRemaining)} Principal + ${formatRs(earlyGenInt)} Int)</span>
                       </label>
                       <div id="earlySettlementCalcBox" class="hidden p-3 rounded-2xl bg-indigo-50/90 border border-indigo-200/80 space-y-1 text-[11px]">
                         <div class="flex items-center justify-between font-extrabold text-indigo-900">
                           <span>⚡ Early General Loan Settlement Summary</span>
                           <span class="px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[9px]">FULL PAYOFF</span>
                         </div>
-                        <div class="flex justify-between text-slate-600"><span>Remaining Principal:</span><b>${formatRs(myGenLoan.remainingPrincipal)}</b></div>
+                        <div class="flex justify-between text-slate-600"><span>Combined Remaining Principal:</span><b>${formatRs(totalGenRemaining)}</b></div>
                         <div class="flex justify-between text-slate-600"><span>Accrued Interest (${state.rules.generalInterestRate}%):</span><b>${formatRs(earlyGenInt)}</b></div>
                         <div class="flex justify-between border-t border-indigo-200/80 pt-1 text-xs font-extrabold text-indigo-900">
                           <span>Total Early Settlement Payoff:</span><span>${formatRs(earlySettlementTotal)}</span>
@@ -2889,7 +2402,12 @@
                 <h3 class="font-extrabold text-amber-800 flex items-center gap-1.5"><span>4️⃣</span><span>Fine / Late Penalty Payment</span></h3>
                 <span class="text-[11px] font-semibold text-slate-400">Standard Fine: ${formatRs(state.rules.lateFineAmount || 100)}</span>
               </div>
-              <input id="recFineAmt" type="number" min="0" value="${sugEmgFine}" placeholder="0" class="w-full p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-sm font-extrabold text-slate-900 focus:bg-white focus:outline-none focus:border-amber-600" />
+              <input id="recFineAmt" type="number" min="0" value="${sugTotalFine}" placeholder="0" class="w-full p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-sm font-extrabold text-slate-900 focus:bg-white focus:outline-none focus:border-amber-600" />
+              ${
+                isMonthlySavingOverdue
+                  ? `<p class="text-[11px] font-bold text-amber-800">⏰ Monthly saving is past Meeting Day ${meetingDay} (Today: Day ${curDay}) without a submitted deposit — ${formatRs(standardFine)} late fine suggested.</p>`
+                  : ''
+              }
             </div>
 
             <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs space-y-2.5">
@@ -2932,17 +2450,17 @@
               <span id="loanMaxLimitBadge" class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-bold">Max Available: ${formatRs(defaultMaxAvail)}</span>
             </div>
             ${
-              hasActiveGeneralLoan
+              hasActiveEmergencyLoan
                 ? `<div class="p-3 rounded-2xl bg-amber-50 border border-amber-200/80 text-[11px] text-amber-900 font-semibold">
-                    ℹ️ You currently have an active <b>Normal Loan</b>. New Normal Loan requests are locked until it is fully settled, but you can apply for an <b>Emergency Loan</b> anytime!
+                    ℹ️ You currently have an active <b>Emergency Loan</b>. Settle it first before applying for another Emergency Loan. You can still apply for a <b>Normal Loan</b> up to your remaining limit!
                   </div>`
                 : ''
             }
             <div>
               <label class="font-medium text-slate-500">Loan Facility Type</label>
               <select id="loanTypeSelect" data-max-gen="${maxGenAvail}" data-max-emg="${maxEmgAvail}" class="w-full mt-1 p-3 rounded-2xl bg-slate-50 border border-slate-200 font-bold">
-                <option value="GENERAL" ${hasActiveGeneralLoan ? 'disabled' : 'selected'}>Normal Loan (${state.rules.generalInterestRate}% / month · Disbursed on Meeting Day ${state.rules.meetingDayBs})${hasActiveGeneralLoan ? ' — Active Loan Exists' : ''}</option>
-                <option value="EMERGENCY" ${hasActiveGeneralLoan ? 'selected' : ''}>Emergency Loan (${state.rules.emergencyGraceDays}d 0% free from disbursement, then ${state.rules.emergencyInterestRate}%)</option>
+                <option value="GENERAL" ${defaultLoanType === 'GENERAL' ? 'selected' : ''}>Normal Loan (${state.rules.generalInterestRate}% / month · Disbursed on Meeting Day ${state.rules.meetingDayBs})</option>
+                <option value="EMERGENCY" ${hasActiveEmergencyLoan ? 'disabled' : ''} ${defaultLoanType === 'EMERGENCY' ? 'selected' : ''}>Emergency Loan (${state.rules.emergencyGraceDays}d 0% free from disbursement, then ${state.rules.emergencyInterestRate}%)${hasActiveEmergencyLoan ? ' — Settle Active Loan First' : ''}</option>
               </select>
             </div>
             <div id="loanPolicyNoteBox" class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200/70 text-[11px] text-slate-600">
@@ -2988,7 +2506,13 @@
             : `
           <div class="space-y-3">
             <section class="bg-white rounded-3xl p-4 border border-slate-200/80 space-y-2.5">
-              <h3 class="text-xs font-extrabold text-slate-900">My Submitted Receipts (${myReceipts.length})</h3>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-xs font-extrabold text-slate-900">My Submitted Receipts (${myReceipts.length})</h3>
+                <button data-print-doc="My Payment & Loan History — ${escapeHtml(user.name)}" type="button" class="no-print px-3 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-[10px] font-extrabold flex items-center gap-1 transition">
+                  <span>🖨️</span>
+                  <span>Print / PDF</span>
+                </button>
+              </div>
               ${
                 myReceipts.length === 0
                   ? `<p class="text-[11px] text-slate-400">No receipts submitted yet.</p>`
@@ -3015,13 +2539,16 @@
                                   : 'bg-amber-100 text-amber-800';
                               return `
                                 <tr class="hover:bg-slate-50/80 transition">
-                                  <td class="py-2 px-2.5 whitespace-nowrap font-semibold text-slate-600 align-top">${escapeHtml(r.bsDate || '—')}</td>
+                                  <td class="py-2 px-2.5 whitespace-nowrap font-semibold text-slate-600 align-top">
+                                    <div>${escapeHtml(r.bsDate || '—')}</div>
+                                    <div class="text-[9px] text-slate-400 font-medium">${escapeHtml((r.timestampNpt || '').split('·')[1] || '')}</div>
+                                  </td>
                                   <td class="py-2 px-2.5 align-top">
                                     <p class="font-bold text-slate-900">${escapeHtml(r.paymentMethod)}${r.isEarlySettlement ? ' (Early Settlement)' : ''}</p>
                                     <p class="text-[9px] text-slate-400 mt-0.5">Sav: ${formatRs(r.savingAmount)} · Loan: ${formatRs((r.generalPrincipal || 0) + (r.emergencyPrincipal || 0))}${(r.fineAmount || 0) > 0 ? ` · Fine: ${formatRs(r.fineAmount)}` : ''}</p>
                                   </td>
                                   <td class="py-2 px-2.5 text-right whitespace-nowrap font-extrabold text-slate-900 align-top">${formatRs(tot)}</td>
-                                  <td class="py-2 px-2.5 text-right whitespace-nowrap align-top"><span class="px-2 py-0.5 rounded-lg text-[9px] font-bold ${badge}">${r.status}</span></td>
+                                  <td class="py-2 px-2.5 text-right whitespace-nowrap align-top"><span class="px-2 py-0.5 rounded-lg text-[9px] font-bold ${badge}">${escapeHtml(r.status)}</span></td>
                                 </tr>
                               `;
                             })
@@ -3031,6 +2558,37 @@
                     </div>
                     ${renderPaginationBar('pipeline-rec-page', recCurrentPage, myReceipts.length, recPageSize)}
                   `
+              }
+            </section>
+
+            <section class="bg-white rounded-3xl p-4 border border-slate-200/80 space-y-2.5">
+              <h3 class="text-xs font-extrabold text-slate-900">My Loan Applications &amp; Active Loans (${myLoansAll.length})</h3>
+              ${
+                myLoansAll.length === 0
+                  ? `<p class="text-[11px] text-slate-400">No loans applied yet.</p>`
+                  : myLoansAll
+                      .map((l) => {
+                        const badge =
+                          l.status === 'DISBURSED'
+                            ? 'bg-amber-100 text-amber-800'
+                            : l.status === 'APPROVED'
+                            ? 'bg-sky-100 text-sky-800'
+                            : l.status === 'SETTLED'
+                            ? 'bg-emerald-100 text-emerald-800'
+                            : l.status === 'REJECTED'
+                            ? 'bg-rose-100 text-rose-800'
+                            : 'bg-slate-100 text-slate-700';
+                        return `
+                          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/70 flex items-center justify-between gap-2 text-xs">
+                            <div class="min-w-0">
+                              <p class="font-bold text-slate-900">${escapeHtml(l.type)} Loan · ${formatRs(l.principal)}</p>
+                              <p class="text-[10px] text-slate-500 truncate">${escapeHtml(l.issuedDateStr || '—')} BS · Rem: ${formatRs(l.remainingPrincipal)} · "${escapeHtml(l.purpose || '')}"</p>
+                            </div>
+                            <span class="px-2 py-0.5 rounded-lg text-[9px] font-extrabold shrink-0 ${badge}">${escapeHtml(l.status)}</span>
+                          </div>
+                        `;
+                      })
+                      .join('')
               }
             </section>
           </div>
@@ -3217,7 +2775,10 @@
                     .map(
                       (l) => `
                       <tr class="hover:bg-slate-50/80 transition">
-                        <td class="py-2.5 px-2.5 whitespace-nowrap font-semibold text-slate-600 align-top">${escapeHtml(l.issuedDateStr || '—')}</td>
+                        <td class="py-2.5 px-2.5 whitespace-nowrap font-semibold text-slate-600 align-top">
+                          <div>${escapeHtml(l.issuedDateStr || '—')}</div>
+                          <div class="text-[9px] text-slate-400 font-medium">${escapeHtml((l.timestampNpt || '').split('·')[1] || '')}</div>
+                        </td>
                         <td class="py-2.5 px-2.5 align-top">
                           <p class="font-bold text-slate-900">${escapeHtml(l.type)} Loan</p>
                           <p class="text-[9px] text-slate-400 mt-0.5">Rem: ${formatRs(l.remainingPrincipal)}${l.purpose ? ` · ${escapeHtml(l.purpose)}` : ''}</p>
@@ -3248,7 +2809,7 @@
         ${
           canInspectOthers
             ? `
-          <section class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs space-y-3">
+          <section class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs space-y-3 no-print">
             <div class="flex items-start justify-between gap-2">
               <div>
                 <p class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600">ADMIN &amp; CO-ADMIN INSPECTION</p>
@@ -3344,7 +2905,7 @@
           ${
             canManageTarget
               ? `
-            <div class="space-y-2 pt-0.5">
+            <div class="space-y-2 pt-0.5 no-print">
               <button id="openDirectAdjustModalBtn" data-adjust-member="${targetMember.id}" type="button" class="w-full py-3 rounded-2xl bg-indigo-50/90 hover:bg-indigo-100 text-indigo-800 font-extrabold text-xs transition flex items-center justify-center gap-1.5">
                 <span>⚖️</span>
                 <span>${t('directAdjustBtn')}</span>
@@ -3360,16 +2921,22 @@
         </section>
 
         <section class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs space-y-3">
-          <div class="grid grid-cols-3 gap-1 bg-slate-100/80 p-1 rounded-full">
-            <button data-ledgertab="all" type="button" class="py-2 px-1.5 rounded-full text-[10px] font-extrabold transition flex items-center justify-center gap-1 ${
-              hTab === 'all' ? 'bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white shadow-xs' : 'text-slate-600'
-            }"><span>📊</span><span>${t('allTransactionsTab')}</span></button>
-            <button data-ledgertab="saving" type="button" class="py-2 px-1.5 rounded-full text-[10px] font-extrabold transition flex items-center justify-center gap-1 ${
-              hTab === 'saving' ? 'bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white shadow-xs' : 'text-slate-600'
-            }"><span>💰</span><span>${t('savingTab')} (${targetReceipts.length})</span></button>
-            <button data-ledgertab="loan" type="button" class="py-2 px-1.5 rounded-full text-[10px] font-extrabold transition flex items-center justify-center gap-1 ${
-              hTab === 'loan' ? 'bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white shadow-xs' : 'text-slate-600'
-            }"><span>🏦</span><span>${t('loanTab')} (${targetLoans.length})</span></button>
+          <div class="flex items-center justify-between gap-2">
+            <div class="grid grid-cols-3 gap-1 bg-slate-100/80 p-1 rounded-full flex-1 no-print">
+              <button data-ledgertab="all" type="button" class="py-2 px-1.5 rounded-full text-[10px] font-extrabold transition flex items-center justify-center gap-1 ${
+                hTab === 'all' ? 'bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white shadow-xs' : 'text-slate-600'
+              }"><span>📊</span><span>${t('allTransactionsTab')}</span></button>
+              <button data-ledgertab="saving" type="button" class="py-2 px-1.5 rounded-full text-[10px] font-extrabold transition flex items-center justify-center gap-1 ${
+                hTab === 'saving' ? 'bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white shadow-xs' : 'text-slate-600'
+              }"><span>💰</span><span>${t('savingTab')} (${targetReceipts.length})</span></button>
+              <button data-ledgertab="loan" type="button" class="py-2 px-1.5 rounded-full text-[10px] font-extrabold transition flex items-center justify-center gap-1 ${
+                hTab === 'loan' ? 'bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white shadow-xs' : 'text-slate-600'
+              }"><span>🏦</span><span>${t('loanTab')} (${targetLoans.length})</span></button>
+            </div>
+            <button data-print-doc="Member Ledger Statement — ${escapeHtml(targetMember.name)}" type="button" class="no-print px-3 py-2 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-[10px] font-extrabold flex items-center gap-1 shrink-0 transition">
+              <span>🖨️</span>
+              <span>Print / PDF</span>
+            </button>
           </div>
 
           <div class="flex items-center justify-between text-[11px] px-1">
@@ -3454,6 +3021,23 @@
               <input id="pollOpt1" type="text" placeholder="Poll Option 1" class="p-2.5 rounded-2xl border border-slate-200" />
               <input id="pollOpt2" type="text" placeholder="Poll Option 2" class="p-2.5 rounded-2xl border border-slate-200" />
             </div>
+            ${
+              isAdminOrCoAdmin(user)
+                ? `<div class="space-y-1.5">
+                    <div class="flex items-center gap-2">
+                      <label for="postDocFile" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-bold text-[11px] cursor-pointer transition">
+                        <span>📎</span>
+                        <span>Attach Document (PDF, Doc, Image)</span>
+                      </label>
+                      <input id="postDocFile" type="file" accept=".pdf,.doc,.docx,.txt,.csv,.xlsx,image/*" class="hidden" />
+                    </div>
+                    <div id="postDocPreviewBox" class="hidden flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-[11px]">
+                      <span id="postDocPreviewName" class="font-bold text-slate-700 truncate"></span>
+                      <button id="postDocClearBtn" type="button" class="text-rose-600 font-extrabold shrink-0">Remove</button>
+                    </div>
+                  </div>`
+                : ''
+            }
             <div class="flex items-center justify-between gap-2">
               <div class="flex gap-1 overflow-x-auto no-scrollbar">
                 ${['🙏', '👍', '🎉', '❤️']
@@ -3486,12 +3070,32 @@
                           <div class="flex items-center justify-between">
                             <div>
                               <p class="font-bold text-slate-900">${isBot ? '🤖 ' : ''}${escapeHtml(author.name)} <span class="text-[10px] font-normal text-slate-400">@${escapeHtml(author.username)}</span></p>
-                              <p class="text-[10px] text-slate-400">${formatBsTimestamp(p.timestampNpt)}</p>
+                              <p class="text-[10px] font-semibold text-slate-500 mt-0.5">📅 ${formatBsTimestamp(p.timestampNpt)}${p.postedTime ? ` · 🕒 ${escapeHtml(p.postedTime)}` : ''}</p>
                             </div>
                             <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-[10px] font-bold text-slate-600">${escapeHtml(p.category)}</span>
                           </div>
                           <h4 class="text-sm font-extrabold text-slate-900">${escapeHtml(p.title)}</h4>
                           <p class="text-slate-700 whitespace-pre-line leading-relaxed">${escapeHtml(p.body)}</p>
+
+                          ${
+                            p.attachment && isSafeDataUrl(p.attachment.dataUrl)
+                              ? (p.attachment.type || '').startsWith('image/')
+                                ? `<div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50">
+                                    <img src="${escapeHtml(p.attachment.dataUrl)}" alt="${escapeHtml(p.attachment.name || 'Attachment')}" class="w-full max-h-56 object-cover" />
+                                    <div class="px-3 py-2 flex items-center justify-between text-[11px] bg-white border-t border-slate-100">
+                                      <span class="font-bold text-slate-700 truncate">📎 ${escapeHtml(p.attachment.name || 'Image')}</span>
+                                      <a href="${escapeHtml(p.attachment.dataUrl)}" download="${escapeHtml(p.attachment.name || 'attachment.jpg')}" class="text-indigo-700 font-extrabold shrink-0">Download</a>
+                                    </div>
+                                  </div>`
+                                : `<div class="p-3 rounded-2xl bg-indigo-50/60 border border-indigo-200/80 flex items-center justify-between gap-2 text-[11px]">
+                                    <div class="min-w-0">
+                                      <p class="font-extrabold text-indigo-950 truncate">📄 ${escapeHtml(p.attachment.name || 'Document')}</p>
+                                      <p class="text-[10px] text-indigo-700 font-medium">${escapeHtml(p.attachment.sizeLabel || 'Attached Document')}</p>
+                                    </div>
+                                    <a href="${escapeHtml(p.attachment.dataUrl)}" download="${escapeHtml(p.attachment.name || 'document')}" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shrink-0">Download</a>
+                                  </div>`
+                              : ''
+                          }
 
                           ${
                             (p.pollOptions || []).length > 0
@@ -3757,7 +3361,8 @@
                     <div class="flex items-center gap-1.5 shrink-0 ${isGrid ? 'flex-wrap pt-1 border-t border-slate-200/60' : ''}">
                       ${
                         canManageThisMember
-                          ? `<button data-reset-pin-member="${m.id}" type="button" title="Reset PIN to 1111" class="px-2 py-1 rounded-lg bg-amber-50 text-amber-800 text-[10px] font-bold">Reset PIN</button>`
+                          ? `<button data-edit-member="${m.id}" type="button" title="View & Edit Member Details" class="px-2 py-1 rounded-lg bg-indigo-50 text-indigo-800 text-[10px] font-bold">Edit</button>
+                             <button data-reset-pin-member="${m.id}" type="button" title="Reset PIN to 1111" class="px-2 py-1 rounded-lg bg-amber-50 text-amber-800 text-[10px] font-bold">Reset PIN</button>`
                           : ''
                       }
                       ${
@@ -3767,7 +3372,7 @@
                               <option value="CO_ADMIN" ${m.role === 'CO_ADMIN' ? 'selected' : ''}>CO_ADMIN</option>
                               <option value="ADMIN" ${m.role === 'ADMIN' ? 'selected' : ''}>ADMIN</option>
                             </select>`
-                          : `<span class="px-2 py-0.5 rounded-md bg-slate-200/70 text-[10px] font-bold text-slate-600">${m.role}</span>`
+                          : `<span class="px-2 py-0.5 rounded-md bg-slate-200/70 text-[10px] font-bold text-slate-600">${escapeHtml(m.role)}</span>`
                       }
                     </div>
                   </div>
@@ -3995,6 +3600,7 @@
 
       document.getElementById('profileUpdateForm').onsubmit = async (e) => {
         e.preventDefault();
+        const submitBtn = e.target.querySelector('button[type="submit"]');
         const newPin = document.getElementById('profPin').value.trim();
         if (newPin && newPin.length < 4) {
           showToast('PIN must be at least 4 digits.', 'error');
@@ -4006,7 +3612,7 @@
         const dobVal = document.getElementById('profDobBs').value.trim();
         const hashedNewPin = newPin ? await hashPin(newPin) : null;
 
-        const ok = await commitCloudMutation((draft) => {
+        const ok = await runWithButtonSaving(submitBtn, (draft) => {
           const m = draft.members.find((x) => x.id === user.id);
           if (!m) return;
           m.name = nextName;
@@ -4028,6 +3634,132 @@
       document.getElementById('logoutBtn').onclick = () => {
         closeModal();
         signOutMemberSession();
+      };
+    }
+
+    function openEditMemberModal(memberId, actor) {
+      const target = state.members.find((m) => m.id === memberId);
+      if (!target) return;
+      if (!canManageTargetMember(actor, target)) {
+        showToast('Co-Admin cannot edit the Primary Admin.', 'error');
+        return;
+      }
+
+      openModal(`
+        <div class="space-y-3 text-xs">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <h3 class="text-base font-extrabold text-slate-900">✏️ View &amp; Edit Member</h3>
+            <button onclick="closeModal()" class="text-slate-400 text-xl font-bold">&times;</button>
+          </div>
+
+          <form id="editMemberForm" class="space-y-2.5">
+            <div>
+              <label class="font-bold text-slate-600">Full Name</label>
+              <input id="editMemName" type="text" value="${escapeHtml(target.name)}" class="w-full mt-1 p-2.5 rounded-xl border border-slate-200 font-bold" required />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="font-bold text-slate-600">Username</label>
+                <input id="editMemUser" type="text" value="${escapeHtml(target.username)}" class="w-full mt-1 p-2.5 rounded-xl border border-slate-200 font-bold" required />
+              </div>
+              <div>
+                <label class="font-bold text-slate-600">Phone</label>
+                <input id="editMemPhone" type="text" value="${escapeHtml(target.phone || '')}" class="w-full mt-1 p-2.5 rounded-xl border border-slate-200" />
+              </div>
+            </div>
+            <div>
+              <label class="font-bold text-slate-600">Registered Gmail (Google Sign-In)</label>
+              <input id="editMemEmail" type="email" value="${escapeHtml(target.email || '')}" class="w-full mt-1 p-2.5 rounded-xl border border-slate-200" required />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="font-bold text-slate-600">DOB in BS (YYYY-MM-DD)</label>
+                <input id="editMemDob" type="text" value="${escapeHtml(target.dobBs || '')}" placeholder="2052-04-12" class="w-full mt-1 p-2.5 rounded-xl border border-slate-200" />
+              </div>
+              <div>
+                <label class="font-bold text-slate-600">Joined BS</label>
+                <input type="text" value="${escapeHtml(target.joinedBs || '—')}" class="w-full mt-1 p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-500" readonly />
+              </div>
+            </div>
+            <div>
+              <label class="font-bold text-slate-600">Set New PIN (optional, 4–6 digits)</label>
+              <input id="editMemPin" type="password" inputmode="numeric" maxlength="6" placeholder="Leave blank to keep current PIN" class="w-full mt-1 p-2.5 rounded-xl border border-slate-200 font-bold tracking-widest" />
+            </div>
+            <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white font-bold">Save Member Details</button>
+          </form>
+
+          <button id="modalResetPinBtn" type="button" class="w-full py-2.5 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-800 font-extrabold">🔐 Reset PIN to Default (1111)</button>
+        </div>
+      `);
+
+      document.getElementById('editMemberForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const submitBtn = e.target.querySelector('button[type="submit"]');
+        const nextName = document.getElementById('editMemName').value.trim();
+        const nextUser = document.getElementById('editMemUser').value.trim().toLowerCase().replace(/^@/, '');
+        const nextPhone = document.getElementById('editMemPhone').value.trim();
+        const nextEmail = document.getElementById('editMemEmail').value.trim().toLowerCase();
+        const nextDob = document.getElementById('editMemDob').value.trim();
+        const newPin = document.getElementById('editMemPin').value.trim();
+
+        if (!nextName || !nextUser || !nextEmail) {
+          showToast('Name, username, and Gmail are required.', 'error');
+          return;
+        }
+        if (newPin && newPin.length < 4) {
+          showToast('PIN must be at least 4 digits.', 'error');
+          return;
+        }
+        if (state.members.some((m) => m.id !== target.id && m.username.toLowerCase() === nextUser)) {
+          showToast('Username is already taken by another member.', 'error');
+          return;
+        }
+        if (state.members.some((m) => m.id !== target.id && m.active && (m.email || '').toLowerCase() === nextEmail)) {
+          showToast('This Gmail is already registered to another active member.', 'error');
+          return;
+        }
+
+        const hashedNewPin = newPin ? await hashPin(newPin) : null;
+        const ok = await runWithButtonSaving(submitBtn, (draft) => {
+          const m = draft.members.find((x) => x.id === target.id);
+          if (!m) return;
+          m.name = nextName;
+          m.username = nextUser;
+          m.phone = nextPhone;
+          m.email = nextEmail;
+          m.dobBs = nextDob;
+          if (/^\d{4}-\d{2}-\d{2}$/.test(nextDob)) m.birthdayBs = nextDob.slice(5, 10);
+          if (hashedNewPin) {
+            m.pin = hashedNewPin;
+            m.pinResetRequested = false;
+            m.failedAttempts = 0;
+            m.isLocked = false;
+          }
+          m.updatedAt = Date.now();
+        }, `${nextName}'s details updated in Firestore!`);
+
+        if (ok) {
+          closeModal();
+          render();
+        }
+      };
+
+      document.getElementById('modalResetPinBtn').onclick = async (e) => {
+        const defaultHash = await hashPin('1111');
+        const ok = await runWithButtonSaving(e.currentTarget, (draft) => {
+          const m = draft.members.find((x) => x.id === target.id);
+          if (m) {
+            m.pin = defaultHash;
+            m.pinResetRequested = false;
+            m.failedAttempts = 0;
+            m.isLocked = false;
+            m.updatedAt = Date.now();
+          }
+        }, `${target.name}'s PIN reset to 1111 & unlocked in Firestore.`);
+        if (ok) {
+          closeModal();
+          render();
+        }
       };
     }
 
@@ -4110,6 +3842,7 @@
 
       document.getElementById('directAdjustForm').onsubmit = async (e) => {
         e.preventDefault();
+        const submitBtn = e.target.querySelector('button[type="submit"]');
         const selMemberId = document.getElementById('adjMemberSelect').value;
         const mTarget = state.members.find((m) => m.id === selMemberId);
         if (!mTarget || !canManageTargetMember(actor, mTarget)) return;
@@ -4117,7 +3850,7 @@
         const remark = document.getElementById('adjRemark').value.trim();
         if (amt === 0 || !remark) return;
 
-        const ok = await commitCloudMutation((draft) => {
+        const ok = await runWithButtonSaving(submitBtn, (draft) => {
           draft.receipts.push({
             id: 'adj_' + Date.now(),
             memberId: mTarget.id,
@@ -4184,8 +3917,8 @@
         </div>
       `);
 
-      document.getElementById('confirmMemberExitBtn').onclick = async () => {
-        const ok = await commitCloudMutation((draft) => {
+      document.getElementById('confirmMemberExitBtn').onclick = async (e) => {
+        const ok = await runWithButtonSaving(e.currentTarget, (draft) => {
           const tMember = draft.members.find((m) => m.id === target.id);
           if (tMember) {
             tMember.active = false;
@@ -4422,6 +4155,7 @@
     // =========================================================================
     function render() {
       hasPendingBackgroundRender = false;
+      syncPwaManifestAndIcons();
       const topbarEl = document.getElementById('topbarContainer');
       const mainEl = document.getElementById('mainContent');
       const navEl = document.getElementById('bottomNavContainer');
@@ -4465,6 +4199,9 @@
       const langBtn = document.getElementById('loginLangToggleBtn');
       if (langBtn) langBtn.onclick = toggleLanguage;
 
+      const pinHomeBtn = document.getElementById('loginPinHomeBtn');
+      if (pinHomeBtn) pinHomeBtn.onclick = () => openInstallHomeScreenModal();
+
       const cloudBtn = document.getElementById('loginCloudStatusBtn');
       if (cloudBtn) {
         cloudBtn.onclick = async () => {
@@ -4480,6 +4217,7 @@
       if (setupForm) {
         setupForm.onsubmit = async (e) => {
           e.preventDefault();
+          const submitBtn = e.target.querySelector('button[type="submit"]');
           const name = document.getElementById('setupAdminName').value.trim();
           const username = document.getElementById('setupAdminUser').value.trim().toLowerCase().replace(/^@/, '');
           const email = document.getElementById('setupAdminEmail').value.trim().toLowerCase();
@@ -4490,7 +4228,7 @@
           }
           const hashedPin = await hashPin(pin);
           const adminId = 'm_' + Date.now();
-          const ok = await commitCloudMutation((draft) => {
+          const ok = await runWithButtonSaving(submitBtn, (draft) => {
             if (Array.isArray(draft.members) && draft.members.length > 0) return;
             draft.members = [{
               id: adminId,
@@ -4521,6 +4259,11 @@
       if (form) {
         form.onsubmit = async (e) => {
           e.preventDefault();
+          if (Date.now() < unknownLockUntil) {
+            const secs = Math.ceil((unknownLockUntil - Date.now()) / 1000);
+            showToast(`Too many failed attempts. Try again in ${secs}s.`, 'error');
+            return;
+          }
           await pullLatestFromCloud(true);
           const ident = (document.getElementById('loginIdentifierInput').value || '').trim().toLowerCase().replace(/^@/, '');
           const pin = (document.getElementById('loginPinInput').value || '').trim();
@@ -4529,6 +4272,24 @@
               m.active &&
               ((m.username || '').toLowerCase() === ident || (m.email || '').toLowerCase() === ident)
           );
+
+          if (candidates.length === 0) {
+            unknownLoginAttempts += 1;
+            if (unknownLoginAttempts >= 3) {
+              unknownLockUntil = Date.now() + 60000;
+              unknownLoginAttempts = 0;
+              showToast('Blocked for 60s after 3 wrong attempts.', 'error');
+            } else {
+              showToast(`Invalid username/email or PIN. Attempt ${unknownLoginAttempts} of 3.`, 'error');
+            }
+            return;
+          }
+
+          if (candidates.some((c) => c.isLocked)) {
+            showToast('Account blocked after 3 wrong PIN attempts. Contact Admin to reset PIN.', 'error');
+            return;
+          }
+
           let matched = null;
           for (const candidate of candidates) {
             if (await verifyPin(pin, candidate.pin)) {
@@ -4537,20 +4298,41 @@
             }
           }
           if (!matched) {
-            showToast('Invalid username/email or PIN. Please try again.', 'error');
+            let maxAttempts = 0;
+            await commitCloudMutation((draft) => {
+              candidates.forEach((c) => {
+                const target = draft.members.find((m) => m.id === c.id);
+                if (!target) return;
+                target.failedAttempts = (Number(target.failedAttempts) || 0) + 1;
+                if (target.failedAttempts >= 3) {
+                  target.isLocked = true;
+                  target.pinResetRequested = true;
+                }
+                if (target.failedAttempts > maxAttempts) maxAttempts = target.failedAttempts;
+              });
+            });
+            if (maxAttempts >= 3) {
+              showToast('Account blocked after 3 wrong PIN attempts. Contact Admin to reset PIN.', 'error');
+            } else {
+              showToast(`Invalid PIN. Attempt ${maxAttempts} of 3.`, 'error');
+            }
             return;
           }
 
+          unknownLoginAttempts = 0;
           state.currentUserId = matched.id;
           state.activeTab = 'home';
 
           const welcomeDraft = postFirstLoginWelcome(matched);
-          if (!isHashedPin(matched.pin) || welcomeDraft) {
+          const needsResetCounters = (Number(matched.failedAttempts) || 0) > 0 || matched.isLocked;
+          if (!isHashedPin(matched.pin) || welcomeDraft || needsResetCounters) {
             const newHash = !isHashedPin(matched.pin) ? await hashPin(pin) : null;
             await commitCloudMutation((draft) => {
-              if (newHash) {
-                const target = draft.members.find((m) => m.id === matched.id);
-                if (target) target.pin = newHash;
+              const target = draft.members.find((m) => m.id === matched.id);
+              if (target) {
+                if (newHash) target.pin = newHash;
+                target.failedAttempts = 0;
+                target.isLocked = false;
               }
               if (welcomeDraft) {
                 draft.posts = welcomeDraft.posts;
@@ -4588,6 +4370,9 @@
     function bindAppEvents(user) {
       const topLangBtn = document.getElementById('topbarLangToggleBtn');
       if (topLangBtn) topLangBtn.onclick = toggleLanguage;
+
+      const topPinHomeBtn = document.getElementById('topbarPinHomeBtn');
+      if (topPinHomeBtn) topPinHomeBtn.onclick = () => openInstallHomeScreenModal();
 
       const profileBtn = document.getElementById('openProfileBtn');
       if (profileBtn) profileBtn.onclick = () => openProfileModal(user);
@@ -4647,6 +4432,18 @@
       bindPagedButtons('ledger-saving-page', 'ledgerSavingPage');
       bindPagedButtons('ledger-loan-page', 'ledgerLoanPage');
 
+      document.querySelectorAll('[data-print-doc]').forEach((btn) => {
+        btn.onclick = () => {
+          const prevTitle = document.title;
+          const label = btn.getAttribute('data-print-doc') || `${state.groupName} Statement`;
+          document.title = `${label} (${getCurrentBsDateStr()} BS)`;
+          window.print();
+          setTimeout(() => {
+            document.title = prevTitle;
+          }, 400);
+        };
+      });
+
       // Pay / Loan Events
       document.querySelectorAll('[data-paytab]').forEach((btn) => {
         btn.onclick = () => {
@@ -4702,6 +4499,7 @@
       if (recForm) {
         recForm.onsubmit = async (e) => {
           e.preventDefault();
+          const submitBtn = e.target.querySelector('button[type="submit"]');
           const saving = Number(document.getElementById('recSavingAmt').value) || 0;
           const genP = Number(document.getElementById('recGenPrincipal').value) || 0;
           const genI = Number(document.getElementById('recGenInterest').value) || 0;
@@ -4716,7 +4514,7 @@
           const method = document.getElementById('recMethod').value;
           const refNo = document.getElementById('recRef').value.trim();
 
-          const ok = await commitCloudMutation((draft) => {
+          const ok = await runWithButtonSaving(submitBtn, (draft) => {
             draft.receipts.push({
               id: 'rec_' + Date.now(),
               memberId: user.id,
@@ -4775,24 +4573,25 @@
         };
       }
 
-      const loanForm = document.getElementById('loanApplyForm');
-      if (loanForm) {
-        loanForm.onsubmit = async (e) => {
+      const loanApplyForm = document.getElementById('loanApplyForm');
+      if (loanApplyForm) {
+        loanApplyForm.onsubmit = async (e) => {
           e.preventDefault();
+          const submitBtn = e.target.querySelector('button[type="submit"]');
           const lType = document.getElementById('loanTypeSelect').value;
           const amt = Number(document.getElementById('loanAmountInput').value) || 0;
-          const inst = lType === 'EMERGENCY' ? 1 : Number(document.getElementById('loanInstallmentsInput').value) || 1;
+          const inst = lType === 'EMERGENCY' ? 1 : Number(document.getElementById('loanInstallmentsInput').value) || 6;
           const purpose = document.getElementById('loanPurposeInput').value.trim();
 
-          if (lType !== 'EMERGENCY') {
-            const existingGen = state.loans.some(
+          if (lType === 'EMERGENCY') {
+            const existingEmg = state.loans.some(
               (l) =>
                 l.memberId === user.id &&
-                l.type !== 'EMERGENCY' &&
+                l.type === 'EMERGENCY' &&
                 (l.status === 'PENDING' || l.status === 'APPROVED' || (l.status === 'DISBURSED' && (Number(l.remainingPrincipal) || 0) > 0))
             );
-            if (existingGen) {
-              showToast('You already have an active Normal Loan. Settle it first before applying for another Normal Loan.', 'error');
+            if (existingEmg) {
+              showToast('You already have an active Emergency Loan. Settle it first before applying for another Emergency Loan.', 'error');
               return;
             }
           }
@@ -4803,13 +4602,22 @@
             return;
           }
 
-          const maxAllowed = lType === 'EMERGENCY' ? state.rules.maxEmergencyLoan : state.rules.maxGeneralLoan;
+          const existingGenExp = state.loans
+            .filter(
+              (l) =>
+                l.memberId === user.id &&
+                l.type !== 'EMERGENCY' &&
+                (l.status === 'PENDING' || l.status === 'APPROVED' || (l.status === 'DISBURSED' && (Number(l.remainingPrincipal) || 0) > 0))
+            )
+            .reduce((s, l) => s + (Number(l.remainingPrincipal) || 0), 0);
+
+          const maxAllowed = lType === 'EMERGENCY' ? state.rules.maxEmergencyLoan : Math.max(0, (Number(state.rules.maxGeneralLoan) || 0) - existingGenExp);
           if (amt <= 0 || amt > maxAllowed) {
             showToast(`Loan amount must be between Rs. 500 and ${formatRs(maxAllowed)}.`, 'error');
             return;
           }
 
-          const ok = await commitCloudMutation((draft) => {
+          const ok = await runWithButtonSaving(submitBtn, (draft) => {
             draft.loans.push({
               id: 'loan_' + Date.now(),
               memberId: user.id,
@@ -4889,8 +4697,8 @@
 
       const markReadBtn = document.getElementById('markAllReadBtn');
       if (markReadBtn) {
-        markReadBtn.onclick = async () => {
-          const ok = await commitCloudMutation((draft) => {
+        markReadBtn.onclick = async (e) => {
+          const ok = await runWithButtonSaving(e.currentTarget, (draft) => {
             (draft.notifications || []).forEach((n) => {
               if (!Array.isArray(n.readBy)) n.readBy = [];
               if (!n.readBy.includes(user.id)) n.readBy.push(user.id);
@@ -4921,8 +4729,65 @@
 
       const postForm = document.getElementById('communityPostForm');
       if (postForm) {
+        let pendingPostAttachment = null;
+        const postDocInput = document.getElementById('postDocFile');
+        const postDocBox = document.getElementById('postDocPreviewBox');
+        const postDocName = document.getElementById('postDocPreviewName');
+        const postDocClear = document.getElementById('postDocClearBtn');
+
+        if (postDocInput) {
+          postDocInput.onchange = async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (file.type && file.type.startsWith('image/')) {
+              const dataUrl = await compressImageFile(file, 720);
+              if (dataUrl) {
+                pendingPostAttachment = {
+                  name: file.name,
+                  type: file.type,
+                  sizeLabel: `${Math.max(1, Math.round(file.size / 1024))} KB`,
+                  dataUrl
+                };
+              }
+            } else {
+              if (file.size > 750 * 1024) {
+                showToast('Document must be under 750 KB for Firestore.', 'error');
+                postDocInput.value = '';
+                return;
+              }
+              const dataUrl = await new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = (ev) => resolve(ev.target.result || '');
+                reader.onerror = () => resolve('');
+                reader.readAsDataURL(file);
+              });
+              if (dataUrl) {
+                pendingPostAttachment = {
+                  name: file.name,
+                  type: file.type || 'application/octet-stream',
+                  sizeLabel: `${Math.max(1, Math.round(file.size / 1024))} KB`,
+                  dataUrl
+                };
+              }
+            }
+            if (pendingPostAttachment && postDocBox && postDocName) {
+              postDocName.textContent = `📎 ${pendingPostAttachment.name} (${pendingPostAttachment.sizeLabel})`;
+              postDocBox.classList.remove('hidden');
+            }
+          };
+        }
+
+        if (postDocClear) {
+          postDocClear.onclick = () => {
+            pendingPostAttachment = null;
+            if (postDocInput) postDocInput.value = '';
+            if (postDocBox) postDocBox.classList.add('hidden');
+          };
+        }
+
         postForm.onsubmit = async (e) => {
           e.preventDefault();
+          const submitBtn = e.target.querySelector('button[type="submit"]');
           const cat = document.getElementById('postCategorySelect').value;
           const title = document.getElementById('postTitleInput').value.trim();
           const body = document.getElementById('postBodyInput').value.trim();
@@ -4932,18 +4797,21 @@
                   .filter(Boolean)
                   .map((lbl, idx) => ({ id: 'opt_' + idx + '_' + Date.now(), label: lbl, votes: [] }))
               : [];
+          const postedTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-          const ok = await commitCloudMutation((draft) => {
+          const ok = await runWithButtonSaving(submitBtn, (draft) => {
             draft.posts.unshift({
               id: 'post_' + Date.now(),
               authorId: user.id,
               category: cat,
               title,
               body,
+              attachment: isAdminOrCoAdmin(user) ? pendingPostAttachment : null,
               reactions: { '👍': [], '🙏': [], '🎉': [] },
               pollOptions,
               comments: [],
-              timestampNpt: getKathmanduTimestamp()
+              timestampNpt: getKathmanduTimestamp(),
+              postedTime
             });
           }, 'Posted directly to Community!');
           if (ok) render();
@@ -4954,7 +4822,7 @@
         btn.onclick = async () => {
           const postId = btn.getAttribute('data-vote-post');
           const optId = btn.getAttribute('data-vote-opt');
-          const ok = await commitCloudMutation((draft) => {
+          const ok = await runWithButtonSaving(btn, (draft) => {
             const p = draft.posts.find((x) => x.id === postId);
             if (!p || !p.pollOptions) return;
             p.pollOptions.forEach((o) => {
@@ -4970,7 +4838,7 @@
         btn.onclick = async () => {
           const postId = btn.getAttribute('data-react-post');
           const em = btn.getAttribute('data-react-em');
-          const ok = await commitCloudMutation((draft) => {
+          const ok = await runWithButtonSaving(btn, (draft) => {
             const p = draft.posts.find((x) => x.id === postId);
             if (!p) return;
             if (!p.reactions) p.reactions = {};
@@ -4989,7 +4857,7 @@
           const inp = document.getElementById(`commentInput_${pid}`);
           if (!inp || !inp.value.trim()) return;
           const commentText = inp.value.trim();
-          const ok = await commitCloudMutation((draft) => {
+          const ok = await runWithButtonSaving(btn, (draft) => {
             const p = draft.posts.find((x) => x.id === pid);
             if (!p) return;
             if (!Array.isArray(p.comments)) p.comments = [];
@@ -5046,18 +4914,25 @@
             (r.emergencyInterest || 0) +
             (r.fineAmount || 0);
 
-          const ok = await commitCloudMutation((draft) => {
+          const ok = await runWithButtonSaving(btn, (draft) => {
             const dRec = draft.receipts.find((x) => x.id === recId);
             if (!dRec) return;
             dRec.status = 'VERIFIED';
             dRec.reviewedBy = user.name;
 
             if ((Number(dRec.generalPrincipal) || 0) > 0) {
-              const genLoan = draft.loans.find((l) => l.memberId === dRec.memberId && l.type !== 'EMERGENCY' && l.status === 'DISBURSED');
-              if (genLoan) {
-                genLoan.remainingPrincipal = Math.max(0, (Number(genLoan.remainingPrincipal) || 0) - Number(dRec.generalPrincipal));
+              let remainingPay = Number(dRec.generalPrincipal) || 0;
+              const genLoans = draft.loans.filter(
+                (l) => l.memberId === dRec.memberId && l.type !== 'EMERGENCY' && l.status === 'DISBURSED' && (Number(l.remainingPrincipal) || 0) > 0
+              );
+              for (const genLoan of genLoans) {
+                if (remainingPay <= 0) break;
+                const rem = Number(genLoan.remainingPrincipal) || 0;
+                const deduct = Math.min(rem, remainingPay);
+                genLoan.remainingPrincipal = Math.max(0, rem - deduct);
                 genLoan.installmentsPaid = (genLoan.installmentsPaid || 0) + 1;
                 if (genLoan.remainingPrincipal <= 0) genLoan.status = 'SETTLED';
+                remainingPay -= deduct;
               }
             }
             if ((Number(dRec.emergencyPrincipal) || 0) > 0) {
@@ -5084,7 +4959,7 @@
       document.querySelectorAll('[data-reject-rec]').forEach((btn) => {
         btn.onclick = async () => {
           const recId = btn.getAttribute('data-reject-rec');
-          const ok = await commitCloudMutation((draft) => {
+          const ok = await runWithButtonSaving(btn, (draft) => {
             const dRec = draft.receipts.find((x) => x.id === recId);
             if (dRec) {
               dRec.status = 'REJECTED';
@@ -5102,7 +4977,7 @@
           if (!l) return;
           const m = state.members.find((x) => x.id === l.memberId) || { name: 'Member' };
 
-          const ok = await commitCloudMutation((draft) => {
+          const ok = await runWithButtonSaving(btn, (draft) => {
             const dLoan = draft.loans.find((x) => x.id === loanId);
             if (!dLoan) return;
             dLoan.status = 'APPROVED';
@@ -5133,7 +5008,7 @@
           }
           const m = state.members.find((x) => x.id === l.memberId) || { name: 'Member' };
 
-          const ok = await commitCloudMutation((draft) => {
+          const ok = await runWithButtonSaving(btn, (draft) => {
             const dLoan = draft.loans.find((x) => x.id === loanId);
             if (!dLoan || dLoan.status !== 'APPROVED') return;
             dLoan.status = 'DISBURSED';
@@ -5158,7 +5033,7 @@
       document.querySelectorAll('[data-reject-loan]').forEach((btn) => {
         btn.onclick = async () => {
           const loanId = btn.getAttribute('data-reject-loan');
-          const ok = await commitCloudMutation((draft) => {
+          const ok = await runWithButtonSaving(btn, (draft) => {
             const dLoan = draft.loans.find((x) => x.id === loanId);
             if (dLoan) dLoan.status = 'REJECTED';
           }, 'Loan application declined in cloud.');
@@ -5187,6 +5062,7 @@
           `);
           document.getElementById('addMemberForm').onsubmit = async (e) => {
             e.preventDefault();
+            const submitBtn = e.target.querySelector('button[type="submit"]');
             const fullName = document.getElementById('newMemName').value.trim();
             const uname = document.getElementById('newMemUser').value.trim().toLowerCase().replace(/^@/, '');
             const email = document.getElementById('newMemEmail').value.trim().toLowerCase();
@@ -5202,7 +5078,7 @@
             const hashedDefaultPin = await hashPin('1111');
             const newId = 'm_' + Date.now();
 
-            const ok = await commitCloudMutation((draft) => {
+            const ok = await runWithButtonSaving(submitBtn, (draft) => {
               draft.members.push({
                 id: newId,
                 name: fullName,
@@ -5236,15 +5112,24 @@
             return;
           }
           const newHash = await hashPin('1111');
-          const ok = await commitCloudMutation((draft) => {
+          const ok = await runWithButtonSaving(btn, (draft) => {
             const target = draft.members.find((x) => x.id === memberId);
             if (target) {
               target.pin = newHash;
               target.pinResetRequested = false;
+              target.failedAttempts = 0;
+              target.isLocked = false;
               target.updatedAt = Date.now();
             }
-          }, `${m.name}'s PIN reset in cloud.`);
+          }, `${m.name}'s PIN reset & account unlocked in cloud.`);
           if (ok) render();
+        };
+      });
+
+      document.querySelectorAll('[data-edit-member]').forEach((btn) => {
+        btn.onclick = () => {
+          const memberId = btn.getAttribute('data-edit-member');
+          openEditMemberModal(memberId, user);
         };
       });
 
@@ -5255,14 +5140,19 @@
           const nextRole = sel.value;
           const m = state.members.find((x) => x.id === memberId);
           if (!m) return;
-          const ok = await commitCloudMutation((draft) => {
-            const target = draft.members.find((x) => x.id === memberId);
-            if (target) {
-              target.role = nextRole;
-              target.updatedAt = Date.now();
-            }
-          }, `Updated ${m.name}'s role to ${nextRole} in cloud.`);
-          if (ok) render();
+          sel.disabled = true;
+          try {
+            const ok = await commitCloudMutation((draft) => {
+              const target = draft.members.find((x) => x.id === memberId);
+              if (target) {
+                target.role = nextRole;
+                target.updatedAt = Date.now();
+              }
+            }, `Updated ${m.name}'s role to ${nextRole} in cloud.`);
+            if (ok) render();
+          } finally {
+            sel.disabled = false;
+          }
         };
       });
 
@@ -5270,9 +5160,10 @@
       if (brandingForm) {
         brandingForm.onsubmit = async (e) => {
           e.preventDefault();
+          const submitBtn = e.target.querySelector('button[type="submit"]');
           const nextName = document.getElementById('settingGroupName').value.trim() || state.groupName;
           const nextSub = document.getElementById('settingGroupSubtitle').value.trim();
-          const ok = await commitCloudMutation((draft) => {
+          const ok = await runWithButtonSaving(submitBtn, (draft) => {
             draft.groupName = nextName;
             draft.groupSubtitle = nextSub;
           }, 'Group branding saved to cloud!');
@@ -5297,8 +5188,8 @@
 
       const removeLogoBtn = document.getElementById('removeGroupLogoBtn');
       if (removeLogoBtn) {
-        removeLogoBtn.onclick = async () => {
-          const ok = await commitCloudMutation((draft) => {
+        removeLogoBtn.onclick = async (e) => {
+          const ok = await runWithButtonSaving(e.currentTarget, (draft) => {
             draft.groupLogo = '';
           }, 'Group logo removed in cloud.');
           if (ok) render();
@@ -5309,6 +5200,7 @@
       if (rulesForm) {
         rulesForm.onsubmit = async (e) => {
           e.preventDefault();
+          const submitBtn = e.target.querySelector('button[type="submit"]');
           const nextRules = {
             monthlyDepositAmount: Number(document.getElementById('ruleDeposit').value) || 3000,
             meetingDayBs: Number(document.getElementById('ruleMeetingDay').value) || 15,
@@ -5318,7 +5210,7 @@
             emergencyInterestRate: Number(document.getElementById('ruleEmgRate').value) || 2,
             emergencyGraceDays: Number(document.getElementById('ruleGraceDays').value) || 7
           };
-          const ok = await commitCloudMutation((draft) => {
+          const ok = await runWithButtonSaving(submitBtn, (draft) => {
             draft.rules = { ...draft.rules, ...nextRules };
           }, 'Cooperative rules updated in cloud!');
           if (ok) render();
@@ -5327,10 +5219,10 @@
 
       const advMonthBtn = document.getElementById('advanceBsMonthBtn');
       if (advMonthBtn) {
-        advMonthBtn.onclick = async () => {
+        advMonthBtn.onclick = async (e) => {
           const summary = computeFinancialSummary();
           const closedLabel = getCurrentBsMonthLabel();
-          const ok = await commitCloudMutation((draft) => {
+          const ok = await runWithButtonSaving(e.currentTarget, (draft) => {
             draft.cycleClosures.unshift({
               id: 'cls_' + Date.now(),
               type: 'MONTHLY',
@@ -5355,10 +5247,10 @@
 
       const closeFyBtn = document.getElementById('closeFiscalYearBtn');
       if (closeFyBtn) {
-        closeFyBtn.onclick = async () => {
+        closeFyBtn.onclick = async (e) => {
           const summary = computeFinancialSummary();
           const fyLabel = `Fiscal Year ${state.currentBsYear} BS`;
-          const ok = await commitCloudMutation((draft) => {
+          const ok = await runWithButtonSaving(e.currentTarget, (draft) => {
             draft.cycleClosures.unshift({
               id: 'fy_' + Date.now(),
               type: 'FISCAL_YEAR',
@@ -5385,10 +5277,11 @@
       if (incForm) {
         incForm.onsubmit = async (e) => {
           e.preventDefault();
+          const submitBtn = e.target.querySelector('button[type="submit"]');
           const title = document.getElementById('incTitle').value.trim();
           const amount = Number(document.getElementById('incAmount').value) || 0;
           if (!title || amount <= 0) return;
-          const ok = await commitCloudMutation((draft) => {
+          const ok = await runWithButtonSaving(submitBtn, (draft) => {
             draft.incomes.push({ id: 'inc_' + Date.now(), title, amount, timestampNpt: getKathmanduTimestamp() });
             draft.activityLog.unshift({
               id: 'act_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
@@ -5407,10 +5300,11 @@
       if (expForm) {
         expForm.onsubmit = async (e) => {
           e.preventDefault();
+          const submitBtn = e.target.querySelector('button[type="submit"]');
           const title = document.getElementById('expTitle').value.trim();
           const amount = Number(document.getElementById('expAmount').value) || 0;
           if (!title || amount <= 0) return;
-          const ok = await commitCloudMutation((draft) => {
+          const ok = await runWithButtonSaving(submitBtn, (draft) => {
             draft.expenses.push({ id: 'exp_' + Date.now(), title, amount, timestampNpt: getKathmanduTimestamp() });
             draft.activityLog.unshift({
               id: 'act_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
@@ -5506,13 +5400,13 @@
             </div>
           `);
 
-          document.getElementById('executeFreshResetBtn').onclick = async () => {
+          document.getElementById('executeFreshResetBtn').onclick = async (e) => {
             const word = (document.getElementById('confirmResetWordInput')?.value || '').trim().toUpperCase();
             if (word !== 'RESET') {
               showToast('Please type RESET to confirm.', 'error');
               return;
             }
-            const ok = await commitCloudMutation((draft) => {
+            const ok = await runWithButtonSaving(e.currentTarget, (draft) => {
               draft.receipts = [];
               draft.loans = [];
               draft.incomes = [];
@@ -5537,9 +5431,10 @@
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
       syncTodayBsDate();
+      syncPwaManifestAndIcons();
       render();
       initFirebaseAuthAndStream();
     });
   </script>
-
-<iframe ng-non-bindable="" frameborder="0" hspace="0" marginheight="0" marginwidth="0" scrolling="no" tabindex="-1" vspace="0" width="100%" aria-hidden="true" id="I0_1796586707870" name="I0_1796586707870" src="https://nabhs-2ebf5.firebaseapp.com/__/auth/iframe?apiKey=AIzaSyCzjMcz86iNOFQMzHrMAhnXRWow0elOsNY&amp;appName=%5BDEFAULT%5D&amp;v=10.12.2&amp;eid=p&amp;usegapi=1&amp;jsh=m%3B%2F_%2Fscs%2Fabc-static%2F_%2Fjs%2Fk%3Dgapi.lb.en.smUXTMp7CeY.O%2Fd%3D1%2Frs%3DAHpOoo_-UMASGI-dbLvJPxfO6N46l3l46A%2Fm%3D__features__#id=I0_1796586707870&amp;_gfid=I0_1796586707870&amp;parent=https%3A%2F%2Fbijaygm.github.io&amp;pfname=&amp;rpctoken=76747735" __gcrchildframeremotetoken="dc4719040826ee81ce9f08c6057dbb2a" style="position: absolute; top: -100px; width: 1px; height: 1px;"></iframe></body></html>
+</body>
+</html>
