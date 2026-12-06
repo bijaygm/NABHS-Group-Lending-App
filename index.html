@@ -924,422 +924,197 @@
     }
 
     async function pullLatestFromCloud(silent = true) {
-      const db = getFirestoreInstance();
-      if (!db) {
-        cloudSyncStatus = 'LOCAL';
+      const docRef = getFirestoreDocRef();
+      if (!docRef) {
+        cloudSyncStatus = 'DISCONNECTED';
+        if (!silent) showToast('Firestore is not connected yet.', 'error');
+        requestBackgroundRender();
         return false;
       }
-      const roomId = (state.firebaseConfig.roomId || 'nabhs_main_group').trim() || 'nabhs_main_group';
       try {
-        const snap = await db.collection('nabhs_groups').doc(roomId).get();
-        const prevStatus = cloudSyncStatus;
+        const snap = await docRef.get();
         cloudSyncStatus = 'SYNCED';
         lastCloudError = '';
-        initialCloudPullCompleted = true;
-        hasVerifiedCloudRead = true;
-        const applied = await resolveCloudDocument(roomId, snap.exists ? snap.data() : null, snap.exists);
-        if (applied) runAutomatedBotChecks();
-        if (applied || !silent || prevStatus !== cloudSyncStatus) requestBackgroundRender();
-        if (!silent) showToast('Synced with Live Cloud!', 'success');
+        if (snap.exists) {
+          applyRemoteSnapshotData(snap.data());
+        } else {
+          applyRemoteSnapshotData(createEmptyGroupData());
+        }
+        runAutomatedBotChecks();
+        if (!silent) showToast('Synced live with Firestore!', 'success');
+        requestBackgroundRender();
         return true;
       } catch (err) {
-        const restDoc = await pullViaFirestoreRest(roomId);
-        if (restDoc) {
-          const prevStatus = cloudSyncStatus;
-          cloudSyncStatus = 'SYNCED';
-          lastCloudError = '';
-          initialCloudPullCompleted = true;
-          hasVerifiedCloudRead = true;
-          let applied = false;
-          if (isSkeletonDefaultState(restDoc)) {
-            const backupRest = await pullViaFirestoreRest(`${roomId}_backup`);
-            applied = backupRest && !isSkeletonDefaultState(backupRest)
-              ? applyRemoteCloudData(backupRest, true)
-              : applyRemoteCloudData(restDoc, false);
-          } else {
-            applied = applyRemoteCloudData(restDoc, false);
-          }
-          if (await replayLatestJournalSnapshots(roomId)) applied = true;
-          if (applied) runAutomatedBotChecks();
-          if (applied || !silent || prevStatus !== cloudSyncStatus) requestBackgroundRender();
-          if (!silent) showToast('Synced via HTTPS fallback!', 'success');
-          return true;
-        }
-        console.warn('Cloud pull error:', err);
-        const prevStatus = cloudSyncStatus;
+        console.warn('Firestore pull error:', err);
         cloudSyncStatus = 'ERROR';
-        lastCloudError = err && err.message ? err.message : 'Read error';
-        if (!silent || prevStatus !== cloudSyncStatus) requestBackgroundRender();
-        if (!silent) showToast(`Cloud sync failed: ${lastCloudError}`, 'error');
+        lastCloudError = err && err.message ? err.message : 'Firestore read failed';
+        if (!silent) showToast(`Firestore read failed: ${lastCloudError}`, 'error');
+        requestBackgroundRender();
         return false;
       }
     }
 
-    async function clearCloudDatabaseRecords(roomId) {
-      if (!hasValidFirebaseConfig(state.firebaseConfig)) return;
-      const db = getFirestoreInstance();
-      const key = encodeURIComponent(String(state.firebaseConfig.apiKey || '').trim());
-
-      try {
-        if (db) {
-          const jSnap = await db.collection('nabhs_groups').doc(roomId).collection('journal').limit(100).get();
-          const batch = db.batch();
-          jSnap.forEach((doc) => batch.delete(doc.ref));
-          await batch.commit();
-        }
-      } catch (e) {}
-
-      try {
-        const res = await fetch(`${getFirestoreRestDocUrl(roomId, 'journal')}?pageSize=100`, {
-          method: 'GET',
-          cache: 'no-store'
-        });
-        if (res.ok) {
-          const json = await res.json();
-          const docs = Array.isArray(json.documents) ? json.documents : [];
-          await Promise.all(
-            docs.map((d) =>
-              fetch(`https://firestore.googleapis.com/v1/${d.name}?key=${key}`, { method: 'DELETE' }).catch(() => {})
-            )
-          );
-        }
-      } catch (e) {}
-
-      try {
-        if (db) await db.collection('nabhs_groups').doc(`${roomId}_backup`).delete();
-      } catch (e) {}
-      try {
-        await fetch(getFirestoreRestDocUrl(`${roomId}_backup`), { method: 'DELETE' });
-      } catch (e) {}
-    }
-
-    async function pullViaFirestoreRest(roomId) {
-      if (!hasValidFirebaseConfig(state.firebaseConfig)) return null;
-      try {
-        const res = await fetch(getFirestoreRestDocUrl(roomId), { method: 'GET', cache: 'no-store' });
-        if (!res.ok) return null;
-        const json = await res.json();
-        if (!json || !json.fields) return null;
-        const decoded = {};
-        Object.keys(json.fields).forEach((k) => {
-          decoded[k] = fromFirestoreValue(json.fields[k]);
-        });
-        return decoded;
-      } catch (e) {
-        return null;
-      }
-    }
-
-    async function pushViaFirestoreRest(roomId, payload) {
-      if (!hasValidFirebaseConfig(state.firebaseConfig)) return false;
-      try {
-        const fields = {};
-        Object.keys(payload).forEach((k) => {
-          if (payload[k] !== undefined) fields[k] = toFirestoreValue(payload[k]);
-        });
-        const res = await fetch(getFirestoreRestDocUrl(roomId), {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ fields })
-        });
-        return res.ok;
-      } catch (e) {
-        return false;
-      }
-    }
-
-    async function pushStateToCloud(silent = true, allowEmptyOverwrite = false) {
-      const db = getFirestoreInstance();
-      if (!db) return false;
-      if (cloudPushInFlight) {
-        queuedCloudPush = true;
-        return true;
-      }
-      cloudPushInFlight = true;
-      const roomId = (state.firebaseConfig.roomId || 'nabhs_main_group').trim() || 'nabhs_main_group';
-      try {
-        if (!allowEmptyOverwrite && isSkeletonDefaultState(state)) {
-          for (const docTarget of [roomId, `${roomId}_backup`]) {
-            const existing = await pullViaFirestoreRest(docTarget);
-            if (existing && !isSkeletonDefaultState(existing)) {
-              applyRemoteCloudData(existing, true);
-              hasVerifiedCloudRead = true;
-              initialCloudPullCompleted = true;
-              requestBackgroundRender();
-              if (!silent) showToast('Restored existing group data from Cloud!', 'success');
-              return true;
-            }
-          }
-          return false;
-        }
-
-        let remoteBackupDoc = null;
-        if (!allowEmptyOverwrite) {
-          let remoteCheck = await pullViaFirestoreRest(roomId);
-          if (!remoteCheck) {
-            try {
-              const sdkSnap = await Promise.race([
-                db.collection('nabhs_groups').doc(roomId).get(),
-                new Promise((_, reject) => setTimeout(() => reject(new Error('Pre-write read timeout')), 4500))
-              ]);
-              if (sdkSnap && sdkSnap.exists) remoteCheck = sdkSnap.data();
-            } catch (readErr) {
-              cloudSyncStatus = 'ERROR';
-              lastCloudError = 'Network unstable — deferred write to protect cloud data';
-              if (!silent) showToast('Network unstable: sync paused so cloud data stays safe.', 'error');
-              return false;
-            }
-          }
-          if (remoteCheck && !isSkeletonDefaultState(remoteCheck)) {
-            applyRemoteCloudData(remoteCheck, false);
-          }
-
-          remoteBackupDoc = await pullViaFirestoreRest(`${roomId}_backup`);
-          if (remoteBackupDoc && !isSkeletonDefaultState(remoteBackupDoc)) {
-            applyRemoteCloudData(remoteBackupDoc, false);
-          }
-
-          await replayLatestJournalSnapshots(roomId);
-        }
-
-        const pushTs = Date.now();
-        state.lastUpdatedAt = pushTs;
-        const payload = JSON.parse(JSON.stringify(state));
-        payload.lastUpdatedAt = pushTs;
-        [
-          'currentUserId', 'firebaseConfig', 'activeTab', 'payLoanSubTab',
-          'ledgerHistoryTab', 'adminSubTab', 'adminInspectMemberId', 'communityFilter', 'aiHistory'
-        ].forEach((k) => delete payload[k]);
-
-        if (!allowEmptyOverwrite && !isSkeletonDefaultState(payload)) {
-          await writeImmutableJournalEntry(roomId, payload);
-        }
-
-        const sdkWritePromise = db.collection('nabhs_groups').doc(roomId).set(payload, { merge: true });
-        const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('SDK write timeout')), 4500));
-
-        try {
-          await Promise.race([sdkWritePromise, timeoutPromise]);
-        } catch (sdkErr) {
-          const restOk = await pushViaFirestoreRest(roomId, payload);
-          if (!restOk) throw sdkErr;
-        }
-
-        if (!isSkeletonDefaultState(payload) && getStateTotalRecordsCount(payload) >= getStateTotalRecordsCount(remoteBackupDoc)) {
-          try {
-            await db.collection('nabhs_groups').doc(`${roomId}_backup`).set(payload, { merge: true });
-          } catch (backupErr) {
-            await pushViaFirestoreRest(`${roomId}_backup`, payload);
-          }
-        }
-
-        hasVerifiedCloudRead = true;
-        initialCloudPullCompleted = true;
-        cloudSyncStatus = 'SYNCED';
-        lastCloudError = '';
-        if (!silent) {
-          showToast('Saved to Live Cloud!', 'success');
-          requestBackgroundRender();
-        }
-        return true;
-      } catch (err) {
-        console.warn('Cloud push error:', err);
-        cloudSyncStatus = 'ERROR';
-        lastCloudError = err && err.message ? err.message : 'Write error';
-        if (!silent) {
-          showToast(`Could not push to cloud: ${lastCloudError}`, 'error');
-          requestBackgroundRender();
-        }
-        return false;
-      } finally {
-        cloudPushInFlight = false;
-        if (queuedCloudPush) {
-          queuedCloudPush = false;
-          setTimeout(() => pushStateToCloud(true), 120);
-        }
-      }
-    }
-
-    function initCloudSync() {
-      const db = getFirestoreInstance();
-      attachGoogleAuthListener();
-      if (!db) {
-        cloudSyncStatus = 'LOCAL';
+    function startRealtimeCloudStream() {
+      const docRef = getFirestoreDocRef();
+      if (!docRef) {
+        cloudSyncStatus = 'DISCONNECTED';
+        lastCloudError = 'Configure Firebase to connect live cloud';
         requestBackgroundRender();
         return;
       }
-      const roomId = (state.firebaseConfig.roomId || 'nabhs_main_group').trim() || 'nabhs_main_group';
+
       if (firestoreUnsub) {
         try { firestoreUnsub(); } catch (e) {}
       }
-      pullLatestFromCloud(true);
+
+      cloudSyncStatus = 'CONNECTING';
+      lastCloudError = '';
+      requestBackgroundRender();
 
       try {
-        firestoreUnsub = db.collection('nabhs_groups').doc(roomId).onSnapshot(
+        firestoreUnsub = docRef.onSnapshot(
           { includeMetadataChanges: false },
           (docSnap) => {
             cloudSyncStatus = 'SYNCED';
             lastCloudError = '';
-            initialCloudPullCompleted = true;
-            hasVerifiedCloudRead = true;
-            if (docSnap.exists && applyRemoteCloudData(docSnap.data(), false)) {
-              runAutomatedBotChecks();
-              requestBackgroundRender();
+            if (docSnap.exists) {
+              applyRemoteSnapshotData(docSnap.data());
+            } else {
+              applyRemoteSnapshotData(createEmptyGroupData());
             }
+
+            if (googleSignedInEmail && !state.currentUserId && state.members.length > 0) {
+              const matched = state.members.find(
+                (m) => m.active && String(m.email || '').trim().toLowerCase() === googleSignedInEmail
+              );
+              if (matched) {
+                state.currentUserId = matched.id;
+                state.activeTab = 'home';
+                showToast(`Welcome, ${matched.name}!`, 'success');
+              } else {
+                firebase.auth().signOut().catch(() => {});
+                googleSignedInEmail = '';
+                showToast(`Access denied: ${googleSignedInEmail || 'This account'} is not registered by an Admin.`, 'error');
+              }
+            }
+
+            runAutomatedBotChecks();
+            requestBackgroundRender();
           },
           (err) => {
-            console.warn('Realtime snapshot listener warning:', err);
+            console.warn('Realtime snapshot listener error:', err);
             cloudSyncStatus = 'ERROR';
-            lastCloudError = err && err.message ? err.message : 'Listener error';
+            lastCloudError = err && err.message ? err.message : 'Snapshot stream error';
             requestBackgroundRender();
           }
         );
       } catch (e) {
-        console.warn('Snapshot setup warning:', e);
+        cloudSyncStatus = 'ERROR';
+        lastCloudError = e && e.message ? e.message : 'Failed to open live stream';
+        requestBackgroundRender();
+      }
+    }
+
+    function initFirebaseAuthAndStream() {
+      const docRef = getFirestoreDocRef();
+      if (!docRef || typeof firebase === 'undefined' || !firebase.auth) {
+        cloudSyncStatus = 'DISCONNECTED';
+        lastCloudError = 'Configure Firebase to connect live cloud';
+        requestBackgroundRender();
+        return;
       }
 
-      if (cloudSyncInterval) clearInterval(cloudSyncInterval);
-      cloudSyncInterval = setInterval(() => {
-        if (document.visibilityState === 'visible' && hasValidFirebaseConfig(state.firebaseConfig) && !isUserActivelyEnteringData()) {
-          pullLatestFromCloud(true);
+      if (authUnsub) {
+        try { authUnsub(); } catch (e) {}
+      }
+
+      authUnsub = firebase.auth().onAuthStateChanged((fbUser) => {
+        if (fbUser && fbUser.email) {
+          googleSignedInEmail = String(fbUser.email).trim().toLowerCase();
+          startRealtimeCloudStream();
+        } else {
+          googleSignedInEmail = '';
+          if (firestoreUnsub) {
+            try { firestoreUnsub(); } catch (e) {}
+            firestoreUnsub = null;
+          }
+          cloudSyncStatus = 'AWAITING_AUTH';
+          lastCloudError = '';
+          requestBackgroundRender();
         }
-      }, 15000);
+      });
     }
 
-    // =========================================================================
-    // 2B. BILINGUAL (ENGLISH / NEPALI) TRANSLATIONS
-    // =========================================================================
-    const I18N = {
-      EN: {
-        signInTitle: 'Sign In to Account',
-        googleSignIn: 'Sign in with Google (Gmail)',
-        usernameLabel: 'Username or Registered Email',
-        usernamePlaceholder: 'Enter username or email',
-        pinLabel: 'Security PIN',
-        forgotPin: 'Forgot Password? Request Admin Reset',
-        day: 'Day',
-        navHome: 'Home',
-        navPayLoan: 'Pay/Loan',
-        navLedger: 'Ledger',
-        navCommunity: 'Community',
-        navAdmin: 'Admin',
-        personalAccount: 'Member Personal Account',
-        netEquityShare: 'Member Net Equity Share',
-        proRataSurplus: 'Pro-Rata Surplus',
-        personalLoanExp: 'Personal Loan Exposure',
-        activeFacility: 'Active Facility',
-        collectionTitle: 'Collection',
-        collectionSub: 'Realized vs. Estimated Monthly Schedule',
-        activeMembers: 'Active Members',
-        periodicContrib: 'Periodic Member Contribution',
-        interestRealized: 'Interest Income Realized',
-        normalLoanPrin: 'Normal Loan Principal Amortization',
-        emgLoanPrin: 'Emergency Loan Principal Amortization',
-        penaltyRev: 'Penalty & Late Fine Revenue',
-        loanPortfolioTitle: 'Loan Receivables & Principal Balance',
-        loanPortfolioSub: 'Outstanding Cooperative Asset Portfolio',
-        normalLoanPort: 'Normal Loan Portfolio',
-        emgLoanPort: 'Emergency Loan Portfolio',
-        availLiquidity: 'Available Liquidity (Cash/Bank)',
-        totalCoopEquity: 'Total Cooperative Equity',
-        closedArchivesTitle: 'Closed Fiscal Year & Monthly Archives',
-        closedArchivesSub: 'Audited End-of-Period Financial Snapshots',
-        closed: 'Closed',
-        recentActivityTitle: 'Recent Group Ledger Activity',
-        tabSubmitReceipt: 'Submit Receipt',
-        tabRequestLoan: 'Request Loan',
-        tabMyPipeline: 'My Pipeline',
-        submitReceiptBtn: 'Submit Payment Receipt for Verification',
-        applyLoanTitle: 'Apply for Cooperative Loan',
-        submitLoanBtn: 'Submit Loan Application',
-        privateLedger: 'Private Personal Ledger',
-        equalSaving: 'Equal Saving',
-        profitShare: 'Profit Share',
-        netEquity: 'Net Equity',
-        directAdjustBtn: 'Direct Ledger Adjustment (Reconcile Mismatch)',
-        finalExitBtn: 'Final Settlement & Exit Account',
-        allTransactionsTab: 'All Transactions',
-        savingTab: 'Saving',
-        loanTab: 'Loan',
-        feedAll: 'All Feed',
-        feedAgendas: 'Agendas',
-        feedPolls: 'Polls',
-        feedAlerts: 'Alerts',
-        postToCommunity: 'Post to Community',
-        adminApprovals: 'Approvals',
-        adminMembers: 'Members',
-        adminSettings: 'Settings & Backup'
-      },
-      NE: {
-        signInTitle: 'खातामा लग-इन गर्नुहोस्',
-        googleSignIn: 'Google (Gmail) बाट लग-इन गर्नुहोस्',
-        usernameLabel: 'प्रयोगकर्ता नाम वा इमेल',
-        usernamePlaceholder: 'प्रयोगकर्ता नाम वा इमेल लेख्नुहोस्',
-        pinLabel: 'सुरक्षा पिन (PIN)',
-        forgotPin: 'पिन बिर्सनुभयो? एडमिन रिसेट अनुरोध गर्नुहोस्',
-        day: 'गते',
-        navHome: 'गृहपृष्ठ',
-        navPayLoan: 'भुक्तानी/ऋण',
-        navLedger: 'खातापाता',
-        navCommunity: 'समुदाय',
-        navAdmin: 'एडमिन',
-        personalAccount: 'सदस्य व्यक्तिगत खाता',
-        netEquityShare: 'कुल खुद शेयर हिस्सा',
-        proRataSurplus: 'समानुपातिक नाफा हिस्सा',
-        personalLoanExp: 'व्यक्तिगत ऋण बाँकी',
-        activeFacility: 'सक्रिय ऋण',
-        collectionTitle: 'संकलन विवरण',
-        collectionSub: 'अनुमानित बनाम वास्तविक मासिक संकलन',
-        activeMembers: 'सक्रिय सदस्य',
-        periodicContrib: 'मासिक नियमित बचत संकलन',
-        interestRealized: 'संकलित ब्याज आम्दानी',
-        normalLoanPrin: 'साधारण ऋण साँवा किस्ता असुली',
-        emgLoanPrin: 'आकस्मिक ऋण साँवा किस्ता असुली',
-        penaltyRev: 'जरिवाना तथा विलम्ब शुल्क',
-        loanPortfolioTitle: 'ऋण लगानी तथा साँवा बाँकी',
-        loanPortfolioSub: 'सदस्यहरूमा लगानी रहेको कुल ऋण',
-        normalLoanPort: 'साधारण ऋण लगानी',
-        emgLoanPort: 'आकस्मिक ऋण लगानी',
-        availLiquidity: 'उपलब्ध नगद / बैंक मौज्दात',
-        totalCoopEquity: 'कुल सहकारी कोष (पूँजी)',
-        closedArchivesTitle: 'बन्द आर्थिक वर्ष तथा मासिक अभिलेख',
-        closedArchivesSub: 'प्रमाणित आवधिक वित्तीय सारांश',
-        closed: 'बन्द',
-        recentActivityTitle: 'हालका समूह कारोबारहरू',
-        tabSubmitReceipt: 'रसिद पठाउनुहोस्',
-        tabRequestLoan: 'ऋण माग',
-        tabMyPipeline: 'मेरो विवरण',
-        submitReceiptBtn: 'भुक्तानी रसिद प्रमाणीकरणका लागि पठाउनुहोस्',
-        applyLoanTitle: 'सहकारी ऋणको लागि आवेदन',
-        submitLoanBtn: 'ऋण आवेदन पेश गर्नुहोस्',
-        privateLedger: 'व्यक्तिगत खाता विवरण',
-        equalSaving: 'कुल बचत',
-        profitShare: 'नाफा हिस्सा',
-        netEquity: 'खुद पूँजी',
-        directAdjustBtn: 'प्रत्यक्ष खाता समायोजन (मिलान)',
-        finalExitBtn: 'अन्तिम हिसाब मिलान तथा खाता बन्द',
-        allTransactionsTab: 'सबै कारोबार',
-        savingTab: 'बचत',
-        loanTab: 'ऋण',
-        feedAll: 'सबै सूचना',
-        feedAgendas: 'एजेन्डा',
-        feedPolls: 'मतदान',
-        feedAlerts: 'सूचनाहरू',
-        postToCommunity: 'समुदायमा पोस्ट गर्नुहोस्',
-        adminApprovals: 'स्वीकृति',
-        adminMembers: 'सदस्यहरू',
-        adminSettings: 'सेटिङ र ब्याकअप'
+    async function signInWithGoogleMember() {
+      if (!hasValidFirebaseConfig(state.firebaseConfig) || typeof firebase === 'undefined' || !firebase.auth) {
+        showToast('Connect Firebase first before signing in with Google.', 'error');
+        return;
       }
-    };
+      try {
+        getFirebaseAppInstance();
+        const provider = new firebase.auth.GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
+        const result = await firebase.auth().signInWithPopup(provider);
+        const signedEmail = String((result && result.user && result.user.email) || '').trim().toLowerCase();
 
-    function t(key) {
-      const lang = state.language === 'NE' ? 'NE' : 'EN';
-      return (I18N[lang] && I18N[lang][key]) || I18N.EN[key] || key;
+        if (!signedEmail) {
+          await firebase.auth().signOut();
+          showToast('Google account did not provide a verified email address.', 'error');
+          return;
+        }
+
+        googleSignedInEmail = signedEmail;
+        await pullLatestFromCloud(true);
+
+        if (state.members.length === 0) {
+          showToast('Signed in with Google. Complete First-Time Primary Admin Setup.', 'info');
+          render();
+          return;
+        }
+
+        const matchedMember = state.members.find(
+          (m) => m.active && String(m.email || '').trim().toLowerCase() === signedEmail
+        );
+
+        if (!matchedMember) {
+          await firebase.auth().signOut();
+          googleSignedInEmail = '';
+          showToast(`Access denied: ${signedEmail} is not registered by an Admin.`, 'error');
+          render();
+          return;
+        }
+
+        state.currentUserId = matchedMember.id;
+        state.activeTab = 'home';
+
+        const welcomeDraft = postFirstLoginWelcome(matchedMember);
+        if (welcomeDraft) {
+          await commitCloudMutation((draft) => {
+            draft.members = welcomeDraft.members;
+            draft.posts = welcomeDraft.posts;
+            draft.welcomedMemberIds = welcomeDraft.welcomedMemberIds;
+          });
+        }
+
+        runAutomatedBotChecks();
+        showToast(`Signed in with Google as ${matchedMember.name}!`, 'success');
+        render();
+      } catch (err) {
+        if (err && err.code === 'auth/popup-closed-by-user') return;
+        const msg = err && err.message ? err.message : 'Google Sign-In failed';
+        showToast(`Google Sign-In failed: ${msg}`, 'error');
+      }
     }
 
-    function toggleLanguage() {
-      state.language = state.language === 'NE' ? 'EN' : 'NE';
-      saveState(true);
+    async function signOutMemberSession() {
+      try {
+        if (typeof firebase !== 'undefined' && firebase.auth && firebase.apps.length) {
+          await firebase.auth().signOut();
+        }
+      } catch (e) {}
+      googleSignedInEmail = '';
+      state.currentUserId = null;
+      state.activeTab = 'home';
       render();
     }
 
@@ -2016,16 +1791,137 @@
       `;
     }
 
-    function renderPaginationBar(attrName, currentPage, totalItems, pageSize = 10) {
-      if (totalItems <= pageSize) return '';
-      const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
-      return `
-        <div class="flex items-center justify-between pt-2 text-[11px]">
-          <button data-${attrName}="${currentPage - 1}" type="button" ${currentPage <= 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 font-bold text-slate-700">← Prev</button>
-          <span class="font-bold text-slate-500">Page ${currentPage} of ${totalPages}</span>
-          <button data-${attrName}="${currentPage + 1}" type="button" ${currentPage >= totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 font-bold text-slate-700">Next →</button>
-        </div>
-      `;
+    const I18N = {
+      EN: {
+        googleSignIn: 'Sign in with Google (Gmail)',
+        usernameLabel: 'Username or Email',
+        usernamePlaceholder: 'Enter username or email',
+        pinLabel: 'Security PIN',
+        signInTitle: 'Sign In',
+        forgotPin: 'Forgot PIN? Request Admin Reset',
+        day: 'Day',
+        navHome: 'Home',
+        navPayLoan: 'Pay/Loan',
+        navLedger: 'Ledger',
+        navCommunity: 'Community',
+        navAdmin: 'Admin',
+        personalAccount: 'Personal Account',
+        netEquityShare: 'Net Equity Share',
+        proRataSurplus: 'Profit Share',
+        personalLoanExp: 'Personal Loan Balance',
+        activeFacility: 'Active Loans',
+        collectionTitle: 'Collection',
+        collectionSub: 'Monthly Saving & Loan Recovery',
+        activeMembers: 'Active',
+        periodicContrib: 'Monthly Saving',
+        interestRealized: 'Interest Realized',
+        normalLoanPrin: 'Normal Loan Principal',
+        emgLoanPrin: 'Emergency Loan Principal',
+        penaltyRev: 'Fines & Penalties Collected',
+        loanPortfolioTitle: 'Loan Portfolio & Liquidity',
+        loanPortfolioSub: 'Active Loan Receivables',
+        normalLoanPort: 'Normal Loan Portfolio',
+        emgLoanPort: 'Emergency Loan Portfolio',
+        availLiquidity: 'Available Balance',
+        totalCoopEquity: 'Total Group Fund',
+        closedArchivesTitle: 'Closed Cycle Archives',
+        closedArchivesSub: 'Monthly & Fiscal Year Snapshots',
+        closed: 'Closed',
+        recentActivityTitle: 'Recent Group Activity',
+        tabSubmitReceipt: 'Pay',
+        tabRequestLoan: 'Loan',
+        tabMyPipeline: 'History',
+        submitReceiptBtn: 'Submit Receipt to Cloud',
+        applyLoanTitle: 'Apply for Cooperative Loan',
+        submitLoanBtn: 'Submit Loan Application',
+        privateLedger: 'Member Ledger',
+        equalSaving: 'Equal Saving',
+        profitShare: 'Profit Share',
+        netEquity: 'Net Equity',
+        directAdjustBtn: 'Direct Balance Adjustment',
+        finalExitBtn: 'Final Settlement & Exit',
+        allTransactionsTab: 'All',
+        savingTab: 'Saving',
+        loanTab: 'Loan',
+        feedAll: 'All',
+        feedAgendas: 'Agendas',
+        feedPolls: 'Polls',
+        feedAlerts: 'Alerts',
+        postToCommunity: 'Post',
+        adminApprovals: 'Approvals',
+        adminMembers: 'Members',
+        adminSettings: 'Settings'
+      },
+      NE: {
+        googleSignIn: 'गुगल (Gmail) बाट साइन इन गर्नुहोस्',
+        usernameLabel: 'प्रयोगकर्ता नाम वा इमेल',
+        usernamePlaceholder: 'प्रयोगकर्ता नाम वा इमेल लेख्नुहोस्',
+        pinLabel: 'सुरक्षा पिन (PIN)',
+        signInTitle: 'साइन इन',
+        forgotPin: 'पिन बिर्सनुभयो? एडमिनलाई अनुरोध गर्नुहोस्',
+        day: 'गते',
+        navHome: 'गृह',
+        navPayLoan: 'भुक्तानी/ऋण',
+        navLedger: 'खाता',
+        navCommunity: 'समुदाय',
+        navAdmin: 'एडमिन',
+        personalAccount: 'व्यक्तिगत खाता',
+        netEquityShare: 'खुद इक्विटी हिस्सा',
+        proRataSurplus: 'नाफा हिस्सा',
+        personalLoanExp: 'बाँकी ऋण रकम',
+        activeFacility: 'सक्रिय ऋण',
+        collectionTitle: 'संकलन',
+        collectionSub: 'मासिक बचत र ऋण असुली',
+        activeMembers: 'सक्रिय',
+        periodicContrib: 'मासिक बचत',
+        interestRealized: 'प्राप्त ब्याज',
+        normalLoanPrin: 'सामान्य ऋण साँवा',
+        emgLoanPrin: 'आकस्मिक ऋण साँवा',
+        penaltyRev: 'संकलित जरिवाना',
+        loanPortfolioTitle: 'ऋण पोर्टफोलियो र तरलता',
+        loanPortfolioSub: 'सक्रिय ऋण लगानी',
+        normalLoanPort: 'सामान्य ऋण',
+        emgLoanPort: 'आकस्मिक ऋण',
+        availLiquidity: 'उपलब्ध मौज्दात',
+        totalCoopEquity: 'कुल समूह कोष',
+        closedArchivesTitle: 'बन्द गरिएका चक्र अभिलेख',
+        closedArchivesSub: 'मासिक र आर्थिक वर्ष सारांश',
+        closed: 'बन्द',
+        recentActivityTitle: 'हालका समूह गतिविधिहरू',
+        tabSubmitReceipt: 'भुक्तानी',
+        tabRequestLoan: 'ऋण माग',
+        tabMyPipeline: 'इतिहास',
+        submitReceiptBtn: 'रसिद क्लाउडमा पठाउनुहोस्',
+        applyLoanTitle: 'सहकारी ऋणको लागि आवेदन',
+        submitLoanBtn: 'ऋण आवेदन पठाउनुहोस्',
+        privateLedger: 'सदस्य खाता',
+        equalSaving: 'समान बचत',
+        profitShare: 'नाफा हिस्सा',
+        netEquity: 'खुद इक्विटी',
+        directAdjustBtn: 'प्रत्यक्ष मौज्दात समायोजन',
+        finalExitBtn: 'अन्तिम हिसाब र बहिर्गमन',
+        allTransactionsTab: 'सबै',
+        savingTab: 'बचत',
+        loanTab: 'ऋण',
+        feedAll: 'सबै',
+        feedAgendas: 'एजेन्डा',
+        feedPolls: 'मतदान',
+        feedAlerts: 'सूचना',
+        postToCommunity: 'पोस्ट',
+        adminApprovals: 'स्वीकृति',
+        adminMembers: 'सदस्यहरू',
+        adminSettings: 'सेटिङ'
+      }
+    };
+
+    function t(key) {
+      const lang = state.language === 'NE' ? 'NE' : 'EN';
+      return (I18N[lang] && I18N[lang][key]) || I18N.EN[key] || key;
+    }
+
+    function toggleLanguage() {
+      state.language = state.language === 'NE' ? 'EN' : 'NE';
+      render();
     }
 
     function renderClosedArchivesBlock(fyClosures, monthClosures, totalClosedCount, emptyFyMsg, emptyMonthMsg) {
@@ -2075,7 +1971,8 @@
         : `<div class="flex justify-center">${getShieldSvg('w-16 h-16')}</div>`;
 
       const cloudConfigured = hasValidFirebaseConfig(state.firebaseConfig);
-      const isFirstTimeSetup = cloudConfigured && (!Array.isArray(state.members) || state.members.length === 0);
+      const isAwaitingAuth = cloudConfigured && cloudSyncStatus === 'AWAITING_AUTH';
+      const isFirstTimeSetup = cloudConfigured && !isAwaitingAuth && cloudSyncStatus === 'SYNCED' && (!Array.isArray(state.members) || state.members.length === 0);
 
       if (!cloudConfigured) {
         return `
@@ -2096,6 +1993,43 @@
               </div>
               <button id="connectFirebaseFirstBtn" type="button" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white font-bold text-sm shadow-lg">
                 Connect Firebase Firestore
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (isAwaitingAuth) {
+        return `
+          <div class="min-h-screen w-full bg-gradient-to-b from-[#0f172a] via-[#1e1b4b] to-[#17153b] flex flex-col justify-center px-5 py-8">
+            <div class="bg-white rounded-[2rem] p-6 shadow-2xl space-y-5 animate-pop">
+              <div class="text-center space-y-2">
+                ${logoHtml}
+                <h1 class="text-xl font-extrabold text-slate-900 tracking-tight pt-1">${escapeHtml(state.groupName)}</h1>
+                <p class="text-xs font-medium text-slate-500">${escapeHtml(state.groupSubtitle || 'Better Saving | Smart lending')}</p>
+                <div class="flex items-center justify-center gap-2 pt-1">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-[11px] font-extrabold uppercase tracking-wide">
+                    <span>📅</span>
+                    <span>${getCurrentBsMonthLabel()}</span>
+                  </span>
+                  ${getCloudBadgeHtml('loginCloudStatusBtn')}
+                  ${getLangToggleHtml('loginLangToggleBtn')}
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-indigo-50/90 border border-indigo-200/80 text-xs text-indigo-900 space-y-1">
+                <p class="font-extrabold">🔐 Google Authentication Required</p>
+                <p class="text-[11px]">Sign in with your registered Gmail to unlock live Firestore streaming.</p>
+              </div>
+
+              <button id="googleSignInBtn" type="button" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] hover:from-[#4c1d95] hover:to-[#5b21b6] text-white font-bold text-sm shadow-lg shadow-indigo-600/25 transition flex items-center justify-center gap-2.5">
+                <svg class="w-4 h-4 shrink-0 bg-white rounded-full p-0.5" viewBox="0 0 24 24">
+                  <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.78-2.4 3.63v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.76z"/>
+                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.94-2.91l-3.88-3.01c-1.08.72-2.45 1.16-4.06 1.16-3.12 0-5.77-2.11-6.72-4.96H1.26v3.11C3.24 21.3 7.31 24 12 24z"/>
+                  <path fill="#FBBC05" d="M5.28 14.28c-.24-.72-.38-1.49-.38-2.28s.14-1.56.38-2.28V6.61H1.26C.46 8.21 0 10.04 0 12s.46 3.79 1.26 5.39l4.02-3.11z"/>
+                  <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.24 2.7 1.26 6.61l4.02 3.11c.95-2.85 3.6-4.97 6.72-4.97z"/>
+                </svg>
+                <span>${t('googleSignIn')}</span>
               </button>
             </div>
           </div>
@@ -4115,8 +4049,7 @@
         };
         firestoreDb = null;
         closeModal();
-        initCloudSync();
-        await pullLatestFromCloud(false);
+        initFirebaseAuthAndStream();
         render();
       };
     }
@@ -5310,7 +5243,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       syncTodayBsDate();
       render();
-      initCloudSync();
+      initFirebaseAuthAndStream();
     });
   </script>
 </body>
