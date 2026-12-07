@@ -184,6 +184,7 @@
     let unknownLockUntil = 0;
     let activeCloudWriteCount = 0;
     let deferredInstallPrompt = null;
+    let lastWelcomeToastUserId = null;
 
     const SUBCOLLECTION_KEYS = [
       'members',
@@ -725,7 +726,10 @@
           if (matched) {
             state.currentUserId = matched.id;
             state.activeTab = 'home';
-            showToast(`Welcome, ${matched.name}!`, 'success');
+            if (lastWelcomeToastUserId !== matched.id) {
+              lastWelcomeToastUserId = matched.id;
+              showToast(`Welcome, ${matched.name}!`, 'success');
+            }
           } else {
             firebase.auth().signOut().catch(() => {});
             googleSignedInEmail = '';
@@ -813,8 +817,8 @@
       }
 
       authUnsub = firebase.auth().onAuthStateChanged((fbUser) => {
-        if (fbUser && fbUser.email) {
-          googleSignedInEmail = String(fbUser.email).trim().toLowerCase();
+        if (fbUser) {
+          googleSignedInEmail = fbUser.email ? String(fbUser.email).trim().toLowerCase() : '';
           startRealtimeCloudStream();
         } else {
           googleSignedInEmail = '';
@@ -824,7 +828,7 @@
           }
           clearSubcollectionListeners();
           cloudSyncStatus = 'AWAITING_AUTH';
-          lastCloudError = '';
+          lastCloudError = 'Sign in with Google or Email & Password to connect';
           requestBackgroundRender();
         }
       });
@@ -882,7 +886,10 @@
         }
 
         runAutomatedBotChecks();
-        showToast(`Signed in with Google as ${matchedMember.name}!`, 'success');
+        if (lastWelcomeToastUserId !== matchedMember.id) {
+          lastWelcomeToastUserId = matchedMember.id;
+          showToast(`Signed in with Google as ${matchedMember.name}!`, 'success');
+        }
         render();
       } catch (err) {
         if (err && err.code === 'auth/popup-closed-by-user') return;
@@ -898,6 +905,7 @@
         }
       } catch (e) {}
       googleSignedInEmail = '';
+      lastWelcomeToastUserId = null;
       state.currentUserId = null;
       state.activeTab = 'home';
       render();
@@ -1880,7 +1888,7 @@
 
             <div class="relative flex items-center py-0.5">
               <div class="flex-1 border-t border-slate-200"></div>
-              <span class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">or PIN Sign In</span>
+              <span class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">or Email / Username &amp; Password</span>
               <div class="flex-1 border-t border-slate-200"></div>
             </div>
 
@@ -1890,8 +1898,8 @@
                 <input id="loginIdentifierInput" type="text" placeholder="${t('usernamePlaceholder')}" class="w-full p-3.5 rounded-2xl bg-slate-100/90 border border-slate-200/80 font-semibold text-slate-900 focus:bg-white focus:outline-none focus:border-indigo-600" required />
               </div>
               <div>
-                <label class="block font-bold text-slate-700 mb-1">${t('pinLabel')}</label>
-                <input id="loginPinInput" type="password" inputmode="numeric" maxlength="6" placeholder="••••" class="w-full p-3.5 rounded-2xl bg-slate-100/90 border border-slate-200/80 font-extrabold text-slate-900 tracking-widest focus:bg-white focus:outline-none focus:border-indigo-600" required />
+                <label class="block font-bold text-slate-700 mb-1">Password</label>
+                <input id="loginPinInput" type="password" minlength="6" placeholder="••••••••" class="w-full p-3.5 rounded-2xl bg-slate-100/90 border border-slate-200/80 font-extrabold text-slate-900 tracking-widest focus:bg-white focus:outline-none focus:border-indigo-600" required />
               </div>
               <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] hover:from-[#4c1d95] hover:to-[#5b21b6] text-white font-bold text-sm shadow-lg shadow-indigo-600/25 transition">
                 ${t('signInTitle')}
@@ -1921,6 +1929,8 @@
         ? `<img src="${user.avatar}" class="w-8 h-8 rounded-full object-cover border border-slate-200" />`
         : `<div class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-800 font-extrabold text-xs flex items-center justify-center border border-indigo-200">${(user.name || 'M').charAt(0).toUpperCase()}</div>`;
 
+      const isPrimaryAdmin = user.role === 'ADMIN';
+
       return `
         <header class="sticky top-0 z-30 bg-white border-b border-slate-200/80 px-3.5 py-2.5 flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
@@ -1931,16 +1941,20 @@
             </div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            ${getLangToggleHtml('topbarLangToggleBtn')}
+            ${isPrimaryAdmin ? getLangToggleHtml('topbarLangToggleBtn') : ''}
             ${getCloudBadgeHtml('topbarLiveCloudBtn')}
-            <button id="topbarPinHomeBtn" type="button" title="Add NABHS to Home Screen" class="px-2 h-8 rounded-full bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 text-[10px] font-extrabold text-indigo-800 flex items-center gap-1 transition">
-              <span>📌</span>
-              <span>NABHS</span>
-            </button>
-            <button id="topbarNotifBtn" type="button" class="relative w-8 h-8 rounded-full bg-amber-50 border border-amber-200/70 hover:bg-amber-100 flex items-center justify-center text-sm">
-              <span>🔔</span>
-              ${unreadCount > 0 ? `<span class="absolute -top-1 -right-1 px-1 min-w-[16px] h-4 rounded-full bg-rose-600 text-white text-[9px] font-bold flex items-center justify-center">${unreadCount}</span>` : ''}
-            </button>
+            ${
+              isPrimaryAdmin
+                ? `<button id="topbarPinHomeBtn" type="button" title="Add NABHS to Home Screen" class="px-2 h-8 rounded-full bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 text-[10px] font-extrabold text-indigo-800 flex items-center gap-1 transition">
+                    <span>📌</span>
+                    <span>NABHS</span>
+                  </button>
+                  <button id="topbarNotifBtn" type="button" class="relative w-8 h-8 rounded-full bg-amber-50 border border-amber-200/70 hover:bg-amber-100 flex items-center justify-center text-sm">
+                    <span>🔔</span>
+                    ${unreadCount > 0 ? `<span class="absolute -top-1 -right-1 px-1 min-w-[16px] h-4 rounded-full bg-rose-600 text-white text-[9px] font-bold flex items-center justify-center">${unreadCount}</span>` : ''}
+                  </button>`
+                : ''
+            }
             <button id="openProfileBtn" type="button" title="My Profile" class="rounded-full hover:opacity-90">
               ${avatarHtml}
             </button>
@@ -4222,9 +4236,20 @@
           const username = document.getElementById('setupAdminUser').value.trim().toLowerCase().replace(/^@/, '');
           const email = document.getElementById('setupAdminEmail').value.trim().toLowerCase();
           const pin = document.getElementById('setupAdminPin').value.trim();
-          if (!name || !username || !email || pin.length < 4) {
-            showToast('Enter full name, username, Gmail, and a 4–6 digit PIN.', 'error');
+          if (!name || !username || !email || pin.length < 6) {
+            showToast('Enter full name, username, Gmail, and a password (min 6 chars).', 'error');
             return;
+          }
+          try {
+            getFirebaseAppInstance();
+            await firebase.auth().createUserWithEmailAndPassword(email, pin);
+          } catch (authErr) {
+            if (authErr && authErr.code === 'auth/email-already-in-use') {
+              await firebase.auth().signInWithEmailAndPassword(email, pin);
+            } else {
+              showToast(`Auth setup failed: ${authErr.message || 'Check Email/Password in Firebase Auth'}`, 'error');
+              return;
+            }
           }
           const hashedPin = await hashPin(pin);
           const adminId = 'm_' + Date.now();
@@ -4264,58 +4289,46 @@
             showToast(`Too many failed attempts. Try again in ${secs}s.`, 'error');
             return;
           }
-          await pullLatestFromCloud(true);
           const ident = (document.getElementById('loginIdentifierInput').value || '').trim().toLowerCase().replace(/^@/, '');
-          const pin = (document.getElementById('loginPinInput').value || '').trim();
-          const candidates = state.members.filter(
-            (m) =>
-              m.active &&
-              ((m.username || '').toLowerCase() === ident || (m.email || '').toLowerCase() === ident)
-          );
+          const password = (document.getElementById('loginPinInput').value || '').trim();
+          if (!ident || !password) return;
 
-          if (candidates.length === 0) {
+          let loginEmail = ident.includes('@') ? ident : '';
+          if (!loginEmail && Array.isArray(state.members)) {
+            const localMatch = state.members.find((m) => m.active && (m.username || '').toLowerCase() === ident);
+            if (localMatch && localMatch.email) loginEmail = String(localMatch.email).trim().toLowerCase();
+          }
+
+          if (!loginEmail) {
+            showToast('Please enter your registered Email address to sign in with password.', 'error');
+            return;
+          }
+
+          try {
+            getFirebaseAppInstance();
+            await firebase.auth().signInWithEmailAndPassword(loginEmail, password);
+          } catch (authErr) {
             unknownLoginAttempts += 1;
             if (unknownLoginAttempts >= 3) {
               unknownLockUntil = Date.now() + 60000;
               unknownLoginAttempts = 0;
               showToast('Blocked for 60s after 3 wrong attempts.', 'error');
             } else {
-              showToast(`Invalid username/email or PIN. Attempt ${unknownLoginAttempts} of 3.`, 'error');
+              showToast(`Sign-In failed: ${authErr && authErr.message ? authErr.message : 'Invalid email or password'}`, 'error');
             }
             return;
           }
 
-          if (candidates.some((c) => c.isLocked)) {
-            showToast('Account blocked after 3 wrong PIN attempts. Contact Admin to reset PIN.', 'error');
-            return;
-          }
+          googleSignedInEmail = loginEmail;
+          await pullLatestFromCloud(true);
 
-          let matched = null;
-          for (const candidate of candidates) {
-            if (await verifyPin(pin, candidate.pin)) {
-              matched = candidate;
-              break;
-            }
-          }
+          const matched = state.members.find(
+            (m) => m.active && String(m.email || '').trim().toLowerCase() === loginEmail
+          );
           if (!matched) {
-            let maxAttempts = 0;
-            await commitCloudMutation((draft) => {
-              candidates.forEach((c) => {
-                const target = draft.members.find((m) => m.id === c.id);
-                if (!target) return;
-                target.failedAttempts = (Number(target.failedAttempts) || 0) + 1;
-                if (target.failedAttempts >= 3) {
-                  target.isLocked = true;
-                  target.pinResetRequested = true;
-                }
-                if (target.failedAttempts > maxAttempts) maxAttempts = target.failedAttempts;
-              });
-            });
-            if (maxAttempts >= 3) {
-              showToast('Account blocked after 3 wrong PIN attempts. Contact Admin to reset PIN.', 'error');
-            } else {
-              showToast(`Invalid PIN. Attempt ${maxAttempts} of 3.`, 'error');
-            }
+            await firebase.auth().signOut().catch(() => {});
+            googleSignedInEmail = '';
+            showToast('Access denied: This account is not registered as an active member.', 'error');
             return;
           }
 
@@ -4324,13 +4337,12 @@
           state.activeTab = 'home';
 
           const welcomeDraft = postFirstLoginWelcome(matched);
-          const needsResetCounters = (Number(matched.failedAttempts) || 0) > 0 || matched.isLocked;
-          if (!isHashedPin(matched.pin) || welcomeDraft || needsResetCounters) {
-            const newHash = !isHashedPin(matched.pin) ? await hashPin(pin) : null;
+          const encryptedHash = await hashPin(password);
+          if (matched.pin !== encryptedHash || welcomeDraft) {
             await commitCloudMutation((draft) => {
               const target = draft.members.find((m) => m.id === matched.id);
               if (target) {
-                if (newHash) target.pin = newHash;
+                target.pin = encryptedHash;
                 target.failedAttempts = 0;
                 target.isLocked = false;
               }
@@ -5075,7 +5087,18 @@
               return;
             }
             const dob = document.getElementById('newMemDob').value.trim();
-            const hashedDefaultPin = await hashPin('1111');
+            const defaultPassword = 'password123';
+            try {
+              const secAppName = 'SecondaryMemberAuth';
+              const secApp = firebase.apps.find((a) => a.name === secAppName) || firebase.initializeApp(state.firebaseConfig, secAppName);
+              await secApp.auth().createUserWithEmailAndPassword(email, defaultPassword);
+              await secApp.auth().signOut();
+            } catch (authErr) {
+              if (!authErr || authErr.code !== 'auth/email-already-in-use') {
+                console.warn('Secondary auth creation note:', authErr);
+              }
+            }
+            const hashedDefaultPin = await hashPin(defaultPassword);
             const newId = 'm_' + Date.now();
 
             const ok = await runWithButtonSaving(submitBtn, (draft) => {
