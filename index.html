@@ -3156,188 +3156,369 @@
                   </div>`
                 : ''
             }
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5"><span>☁️</span><span>Cloud Sync &amp; Backup</span></h3>
-              <span class="px-2.5 py-1 rounded-full ${isCloudReady ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'} text-[10px] font-extrabold uppercase">
-                ${isCloudReady ? cloudSyncStatus : 'LOCAL ONLY'}
-              </span>
-            </div>
-
-            <button id="openFirebaseConfigBtn" type="button" class="w-full py-3 px-2 rounded-2xl bg-indigo-50/90 hover:bg-indigo-100 text-indigo-800 font-extrabold text-[11px] flex items-center justify-center gap-1.5">
-              <span>🔌</span>
-              <span>Configure Firebase</span>
+            <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white font-bold shadow-md shadow-indigo-500/20">
+              ${t('postToCommunity')}
             </button>
+          </form>
 
+          <div class="space-y-3">
+            ${
+              visiblePosts.length === 0
+                ? `<div class="bg-white rounded-3xl p-6 border border-slate-200/80 text-center text-xs text-slate-400">No community posts yet.</div>`
+                : visiblePosts
+                    .map((p) => {
+                      const author =
+                        p.authorId === 'AI_BOT'
+                          ? { name: 'NABHS Smart AI', username: 'nabhs_ai', role: 'BOT' }
+                          : state.members.find((m) => m.id === p.authorId) || { name: 'Member', username: 'member', role: 'MEMBER' };
+                      const totalVotes = (p.pollOptions || []).reduce((s, o) => s + (o.votes || []).length, 0);
+                      return `
+                        <article class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs space-y-2.5 text-xs">
+                          <div class="flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                              <p class="font-extrabold text-slate-900 truncate">${escapeHtml(author.name)} <span class="text-[10px] font-semibold text-indigo-600">@${escapeHtml(author.username)}</span></p>
+                              <p class="text-[10px] text-slate-400">${formatBsTimestamp(p.timestampNpt)}</p>
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[9px] font-extrabold uppercase">${escapeHtml(p.category || 'UPDATE')}</span>
+                          </div>
+                          <h4 class="text-sm font-extrabold text-slate-900">${escapeHtml(p.title)}</h4>
+                          <p class="text-slate-700 whitespace-pre-line leading-relaxed">${escapeHtml(p.body)}</p>
+                          ${
+                            p.attachment && p.attachment.dataUrl
+                              ? p.attachment.type && p.attachment.type.startsWith('image/')
+                                ? `<img src="${p.attachment.dataUrl}" class="w-full max-h-56 object-cover rounded-2xl border border-slate-200" />`
+                                : `<a href="${p.attachment.dataUrl}" download="${escapeHtml(p.attachment.name || 'attachment')}" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-[11px]">📎 ${escapeHtml(p.attachment.name || 'Download Attachment')}</a>`
+                              : ''
+                          }
+                          ${
+                            (p.pollOptions || []).length > 0
+                              ? `<div class="space-y-1.5 pt-1">
+                                  ${p.pollOptions
+                                    .map((opt) => {
+                                      const count = (opt.votes || []).length;
+                                      const pct = totalVotes > 0 ? Math.round((count / totalVotes) * 100) : 0;
+                                      const voted = (opt.votes || []).includes(user.id);
+                                      return `
+                                        <button data-vote-post="${p.id}" data-vote-opt="${opt.id}" type="button" class="w-full p-2.5 rounded-2xl border text-left transition ${
+                                          voted ? 'bg-indigo-50 border-indigo-400' : 'bg-slate-50 border-slate-200/80'
+                                        }">
+                                          <div class="flex justify-between font-bold text-[11px]">
+                                            <span>${escapeHtml(opt.label)}</span>
+                                            <span>${count} (${pct}%)</span>
+                                          </div>
+                                        </button>
+                                      `;
+                                    })
+                                    .join('')}
+                                </div>`
+                              : ''
+                          }
+                          <div class="flex items-center gap-1.5 pt-1">
+                            ${['👍', '🙏', '🎉']
+                              .map((em) => {
+                                const arr = (p.reactions && p.reactions[em]) || [];
+                                const reacted = arr.includes(user.id);
+                                return `<button data-react-post="${p.id}" data-react-em="${em}" type="button" class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${
+                                  reacted ? 'bg-indigo-50 border-indigo-300 text-indigo-800' : 'bg-slate-50 border-slate-200 text-slate-600'
+                                }">${em} ${arr.length}</button>`;
+                              })
+                              .join('')}
+                          </div>
+                          <div class="pt-1 border-t border-slate-100 space-y-1.5">
+                            ${(p.comments || [])
+                              .map((c) => {
+                                const cAuth = state.members.find((m) => m.id === c.authorId) || { name: 'Member' };
+                                return `<div class="p-2 rounded-xl bg-slate-50 text-[11px]"><b class="text-slate-900">${escapeHtml(cAuth.name)}:</b> <span class="text-slate-700">${escapeHtml(c.text)}</span></div>`;
+                              })
+                              .join('')}
+                            <div class="flex gap-1.5">
+                              <input id="commentInput_${p.id}" type="text" placeholder="Write a comment..." class="flex-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-[11px]" />
+                              <button data-add-comment="${p.id}" type="button" class="px-3 py-2 rounded-xl bg-indigo-600 text-white font-bold text-[11px]">Send</button>
+                            </div>
+                          </div>
+                        </article>
+                      `;
+                    })
+                    .join('')
+            }
+            ${
+              remainingPosts > 0
+                ? `<button id="loadMorePostsBtn" type="button" class="w-full py-2.5 rounded-2xl bg-white border border-slate-200 text-indigo-700 font-bold text-xs">Load More (${remainingPosts} remaining)</button>`
+                : ''
+            }
+          </div>
+        `
+        }
+      `;
+    }
+
+    function renderAdmin(user) {
+      const sub = state.adminSubTab || 'approvals';
+      const pendingReceipts = state.receipts.filter((r) => r.status === 'PENDING');
+      const pendingLoans = state.loans.filter((l) => l.status === 'PENDING');
+      const approvedLoans = state.loans.filter((l) => l.status === 'APPROVED');
+      const isCloudReady = hasValidFirebaseConfig(state.firebaseConfig);
+      const fyClosures = (state.cycleClosures || []).filter((c) => c.type === 'FISCAL_YEAR');
+      const monthClosures = (state.cycleClosures || []).filter((c) => c.type !== 'FISCAL_YEAR');
+      const totalClosedCount = (state.cycleClosures || []).length;
+
+      return `
+        <div class="grid grid-cols-3 gap-1 bg-white p-1.5 rounded-full border border-slate-200/80 shadow-2xs no-print">
+          <button data-admintab="approvals" type="button" class="py-2 px-2 rounded-full text-[11px] font-bold transition ${
+            sub === 'approvals' ? 'bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white shadow-xs' : 'text-slate-600'
+          }">🛡️ ${t('adminApprovals')} (${pendingReceipts.length + pendingLoans.length + approvedLoans.length})</button>
+          <button data-admintab="members" type="button" class="py-2 px-2 rounded-full text-[11px] font-bold transition ${
+            sub === 'members' ? 'bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white shadow-xs' : 'text-slate-600'
+          }">👥 ${t('adminMembers')} (${state.members.length})</button>
+          <button data-admintab="settings" type="button" class="py-2 px-2 rounded-full text-[11px] font-bold transition ${
+            sub === 'settings' ? 'bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white shadow-xs' : 'text-slate-600'
+          }">⚙️ ${t('adminSettings')}</button>
+        </div>
+
+        ${
+          sub === 'approvals'
+            ? `
+          <section class="bg-white rounded-3xl p-4 border border-slate-200/80 space-y-3 text-xs">
+            <h3 class="text-sm font-extrabold text-slate-900">Pending Payment Receipts (${pendingReceipts.length})</h3>
+            ${
+              pendingReceipts.length === 0
+                ? `<p class="text-[11px] text-slate-400">No pending receipts to verify.</p>`
+                : pendingReceipts
+                    .map((r) => {
+                      const m = state.members.find((x) => x.id === r.memberId) || { name: 'Member' };
+                      const tot = (r.savingAmount || 0) + (r.generalPrincipal || 0) + (r.generalInterest || 0) + (r.emergencyPrincipal || 0) + (r.emergencyInterest || 0) + (r.fineAmount || 0);
+                      return `
+                        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                          <div class="flex justify-between items-start gap-2">
+                            <div>
+                              <p class="font-extrabold text-slate-900">${escapeHtml(m.name)} · ${formatRs(tot)}</p>
+                              <p class="text-[10px] text-slate-500">${escapeHtml(r.paymentMethod)} · ${formatBsTimestamp(r.timestampNpt, r.bsDate)}</p>
+                            </div>
+                            ${r.proofImage ? `<button data-view-proof="${r.id}" type="button" class="px-2.5 py-1 rounded-xl bg-indigo-50 text-indigo-700 font-bold text-[10px]">View Proof</button>` : ''}
+                          </div>
+                          <div class="grid grid-cols-2 gap-2">
+                            <button data-approve-rec="${r.id}" type="button" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Verify</button>
+                            <button data-reject-rec="${r.id}" type="button" class="py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold">Reject</button>
+                          </div>
+                        </div>
+                      `;
+                    })
+                    .join('')
+            }
+          </section>
+
+          <section class="bg-white rounded-3xl p-4 border border-slate-200/80 space-y-3 text-xs">
+            <h3 class="text-sm font-extrabold text-slate-900">Loan Requests &amp; Disbursements (${pendingLoans.length + approvedLoans.length})</h3>
+            ${
+              pendingLoans.length + approvedLoans.length === 0
+                ? `<p class="text-[11px] text-slate-400">No pending or awaiting-disbursement loans.</p>`
+                : [...pendingLoans, ...approvedLoans]
+                    .map((l) => {
+                      const m = state.members.find((x) => x.id === l.memberId) || { name: 'Member' };
+                      return `
+                        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                          <div class="flex justify-between items-start gap-2">
+                            <div>
+                              <p class="font-extrabold text-slate-900">${escapeHtml(m.name)} · ${escapeHtml(l.type)} Loan (${formatRs(l.principal)})</p>
+                              <p class="text-[10px] text-slate-500">${escapeHtml(l.purpose || '')} · Status: <b>${escapeHtml(l.status)}</b></p>
+                            </div>
+                          </div>
+                          <div class="grid grid-cols-2 gap-2">
+                            ${
+                              l.status === 'PENDING'
+                                ? `<button data-approve-loan="${l.id}" type="button" class="py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold">Approve</button>`
+                                : `<button data-disburse-loan="${l.id}" type="button" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Disburse Now</button>`
+                            }
+                            <button data-reject-loan="${l.id}" type="button" class="py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold">Decline</button>
+                          </div>
+                        </div>
+                      `;
+                    })
+                    .join('')
+            }
+          </section>
+        `
+            : sub === 'members'
+            ? `
+          <section class="bg-white rounded-3xl p-4 border border-slate-200/80 space-y-3 text-xs">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold text-slate-900">Members (${state.members.length})</h3>
+              <button id="openAddMemberBtn" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white font-bold text-[11px]">➕ Add Member</button>
+            </div>
+            <div class="space-y-2">
+              ${state.members
+                .map((m) => `
+                  <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/70 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <p class="font-extrabold text-slate-900 truncate">${escapeHtml(m.name)} <span class="text-[10px] text-slate-500">(@${escapeHtml(m.username)})</span></p>
+                      <p class="text-[10px] text-slate-500 truncate">${escapeHtml(m.email || '')} · ${m.active ? 'Active' : 'Exited'}</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      ${
+                        user.role === 'ADMIN' && m.id !== user.id
+                          ? `<select data-role-member="${m.id}" class="p-1.5 rounded-xl border border-slate-200 bg-white text-[10px] font-bold">
+                              <option value="MEMBER" ${m.role === 'MEMBER' ? 'selected' : ''}>MEMBER</option>
+                              <option value="CO_ADMIN" ${m.role === 'CO_ADMIN' ? 'selected' : ''}>CO_ADMIN</option>
+                              <option value="ADMIN" ${m.role === 'ADMIN' ? 'selected' : ''}>ADMIN</option>
+                            </select>`
+                          : `<span class="px-2 py-0.5 rounded-lg bg-slate-200 text-slate-700 text-[9px] font-extrabold">${escapeHtml(m.role)}</span>`
+                      }
+                      <button data-edit-member="${m.id}" type="button" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 text-indigo-800 font-bold text-[10px]">Edit</button>
+                      ${
+                        m.pinResetRequested
+                          ? `<button data-reset-pin-member="${m.id}" type="button" class="px-2.5 py-1.5 rounded-xl bg-amber-100 text-amber-900 font-bold text-[10px]">Reset PIN</button>`
+                          : ''
+                      }
+                    </div>
+                  </div>
+                `)
+                .join('')}
+            </div>
+          </section>
+        `
+            : `
+          <form id="groupBrandingForm" class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs space-y-2.5 text-xs">
+            <h3 class="text-sm font-extrabold text-slate-900">🏛️ Group Branding</h3>
+            <input id="settingGroupName" type="text" value="${escapeHtml(state.groupName)}" class="w-full p-3 rounded-2xl bg-slate-50 border border-slate-200/80 font-bold" required />
+            <input id="settingGroupSubtitle" type="text" value="${escapeHtml(state.groupSubtitle || '')}" class="w-full p-3 rounded-2xl bg-slate-50 border border-slate-200/80" />
+            <div class="flex items-center gap-2">
+              <label for="groupLogoFileInput" class="px-3 py-2 rounded-xl bg-indigo-50 text-indigo-800 font-bold cursor-pointer">Upload Logo</label>
+              <input id="groupLogoFileInput" type="file" accept="image/*" class="hidden" />
+              ${state.groupLogo ? `<button id="removeGroupLogoBtn" type="button" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-700 font-bold">Remove Logo</button>` : ''}
+            </div>
+            <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white font-bold">Save Branding</button>
+          </form>
+
+          <form id="groupRulesForm" class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs space-y-3 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5"><span>⚙️</span><span>Cooperative Rules</span></h3>
+              <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white font-bold text-[11px]">Save Rules</button>
+            </div>
             <div class="grid grid-cols-2 gap-2.5">
               <div>
-                <label class="text-[11px] text-slate-500 font-medium">Monthly Deposit (Rs.)</label>
-                <input id="ruleDeposit" type="number" value="${state.rules.monthlyDepositAmount}" class="w-full mt-1 p-3 rounded-2xl bg-slate-50/90 border border-slate-200/80 font-extrabold text-slate-900" />
+                <label class="font-bold text-slate-600">Monthly Saving (Rs.)</label>
+                <input id="ruleDeposit" type="number" min="100" value="${state.rules.monthlyDepositAmount}" class="w-full mt-1 p-2.5 rounded-xl bg-slate-50 border border-slate-200 font-bold" />
               </div>
               <div>
-                <label class="text-[11px] text-slate-500 font-medium">Monthly Meeting Day (BS)</label>
-                <select id="ruleMeetingDay" class="w-full mt-1 p-3 rounded-2xl bg-slate-50/90 border border-slate-200/80 font-extrabold text-slate-900">
+                <label class="font-bold text-slate-600">Meeting Day (BS)</label>
+                <select id="ruleMeetingDay" class="w-full mt-1 p-2.5 rounded-xl bg-slate-50 border border-slate-200 font-bold">
                   ${(() => {
-                    const curY = Number(state.currentBsYear) || 2083;
-                    const curM = Number(state.currentBsMonthIndex) || 0;
-                    const curDays = (BS_MONTH_DAYS_BY_YEAR[curY] && BS_MONTH_DAYS_BY_YEAR[curY][curM]) || 30;
-                    const nextM = (curM + 1) % 12;
-                    const nextY = curM === 11 ? curY + 1 : curY;
-                    const nextDays = (BS_MONTH_DAYS_BY_YEAR[nextY] && BS_MONTH_DAYS_BY_YEAR[nextY][nextM]) || 30;
-                    const curLabel = `${BS_MONTHS[curM]} ${curY}`;
-                    const nextLabel = `${BS_MONTHS[nextM]} ${nextY}`;
-                    const curOpts = Array.from({ length: curDays }, (_, i) => i + 1)
-                      .map((d) => `<option value="${d}" ${Number(state.rules.meetingDayBs) === d ? 'selected' : ''}>${curLabel} - Day ${d}</option>`)
-                      .join('');
-                    const nextOpts = Array.from({ length: nextDays }, (_, i) => i + 1)
-                      .map((d) => `<option value="${d}">${nextLabel} - Day ${d}</option>`)
-                      .join('');
-                    return `<optgroup label="This Month (${curLabel})">${curOpts}</optgroup><optgroup label="Next Month (${nextLabel})">${nextOpts}</optgroup>`;
+                    const curM = BS_MONTHS[state.currentBsMonthIndex] || BS_MONTHS[0];
+                    const nextM = BS_MONTHS[(state.currentBsMonthIndex + 1) % 12] || BS_MONTHS[0];
+                    const curDays = (BS_MONTH_DAYS_BY_YEAR[state.currentBsYear] && BS_MONTH_DAYS_BY_YEAR[state.currentBsYear][state.currentBsMonthIndex]) || 30;
+                    const nextYear = state.currentBsMonthIndex === 11 ? state.currentBsYear + 1 : state.currentBsYear;
+                    const nextMIdx = (state.currentBsMonthIndex + 1) % 12;
+                    const nextDays = (BS_MONTH_DAYS_BY_YEAR[nextYear] && BS_MONTH_DAYS_BY_YEAR[nextYear][nextMIdx]) || 30;
+                    let opts = `<optgroup label="This Month (${curM} ${state.currentBsYear})">`;
+                    for (let d = 1; d <= curDays; d++) {
+                      opts += `<option value="${d}" ${Number(state.rules.meetingDayBs) === d ? 'selected' : ''}>${curM} ${d}</option>`;
+                    }
+                    opts += `</optgroup><optgroup label="Next Month (${nextM} ${nextYear})">`;
+                    for (let d = 1; d <= nextDays; d++) {
+                      opts += `<option value="${d}">${nextM} ${d}</option>`;
+                    }
+                    opts += `</optgroup>`;
+                    return opts;
                   })()}
                 </select>
               </div>
               <div>
-                <label class="text-[11px] text-slate-500 font-medium">Max Normal Loan (Rs.)</label>
-                <input id="ruleMaxGenLoan" type="number" value="${state.rules.maxGeneralLoan}" class="w-full mt-1 p-3 rounded-2xl bg-slate-50/90 border border-slate-200/80 font-extrabold text-slate-900" />
+                <label class="font-bold text-slate-600">Max Normal Loan (Rs.)</label>
+                <input id="ruleMaxGenLoan" type="number" min="1000" value="${state.rules.maxGeneralLoan}" class="w-full mt-1 p-2.5 rounded-xl bg-slate-50 border border-slate-200 font-bold" />
               </div>
               <div>
-                <label class="text-[11px] text-slate-500 font-medium">Max Emergency Loan (Rs.)</label>
-                <input id="ruleMaxEmgLoan" type="number" value="${state.rules.maxEmergencyLoan}" class="w-full mt-1 p-3 rounded-2xl bg-slate-50/90 border border-slate-200/80 font-extrabold text-slate-900" />
+                <label class="font-bold text-slate-600">Max Emergency Loan (Rs.)</label>
+                <input id="ruleMaxEmgLoan" type="number" min="500" value="${state.rules.maxEmergencyLoan}" class="w-full mt-1 p-2.5 rounded-xl bg-slate-50 border border-slate-200 font-bold" />
+              </div>
+              <div>
+                <label class="font-bold text-slate-600">Normal Interest (%)</label>
+                <input id="ruleGenRate" type="number" step="0.1" min="0" value="${state.rules.generalInterestRate}" class="w-full mt-1 p-2.5 rounded-xl bg-slate-50 border border-slate-200 font-bold" />
+              </div>
+              <div>
+                <label class="font-bold text-slate-600">Emergency Interest (%)</label>
+                <input id="ruleEmgRate" type="number" step="0.1" min="0" value="${state.rules.emergencyInterestRate}" class="w-full mt-1 p-2.5 rounded-xl bg-slate-50 border border-slate-200 font-bold" />
+              </div>
+              <div>
+                <label class="font-bold text-slate-600">Emergency Grace (Days)</label>
+                <input id="ruleGraceDays" type="number" min="0" value="${state.rules.emergencyGraceDays}" class="w-full mt-1 p-2.5 rounded-xl bg-slate-50 border border-slate-200 font-bold" />
               </div>
             </div>
-            <div class="grid grid-cols-3 gap-2">
-              <div>
-                <label class="text-[11px] text-slate-500 font-medium">Normal Rate %</label>
-                <input id="ruleGenRate" type="number" step="0.1" value="${state.rules.generalInterestRate}" class="w-full mt-1 p-3 rounded-2xl bg-slate-50/90 border border-slate-200/80 font-extrabold text-slate-900" />
-              </div>
-              <div>
-                <label class="text-[11px] text-slate-500 font-medium">Emg. Rate %</label>
-                <input id="ruleEmgRate" type="number" step="0.1" value="${state.rules.emergencyInterestRate}" class="w-full mt-1 p-3 rounded-2xl bg-slate-50/90 border border-slate-200/80 font-extrabold text-slate-900" />
-              </div>
-              <div>
-                <label class="text-[11px] text-slate-500 font-medium">Emg. Free Days</label>
-                <input id="ruleGraceDays" type="number" value="${state.rules.emergencyGraceDays}" class="w-full mt-1 p-3 rounded-2xl bg-slate-50/90 border border-slate-200/80 font-extrabold text-slate-900" />
-              </div>
-            </div>
-            <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] hover:opacity-95 text-white font-bold text-xs shadow-md shadow-indigo-500/20 transition">Update Rules</button>
           </form>
 
+          <section class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs space-y-2.5 text-xs">
+            <h3 class="text-sm font-extrabold text-slate-900">📅 Cycle &amp; Archive</h3>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="advanceBsMonthBtn" type="button" class="py-2.5 px-3 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-extrabold">Close Month (${getCurrentBsMonthLabel()})</button>
+              <button id="closeFiscalYearBtn" type="button" class="py-2.5 px-3 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold">Close Fiscal Year (${state.currentBsYear})</button>
+            </div>
+            <button id="adminSettingsDirectAdjustBtn" type="button" class="w-full py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold">⚖️ Direct Balance Adjustment</button>
+          </section>
+
           <section class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs space-y-3 text-xs">
-            <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5"><span>📅</span><span>Cycle &amp; Fiscal Year Close</span></h3>
-            <div class="grid grid-cols-2 gap-2.5">
-              <button id="advanceBsMonthBtn" type="button" class="py-3 rounded-2xl bg-[#f59e0b] hover:bg-amber-600 text-white font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-2xs transition">
-                <span>⏭️</span>
-                <span>Close Month</span>
-              </button>
-              <button id="closeFiscalYearBtn" type="button" class="py-3 rounded-2xl bg-[#be123c] hover:bg-rose-800 text-white font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-2xs transition">
-                <span>📕</span>
-                <span>Close Fiscal Year</span>
-              </button>
+            <h3 class="text-sm font-extrabold text-slate-900">💵 Shared Income &amp; Group Expenses</h3>
+            <form id="addIncomeForm" class="flex gap-2">
+              <input id="incTitle" type="text" placeholder="Income source..." class="flex-1 p-2.5 rounded-xl bg-slate-50 border border-slate-200" required />
+              <input id="incAmount" type="number" min="1" placeholder="Rs." class="w-24 p-2.5 rounded-xl bg-slate-50 border border-slate-200 font-bold" required />
+              <button type="submit" class="px-3 py-2 rounded-xl bg-emerald-600 text-white font-bold">+ Inc</button>
+            </form>
+            <form id="addExpenseForm" class="flex gap-2">
+              <input id="expTitle" type="text" placeholder="Expense reason..." class="flex-1 p-2.5 rounded-xl bg-slate-50 border border-slate-200" required />
+              <input id="expAmount" type="number" min="1" placeholder="Rs." class="w-24 p-2.5 rounded-xl bg-slate-50 border border-slate-200 font-bold" required />
+              <button type="submit" class="px-3 py-2 rounded-xl bg-rose-600 text-white font-bold">+ Exp</button>
+            </form>
+          </section>
+
+          <section class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs space-y-2.5 text-xs">
+            <h3 class="text-sm font-extrabold text-slate-900">☁️ Cloud Sync &amp; Live Export</h3>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="openFirebaseConfigBtn" type="button" class="py-2.5 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-extrabold">${isCloudReady ? '🔌 Update Firebase' : '🔌 Connect Firebase'}</button>
+              <button id="exportJsonBtn" type="button" class="py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold">⬇️ Export JSON</button>
             </div>
-
-            <button id="adminSettingsDirectAdjustBtn" type="button" class="w-full py-3 rounded-2xl bg-indigo-50/90 hover:bg-indigo-100 text-indigo-800 font-extrabold text-xs flex items-center justify-center gap-1.5 transition">
-              <span>⚖️</span>
-              <span>Direct Member Balance Adjustment (With Remarks)</span>
-            </button>
-
-            <div class="grid grid-cols-2 gap-2.5 pt-0.5">
-              <form id="addIncomeForm" class="p-3 rounded-2xl bg-emerald-50/75 border border-emerald-200/70 space-y-2">
-                <p class="text-[11px] font-extrabold text-emerald-800">+ Shared Income</p>
-                <input id="incTitle" type="text" placeholder="Title" class="w-full p-2.5 rounded-xl bg-white border border-emerald-200/80 text-xs font-medium" required />
-                <input id="incAmount" type="number" placeholder="Rs." class="w-full p-2.5 rounded-xl bg-white border border-emerald-200/80 text-xs font-bold" required />
-                <button type="submit" class="w-full py-2.5 rounded-xl bg-[#047857] hover:bg-emerald-800 text-white font-extrabold text-xs">Add</button>
-              </form>
-
-              <form id="addExpenseForm" class="p-3 rounded-2xl bg-rose-50/75 border border-rose-200/70 space-y-2">
-                <p class="text-[11px] font-extrabold text-rose-800">- Group Expense</p>
-                <input id="expTitle" type="text" placeholder="Title" class="w-full p-2.5 rounded-xl bg-white border border-rose-200/80 text-xs font-medium" required />
-                <input id="expAmount" type="number" placeholder="Rs." class="w-full p-2.5 rounded-xl bg-white border border-rose-200/80 text-xs font-bold" required />
-                <button type="submit" class="w-full py-2.5 rounded-xl bg-[#be123c] hover:bg-rose-800 text-white font-extrabold text-xs">Deduct</button>
-              </form>
-            </div>
+            ${
+              user.role === 'ADMIN'
+                ? `<button id="downloadLiveHtmlBtn" type="button" class="w-full py-2.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-extrabold">📄 Download Pre-Configured Live HTML</button>`
+                : ''
+            }
+            <label for="importJsonInput" class="block w-full py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-center text-slate-700 font-bold cursor-pointer">⬆️ Restore JSON Snapshot</label>
+            <input id="importJsonInput" type="file" accept=".json" class="hidden" />
+            ${
+              user.role === 'ADMIN'
+                ? `<button id="freshResetDataBtn" type="button" class="w-full py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold">🗑️ Fresh Start / Reset Financial Data</button>`
+                : ''
+            }
           </section>
 
           ${renderClosedArchivesBlock(
             fyClosures,
             monthClosures,
             totalClosedCount,
-            'No fiscal year closed yet. Close Fiscal Year above to archive.',
-            'No monthly cycle closed yet. Close Month above to log.'
+            'No fiscal year closed yet.',
+            'No monthly cycle closed yet.'
           )}
-
-          <section class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs space-y-3 text-xs">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5"><span>☁️</span><span>Cloud Sync &amp; Live Export</span></h3>
-              <span class="px-2.5 py-1 rounded-full ${isCloudReady ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'} text-[10px] font-extrabold uppercase">
-                ${isCloudReady ? cloudSyncStatus : 'LOCAL ONLY'}
-              </span>
-            </div>
-
-            <div class="${user.role === 'ADMIN' ? 'grid grid-cols-2 gap-2.5' : ''}">
-              <button id="openFirebaseConfigBtn" type="button" class="w-full py-3 px-2 rounded-2xl bg-indigo-50/90 hover:bg-indigo-100 text-indigo-800 font-extrabold text-[11px] flex items-center justify-center gap-1.5">
-                <span>🔌</span>
-                <span>Configure Firebase</span>
-              </button>
-              ${
-                user.role === 'ADMIN'
-                  ? `<button id="downloadLiveHtmlBtn" type="button" class="py-3 px-2 rounded-2xl bg-emerald-50/90 hover:bg-emerald-100 text-emerald-800 font-extrabold text-[11px] flex items-center justify-center gap-1.5">
-                      <span>🌐</span>
-                      <span>Live HTML</span>
-                    </button>`
-                  : ''
-              }
-            </div>
-
-            <div class="grid grid-cols-2 gap-2.5">
-              <button id="exportJsonBtn" type="button" class="py-3 px-2 rounded-2xl bg-slate-100 hover:bg-slate-200/80 text-slate-800 font-extrabold text-[11px] flex items-center justify-center gap-1.5">
-                <span>📥</span>
-                <span>JSON Backup</span>
-              </button>
-              <label for="importJsonInput" class="py-3 px-2 rounded-2xl bg-slate-100 hover:bg-slate-200/80 text-slate-800 font-extrabold text-[11px] flex items-center justify-center gap-1.5 cursor-pointer">
-                <span>📤</span>
-                <span>Restore JSON</span>
-              </label>
-              <input id="importJsonInput" type="file" accept=".json" class="hidden" />
-            </div>
-
-            ${
-              user.role === 'ADMIN'
-                ? `<button id="freshResetDataBtn" type="button" class="w-full py-3 px-3 rounded-2xl bg-rose-50 hover:bg-rose-100 border border-rose-200/80 text-rose-700 font-extrabold text-[11px] flex items-center justify-center gap-1.5 transition">
-                    <span>🗑️</span>
-                    <span>Fresh Start / Reset All Financial Data (Keep Members &amp; Firebase)</span>
-                  </button>`
-                : ''
-            }
-          </section>
         `
         }
       `;
     }
 
-    // =========================================================================
-    // 6. MODALS
-    // =========================================================================
     function openProfileModal(user) {
       openModal(`
-        <div class="space-y-4 text-xs">
+        <div class="space-y-3 text-xs">
           <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-            <h3 class="text-base font-extrabold text-slate-900">My Profile &amp; Security</h3>
+            <h3 class="text-base font-extrabold text-slate-900">👤 My Profile</h3>
             <button onclick="closeModal()" class="text-slate-400 text-xl font-bold">&times;</button>
           </div>
-
           <div class="flex items-center gap-3">
             ${
               user.avatar
-                ? `<img src="${user.avatar}" class="w-14 h-14 rounded-full object-cover border border-slate-200" />`
-                : `<div class="w-14 h-14 rounded-full bg-indigo-100 text-indigo-800 font-extrabold text-lg flex items-center justify-center">${user.name.charAt(0).toUpperCase()}</div>`
+                ? `<img id="profAvatarImg" src="${user.avatar}" class="w-14 h-14 rounded-full object-cover border border-slate-200" />`
+                : `<div class="w-14 h-14 rounded-full bg-indigo-100 text-indigo-800 font-extrabold text-lg flex items-center justify-center">${(user.name || 'M').charAt(0).toUpperCase()}</div>`
             }
-            <div class="space-y-1">
-              <p class="font-extrabold text-sm text-slate-900">${escapeHtml(user.name)} (@${escapeHtml(user.username)})</p>
-              <label for="profileAvatarFile" class="inline-block px-3 py-1 rounded-xl bg-indigo-50 text-indigo-800 font-bold text-[10px] cursor-pointer">Change Photo</label>
-              <input id="profileAvatarFile" type="file" accept="image/*" class="hidden" />
+            <div>
+              <label for="profAvatarFile" class="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-800 font-bold cursor-pointer">📷 Change Photo</label>
+              <input id="profAvatarFile" type="file" accept="image/*" class="hidden" />
             </div>
           </div>
-
-          <form id="profileUpdateForm" class="space-y-2.5">
+          <form id="profileForm" class="space-y-2.5">
             <div>
               <label class="font-bold text-slate-600">Full Name</label>
               <input id="profName" type="text" value="${escapeHtml(user.name)}" class="w-full mt-1 p-2.5 rounded-xl border border-slate-200 font-bold" required />
@@ -3348,8 +3529,8 @@
                 <input id="profPhone" type="text" value="${escapeHtml(user.phone || '')}" class="w-full mt-1 p-2.5 rounded-xl border border-slate-200" />
               </div>
               <div>
-                <label class="font-bold text-slate-600">Date of Birth (BS)</label>
-                <input id="profDobBs" type="text" value="${escapeHtml(user.dobBs || '')}" placeholder="2050-05-15" class="w-full mt-1 p-2.5 rounded-xl border border-slate-200" />
+                <label class="font-bold text-slate-600">DOB in BS</label>
+                <input id="profDobBs" type="text" value="${escapeHtml(user.dobBs || '')}" placeholder="2052-04-12" class="w-full mt-1 p-2.5 rounded-xl border border-slate-200" />
               </div>
             </div>
             <div>
@@ -3357,40 +3538,40 @@
               <input id="profEmail" type="email" value="${escapeHtml(user.email || '')}" class="w-full mt-1 p-2.5 rounded-xl border border-slate-200" />
             </div>
             <div>
-              <label class="font-bold text-slate-600">Security PIN (4–6 digits, leave blank to keep current)</label>
-              <input id="profPin" type="password" inputmode="numeric" maxlength="6" value="" placeholder="••••" class="w-full mt-1 p-2.5 rounded-xl border border-slate-200 font-bold tracking-widest" />
+              <label class="font-bold text-slate-600">New PIN / Password (optional)</label>
+              <input id="profNewPin" type="password" minlength="4" placeholder="Leave blank to keep current" class="w-full mt-1 p-2.5 rounded-xl border border-slate-200 font-bold tracking-widest" />
             </div>
-            <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white font-bold">Save Profile Changes</button>
+            <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white font-bold">Save Profile</button>
           </form>
-
-          <button id="logoutBtn" type="button" class="w-full py-3 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">Sign Out</button>
+          <button id="logoutBtn" type="button" class="w-full py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold">🚪 Sign Out</button>
         </div>
       `);
 
-      document.getElementById('profileAvatarFile').onchange = async (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const dataUrl = await compressImageFile(file, 240);
-        if (dataUrl) {
-          await commitCloudMutation((draft) => {
-            const m = draft.members.find((x) => x.id === user.id);
-            if (m) {
-              m.avatar = dataUrl;
-              m.updatedAt = Date.now();
+      const avatarInput = document.getElementById('profAvatarFile');
+      if (avatarInput) {
+        avatarInput.onchange = async (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const dataUrl = await compressImageFile(file, 240);
+          if (dataUrl) {
+            const ok = await commitCloudMutation((draft) => {
+              const m = draft.members.find((x) => x.id === user.id);
+              if (m) m.avatar = dataUrl;
+            }, 'Profile photo updated!');
+            if (ok) {
+              closeModal();
+              render();
             }
-          }, 'Profile photo saved to cloud!');
-          const updatedUser = getCurrentUser() || user;
-          openProfileModal(updatedUser);
-          render();
-        }
-      };
+          }
+        };
+      }
 
-      document.getElementById('profileUpdateForm').onsubmit = async (e) => {
+      document.getElementById('profileForm').onsubmit = async (e) => {
         e.preventDefault();
         const submitBtn = e.target.querySelector('button[type="submit"]');
-        const newPin = document.getElementById('profPin').value.trim();
+        const newPin = document.getElementById('profNewPin').value.trim();
         if (newPin && newPin.length < 4) {
-          showToast('PIN must be at least 4 digits.', 'error');
+          showToast('PIN must be at least 4 characters.', 'error');
           return;
         }
         const nextName = document.getElementById('profName').value.trim() || user.name;
@@ -3972,7 +4153,12 @@
         community: renderCommunity,
         admin: renderAdmin
       };
-      mainEl.innerHTML = (tabRenderers[state.activeTab] || renderHome)(user);
+      try {
+        mainEl.innerHTML = (tabRenderers[state.activeTab] || renderHome)(user);
+      } catch (renderErr) {
+        console.error('Tab render error:', renderErr);
+        mainEl.innerHTML = `<div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold">Render error: ${escapeHtml(renderErr.message || 'Unknown error')}</div>`;
+      }
 
       bindAppEvents(user);
     }
@@ -4049,6 +4235,9 @@
           }, `Primary Admin created in Firestore! Welcome, ${name}.`);
 
           if (ok) {
+            if (document.activeElement && typeof document.activeElement.blur === 'function') {
+              document.activeElement.blur();
+            }
             state.currentUserId = adminId;
             state.activeTab = 'home';
             render();
