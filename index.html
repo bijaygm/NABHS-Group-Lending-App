@@ -603,6 +603,43 @@
         }
       }
 
+      // Sync member_emails/{email} lookup docs for strict Firestore Security Rules
+      const emailRef = docRef.collection('member_emails');
+      const prevMembers = Array.isArray(prevDraft && prevDraft.members) ? prevDraft.members : [];
+      const nextMembers = Array.isArray(nextDraft && nextDraft.members) ? nextDraft.members : [];
+      const prevEmailMap = new Map();
+      prevMembers.forEach((m) => {
+        const em = String((m && m.email) || '').trim().toLowerCase();
+        if (em) prevEmailMap.set(em, { active: Boolean(m.active), role: m.role || 'MEMBER', memberId: m.id || '' });
+      });
+      const nextEmailMap = new Map();
+      nextMembers.forEach((m) => {
+        const em = String((m && m.email) || '').trim().toLowerCase();
+        if (em) nextEmailMap.set(em, { active: Boolean(m.active), role: m.role || 'MEMBER', memberId: m.id || '' });
+      });
+
+      for (const [em, entry] of nextEmailMap.entries()) {
+        const prevEntry = prevEmailMap.get(em);
+        if (!prevEntry || prevEntry.active !== entry.active || prevEntry.role !== entry.role || prevEntry.memberId !== entry.memberId) {
+          batch.set(emailRef.doc(em), entry, { merge: false });
+          opsCount += 1;
+          if (opsCount >= 400) {
+            await batch.commit();
+            opsCount = 0;
+          }
+        }
+      }
+      for (const [em] of prevEmailMap.entries()) {
+        if (!nextEmailMap.has(em)) {
+          batch.delete(emailRef.doc(em));
+          opsCount += 1;
+          if (opsCount >= 400) {
+            await batch.commit();
+            opsCount = 0;
+          }
+        }
+      }
+
       await flushBatch();
     }
 
@@ -1850,10 +1887,6 @@
                 <div>
                   <label class="block font-bold text-slate-700 mb-1">Security PIN / Password (min 6 chars)</label>
                   <input id="setupAdminPin" type="password" minlength="6" placeholder="••••••" class="w-full p-3 rounded-2xl bg-slate-100/90 border border-slate-200/80 font-extrabold tracking-widest" required />
-                </div>
-                <div>
-                  <label class="block font-bold text-slate-700 mb-1">Security PIN (4–6 digits)</label>
-                  <input id="setupAdminPin" type="password" inputmode="numeric" minlength="4" maxlength="6" placeholder="••••" class="w-full p-3 rounded-2xl bg-slate-100/90 border border-slate-200/80 font-extrabold tracking-widest" required />
                 </div>
                 <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white font-bold text-sm shadow-lg">
                   Create Admin in Firestore
