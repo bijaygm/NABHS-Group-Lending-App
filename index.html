@@ -398,8 +398,10 @@
 
     function getFirebaseAppInstance() {
       if (!hasValidFirebaseConfig(state.firebaseConfig) || typeof firebase === 'undefined') return null;
-      if (!state.firebaseConfig.authDomain && state.firebaseConfig.projectId) {
-        state.firebaseConfig.authDomain = `${state.firebaseConfig.projectId.trim()}.firebaseapp.com`;
+      const cleanProjectId = state.firebaseConfig.projectId.trim();
+      const rawAuthDomain = String(state.firebaseConfig.authDomain || '').trim();
+      if (!rawAuthDomain || rawAuthDomain.includes('://')) {
+        state.firebaseConfig.authDomain = `${cleanProjectId}.firebaseapp.com`;
       }
       if (!firebase.apps.length) {
         firebase.initializeApp(state.firebaseConfig);
@@ -964,6 +966,22 @@
         render();
       } catch (err) {
         if (err && err.code === 'auth/popup-closed-by-user') return;
+        const code = err && err.code ? err.code : '';
+        if (
+          code === 'auth/popup-blocked' ||
+          code === 'auth/operation-not-supported-in-this-environment' ||
+          code === 'auth/web-storage-unsupported'
+        ) {
+          try {
+            const provider = new firebase.auth.GoogleAuthProvider();
+            provider.setCustomParameters({ prompt: 'select_account' });
+            await firebase.auth().signInWithRedirect(provider);
+            return;
+          } catch (redirErr) {
+            showToast(`Google Sign-In failed: ${redirErr && redirErr.message ? redirErr.message : 'Redirect failed'}`, 'error');
+            return;
+          }
+        }
         const msg = err && err.message ? err.message : 'Google Sign-In failed';
         showToast(`Google Sign-In failed: ${msg}`, 'error');
       }
