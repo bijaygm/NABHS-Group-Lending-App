@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en" __gcrremoteframetoken="fb728457a4cc399de23b4769b67027f2"><head>
+<html lang="en">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>NABHS — Cooperative Saving &amp; Loan System</title>
@@ -8,9 +9,9 @@
   <meta name="apple-mobile-web-app-title" content="NABHS">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#071936">
-  <link id="appleTouchIconLink" rel="apple-touch-icon" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20192%20192%22%20width%3D%22192%22%20height%3D%22192%22%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22192%22%20height%3D%22192%22%20rx%3D%2244%22%20fill%3D%22%23071936%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M96%2022L38%2046V92C38%20131.5%2062.7%20165.6%2096%20176C129.3%20165.6%20154%20131.5%20154%2092V46L96%2022Z%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%2211%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M56%20118L82%2092L102%20110L136%2070%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%2211%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M116%2070H136V90%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2211%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22%2F%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E">
-  <link id="pwaManifestLink" rel="manifest" href="blob:https://bijaygm.github.io/0cec1cb7-6661-4540-a196-b268b206a7de" data-blob-url="blob:https://bijaygm.github.io/0cec1cb7-6661-4540-a196-b268b206a7de">
-  <script src="https://apis.google.com/_/scs/abc-static/_/js/k=gapi.lb.en.smUXTMp7CeY.O/m=gapi_iframes/rt=j/sv=1/d=1/ed=1/rs=AHpOoo_-UMASGI-dbLvJPxfO6N46l3l46A/cb=gapi.loaded_0?le=scs" async=""></script><script src="https://cdn.tailwindcss.com"></script>
+  <link id="appleTouchIconLink" rel="apple-touch-icon" href="">
+  <link id="pwaManifestLink" rel="manifest" href="">
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
@@ -18,6 +19,8 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <!-- Client-side OCR for Automatic Receipt Reading -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     body {
       font-family: 'Inter', sans-serif;
@@ -63,221 +66,13 @@
       }
     }
   </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.left-1\/2{left:50%}.top-4{top:1rem}.bottom-0{bottom:0px}.bottom-20{bottom:5rem}.right-4{right:1rem}.top-0{top:0px}.z-50{z-index:50}.z-30{z-index:30}.mb-1{margin-bottom:0.25rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-16{height:4rem}.h-4{height:1rem}.h-4\/5{height:80%}.h-8{height:2rem}.h-1\.5{height:0.375rem}.h-9{height:2.25rem}.h-full{height:100%}.h-11{height:2.75rem}.h-3\.5{height:0.875rem}.max-h-\[90vh\]{max-height:90vh}.min-h-screen{min-height:100vh}.w-\[92\%\]{width:92%}.w-full{width:100%}.w-16{width:4rem}.w-4{width:1rem}.w-4\/5{width:80%}.w-8{width:2rem}.w-9{width:2.25rem}.w-11{width:2.75rem}.w-3\.5{width:0.875rem}.w-24{width:6rem}.min-w-0{min-width:0px}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}@keyframes spin{to{transform:rotate(360deg)}}.animate-spin{animation:spin 1s linear infinite}.cursor-not-allowed{cursor:not-allowed}.cursor-pointer{cursor:pointer}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-0\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.125rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.125rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.overflow-x-hidden{overflow-x:hidden}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-\[2rem\]{border-radius:2rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded-3xl{border-radius:1.5rem}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-t-3xl{border-top-left-radius:1.5rem;border-top-right-radius:1.5rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-indigo-200\/80{border-color:rgb(199 210 254 / 0.8)}.border-rose-200\/80{border-color:rgb(254 205 211 / 0.8)}.border-sky-400\/20{border-color:rgb(56 189 248 / 0.2)}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/80{border-color:rgb(226 232 240 / 0.8)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-amber-200\/80{border-color:rgb(253 230 138 / 0.8)}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105 / var(--tw-border-opacity, 1))}.border-emerald-600{--tw-border-opacity:1;border-color:rgb(5 150 105 / var(--tw-border-opacity, 1))}.border-amber-200\/70{border-color:rgb(253 230 138 / 0.7)}.border-emerald-200\/70{border-color:rgb(167 243 208 / 0.7)}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254 / var(--tw-border-opacity, 1))}.border-indigo-200\/70{border-color:rgb(199 210 254 / 0.7)}.border-rose-200\/70{border-color:rgb(254 205 211 / 0.7)}.border-sky-200\/80{border-color:rgb(186 230 253 / 0.8)}.border-slate-200\/60{border-color:rgb(226 232 240 / 0.6)}.border-slate-200\/70{border-color:rgb(226 232 240 / 0.7)}.border-emerald-200\/60{border-color:rgb(167 243 208 / 0.6)}.border-indigo-500{--tw-border-opacity:1;border-color:rgb(99 102 241 / var(--tw-border-opacity, 1))}.bg-slate-200\/70{background-color:rgb(226 232 240 / 0.7)}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-900\/50{background-color:rgb(15 23 42 / 0.5)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-\[\#071936\]{--tw-bg-opacity:1;background-color:rgb(7 25 54 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-100\/90{background-color:rgb(241 245 249 / 0.9)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-emerald-800{--tw-bg-opacity:1;background-color:rgb(6 95 70 / var(--tw-bg-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-50\/70{background-color:rgb(255 251 235 / 0.7)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-emerald-50\/70{background-color:rgb(236 253 245 / 0.7)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.bg-indigo-50\/70{background-color:rgb(238 242 255 / 0.7)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-rose-50\/70{background-color:rgb(255 241 242 / 0.7)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-slate-200\/80{background-color:rgb(226 232 240 / 0.8)}.bg-slate-50\/90{background-color:rgb(248 250 252 / 0.9)}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-white\/15{background-color:rgb(255 255 255 / 0.15)}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-\[\#0f172a\]{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-\[\#4f46e5\]{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-50\/80{background-color:rgb(236 253 245 / 0.8)}.bg-indigo-50\/90{background-color:rgb(238 242 255 / 0.9)}.bg-slate-100\/80{background-color:rgb(241 245 249 / 0.8)}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.from-\[\#0f172a\]{--tw-gradient-from:#0f172a var(--tw-gradient-from-position);--tw-gradient-to:rgb(15 23 42 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#5b21b6\]{--tw-gradient-from:#5b21b6 var(--tw-gradient-from-position);--tw-gradient-to:rgb(91 33 182 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#1e1b4b\]{--tw-gradient-from:#1e1b4b var(--tw-gradient-from-position);--tw-gradient-to:rgb(30 27 75 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-indigo-50\/90{--tw-gradient-from:rgb(238 242 255 / 0.9) var(--tw-gradient-from-position);--tw-gradient-to:rgb(238 242 255 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-\[\#1e1b4b\]{--tw-gradient-to:rgb(30 27 75 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #1e1b4b var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-\[\#312e81\]{--tw-gradient-to:rgb(49 46 129 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #312e81 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-\[\#17153b\]{--tw-gradient-to:#17153b var(--tw-gradient-to-position)}.to-\[\#6d28d9\]{--tw-gradient-to:#6d28d9 var(--tw-gradient-to-position)}.to-\[\#4c1d95\]{--tw-gradient-to:#4c1d95 var(--tw-gradient-to-position)}.to-slate-50{--tw-gradient-to:#f8fafc var(--tw-gradient-to-position)}.p-0{padding:0px}.p-5{padding:1.25rem}.p-3\.5{padding:0.875rem}.p-6{padding:1.5rem}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-1\.5{padding:0.375rem}.p-1{padding:0.25rem}.px-4{padding-left:1rem;padding-right:1rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-8{padding-top:2rem;padding-bottom:2rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pt-3\.5{padding-top:0.875rem}.pt-1{padding-top:0.25rem}.pb-2{padding-bottom:0.5rem}.pb-0\.5{padding-bottom:0.125rem}.pt-0\.5{padding-top:0.125rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-\[9px\]{font-size:9px}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163 / var(--tw-text-opacity, 1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11 / var(--tw-text-opacity, 1))}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-700\/80{color:rgb(180 83 9 / 0.8)}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-emerald-600\/80{color:rgb(5 150 105 / 0.8)}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-indigo-200{--tw-text-opacity:1;color:rgb(199 210 254 / var(--tw-text-opacity, 1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-rose-600\/80{color:rgb(225 29 72 / 0.8)}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57 / var(--tw-text-opacity, 1))}.text-sky-200{--tw-text-opacity:1;color:rgb(186 230 253 / var(--tw-text-opacity, 1))}.text-sky-500{--tw-text-opacity:1;color:rgb(14 165 233 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.opacity-70{opacity:0.7}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-indigo-600\/25{--tw-shadow-color:rgb(79 70 229 / 0.25);--tw-shadow:var(--tw-shadow-colored)}.shadow-indigo-600\/30{--tw-shadow-color:rgb(79 70 229 / 0.3);--tw-shadow:var(--tw-shadow-colored)}.shadow-indigo-500\/20{--tw-shadow-color:rgb(99 102 241 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:bg-indigo-100:hover{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-100:hover{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.hover\:from-\[\#4c1d95\]:hover{--tw-gradient-from:#4c1d95 var(--tw-gradient-from-position);--tw-gradient-to:rgb(76 29 149 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-\[\#5b21b6\]:hover{--tw-gradient-to:#5b21b6 var(--tw-gradient-to-position)}.hover\:text-slate-800:hover{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.hover\:text-slate-900:hover{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.hover\:opacity-90:hover{opacity:0.9}.hover\:opacity-95:hover{opacity:0.95}.focus\:border-indigo-600:focus{--tw-border-opacity:1;border-color:rgb(79 70 229 / var(--tw-border-opacity, 1))}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}@media (min-width: 640px){.sm\:items-center{align-items:center}.sm\:rounded-3xl{border-radius:1.5rem}.sm\:p-4{padding:1rem}}</style><script src="https://apis.google.com/js/api.js?onload=__iframefcb965491" type="text/javascript" charset="UTF-8" gapi_processed="true"></script></head>
+</head>
 <body class="min-h-screen flex flex-col items-center bg-slate-200/70">
   <!-- Mobile App Shell -->
   <div id="appShell" class="w-full max-w-md min-h-screen bg-slate-50 shadow-xl flex flex-col relative overflow-x-hidden">
-    <div id="topbarContainer">
-        
-        <header class="sticky top-0 z-30 bg-white border-b border-slate-200/80 px-3.5 py-2.5 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5 min-w-0">
-            
-        <div class="w-9 h-9 rounded-2xl bg-[#071936] flex items-center justify-center shadow-sm border border-sky-400/20 shrink-0">
-          <svg viewBox="0 0 64 64" class="w-4/5 h-4/5" fill="none">
-            <path d="M32 6L12 14V30C12 43.5 20.5 55.2 32 59C43.5 55.2 52 43.5 52 30V14L32 6Z" stroke="url(#nabhsGrad)" stroke-width="4" stroke-linejoin="round"></path>
-            <path d="M18 39L27 30L34 36L46 22" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
-            <path d="M39 22H46V29" stroke="#facc15" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
-            <defs>
-              <linearGradient id="nabhsGrad" x1="12" y1="6" x2="52" y2="59" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#38bdf8"></stop>
-                <stop offset="1" stop-color="#4ade80"></stop>
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
-      
-            <div class="min-w-0">
-              <h1 class="text-sm font-extrabold text-slate-900 truncate leading-tight">NABHS Cooperative</h1>
-              <p class="text-[11px] font-medium text-slate-500 truncate">Mangsir 2083 · Day 22</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            
-        <button id="topbarLangToggleBtn" type="button" title="Switch Language (English / नेपाली)" class="px-2 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-[10px] font-bold text-slate-700 flex items-center gap-1">
-          <span>🇺🇸</span>
-          <span>EN</span>
-        </button>
-      
-            
-        <button id="topbarLiveCloudBtn" type="button" title="Live Cloud Auto-Synced" class="w-8 h-8 rounded-full border bg-sky-50 border-sky-200/80 hover:opacity-90 transition flex items-center justify-center">
-          <svg class="w-4 h-4 text-sky-500" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"></path>
-          </svg>
-        </button>
-      
-            <button id="topbarPinHomeBtn" type="button" title="Add NABHS to Home Screen" class="px-2 h-8 rounded-full bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 text-[10px] font-extrabold text-indigo-800 flex items-center gap-1 transition">
-              <span>📌</span>
-              <span>NABHS</span>
-            </button>
-            <button id="topbarNotifBtn" type="button" title="Notifications" class="relative w-8 h-8 rounded-full bg-amber-50 border border-amber-200/70 hover:bg-amber-100 flex items-center justify-center text-sm">
-              <span>🔔</span>
-              
-            </button>
-            <button id="openProfileBtn" type="button" title="My Profile" class="rounded-full hover:opacity-90">
-              <div class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-800 font-extrabold text-xs flex items-center justify-center border border-indigo-200">B</div>
-            </button>
-          </div>
-        </header>
-      </div>
-    <main id="mainContent" class="flex-1 px-4 pt-3.5 safe-pb space-y-4 overflow-y-auto">
-        <div class="grid grid-cols-3 gap-1 bg-white p-1.5 rounded-full border border-slate-200/80 shadow-2xs no-print">
-          <button data-admintab="approvals" type="button" class="py-2 px-2 rounded-full text-[11px] font-bold transition text-slate-600">🛡️ Approvals (0)</button>
-          <button data-admintab="members" type="button" class="py-2 px-2 rounded-full text-[11px] font-bold transition text-slate-600">👥 Members (1)</button>
-          <button data-admintab="settings" type="button" class="py-2 px-2 rounded-full text-[11px] font-bold transition bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white shadow-xs">⚙️ Settings</button>
-        </div>
-
-        
-          <form id="groupBrandingForm" class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs space-y-2.5 text-xs" __gcruniqueid="117">
-            <h3 class="text-sm font-extrabold text-slate-900">🏛️ Group Branding</h3>
-            <input id="settingGroupName" type="text" value="NABHS Cooperative" class="w-full p-3 rounded-2xl bg-slate-50 border border-slate-200/80 font-bold" required="" __gcruniqueid="118">
-            <input id="settingGroupSubtitle" type="text" value="Better Saving | Smart lending" class="w-full p-3 rounded-2xl bg-slate-50 border border-slate-200/80" __gcruniqueid="119">
-            <div class="flex items-center gap-2">
-              <label for="groupLogoFileInput" class="px-3 py-2 rounded-xl bg-indigo-50 text-indigo-800 font-bold cursor-pointer">Upload Logo</label>
-              <input id="groupLogoFileInput" type="file" accept="image/*" class="hidden">
-              
-            </div>
-            <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white font-bold">Save Branding</button>
-          </form>
-
-          <form id="groupRulesForm" class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs space-y-3 text-xs" __gcruniqueid="120">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5"><span>⚙️</span><span>Cooperative Rules</span></h3>
-              <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white font-bold text-[11px]">Save Rules</button>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5">
-              <div>
-                <label class="font-bold text-slate-600">Monthly Saving (Rs.)</label>
-                <input id="ruleDeposit" type="number" min="100" value="3000" class="w-full mt-1 p-2.5 rounded-xl bg-slate-50 border border-slate-200 font-bold" __gcruniqueid="121">
-              </div>
-              <div>
-                <label class="font-bold text-slate-600">Meeting Day (BS)</label>
-                <select id="ruleMeetingDay" class="w-full mt-1 p-2.5 rounded-xl bg-slate-50 border border-slate-200 font-bold" __gcruniqueid="122">
-                  <optgroup label="This Month (Mangsir 2083)"><option value="1">Mangsir 1</option><option value="2">Mangsir 2</option><option value="3">Mangsir 3</option><option value="4">Mangsir 4</option><option value="5">Mangsir 5</option><option value="6">Mangsir 6</option><option value="7">Mangsir 7</option><option value="8">Mangsir 8</option><option value="9">Mangsir 9</option><option value="10">Mangsir 10</option><option value="11">Mangsir 11</option><option value="12">Mangsir 12</option><option value="13">Mangsir 13</option><option value="14">Mangsir 14</option><option value="15" selected="">Mangsir 15</option><option value="16">Mangsir 16</option><option value="17">Mangsir 17</option><option value="18">Mangsir 18</option><option value="19">Mangsir 19</option><option value="20">Mangsir 20</option><option value="21">Mangsir 21</option><option value="22">Mangsir 22</option><option value="23">Mangsir 23</option><option value="24">Mangsir 24</option><option value="25">Mangsir 25</option><option value="26">Mangsir 26</option><option value="27">Mangsir 27</option><option value="28">Mangsir 28</option><option value="29">Mangsir 29</option></optgroup><optgroup label="Next Month (Poush 2083)"><option value="1">Poush 1</option><option value="2">Poush 2</option><option value="3">Poush 3</option><option value="4">Poush 4</option><option value="5">Poush 5</option><option value="6">Poush 6</option><option value="7">Poush 7</option><option value="8">Poush 8</option><option value="9">Poush 9</option><option value="10">Poush 10</option><option value="11">Poush 11</option><option value="12">Poush 12</option><option value="13">Poush 13</option><option value="14">Poush 14</option><option value="15">Poush 15</option><option value="16">Poush 16</option><option value="17">Poush 17</option><option value="18">Poush 18</option><option value="19">Poush 19</option><option value="20">Poush 20</option><option value="21">Poush 21</option><option value="22">Poush 22</option><option value="23">Poush 23</option><option value="24">Poush 24</option><option value="25">Poush 25</option><option value="26">Poush 26</option><option value="27">Poush 27</option><option value="28">Poush 28</option><option value="29">Poush 29</option><option value="30">Poush 30</option></optgroup>
-                </select>
-              </div>
-              <div>
-                <label class="font-bold text-slate-600">Max Normal Loan (Rs.)</label>
-                <input id="ruleMaxGenLoan" type="number" min="1000" value="50000" class="w-full mt-1 p-2.5 rounded-xl bg-slate-50 border border-slate-200 font-bold" __gcruniqueid="123">
-              </div>
-              <div>
-                <label class="font-bold text-slate-600">Max Emergency Loan (Rs.)</label>
-                <input id="ruleMaxEmgLoan" type="number" min="500" value="15000" class="w-full mt-1 p-2.5 rounded-xl bg-slate-50 border border-slate-200 font-bold" __gcruniqueid="124">
-              </div>
-              <div>
-                <label class="font-bold text-slate-600">Normal Interest (%)</label>
-                <input id="ruleGenRate" type="number" step="0.1" min="0" value="1" class="w-full mt-1 p-2.5 rounded-xl bg-slate-50 border border-slate-200 font-bold" __gcruniqueid="125">
-              </div>
-              <div>
-                <label class="font-bold text-slate-600">Emergency Interest (%)</label>
-                <input id="ruleEmgRate" type="number" step="0.1" min="0" value="2" class="w-full mt-1 p-2.5 rounded-xl bg-slate-50 border border-slate-200 font-bold" __gcruniqueid="126">
-              </div>
-              <div>
-                <label class="font-bold text-slate-600">Emergency Grace (Days)</label>
-                <input id="ruleGraceDays" type="number" min="0" value="7" class="w-full mt-1 p-2.5 rounded-xl bg-slate-50 border border-slate-200 font-bold" __gcruniqueid="127">
-              </div>
-            </div>
-          </form>
-
-          <section class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs space-y-2.5 text-xs">
-            <h3 class="text-sm font-extrabold text-slate-900">📅 Cycle &amp; Archive</h3>
-            <div class="grid grid-cols-2 gap-2">
-              <button id="advanceBsMonthBtn" type="button" class="py-2.5 px-3 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-extrabold">Close Month (Mangsir 2083)</button>
-              <button id="closeFiscalYearBtn" type="button" class="py-2.5 px-3 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold">Close Fiscal Year (2083)</button>
-            </div>
-            <button id="adminSettingsDirectAdjustBtn" type="button" class="w-full py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold">⚖️ Direct Balance Adjustment</button>
-          </section>
-
-          <section class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs space-y-3 text-xs">
-            <h3 class="text-sm font-extrabold text-slate-900">💵 Shared Income &amp; Group Expenses</h3>
-            <form id="addIncomeForm" class="flex gap-2" __gcruniqueid="128">
-              <input id="incTitle" type="text" placeholder="Income source..." class="flex-1 p-2.5 rounded-xl bg-slate-50 border border-slate-200" required="" __gcruniqueid="129">
-              <input id="incAmount" type="number" min="1" placeholder="Rs." class="w-24 p-2.5 rounded-xl bg-slate-50 border border-slate-200 font-bold" required="" __gcruniqueid="130">
-              <button type="submit" class="px-3 py-2 rounded-xl bg-emerald-600 text-white font-bold">+ Inc</button>
-            </form>
-            <form id="addExpenseForm" class="flex gap-2" __gcruniqueid="131">
-              <input id="expTitle" type="text" placeholder="Expense reason..." class="flex-1 p-2.5 rounded-xl bg-slate-50 border border-slate-200" required="" __gcruniqueid="132">
-              <input id="expAmount" type="number" min="1" placeholder="Rs." class="w-24 p-2.5 rounded-xl bg-slate-50 border border-slate-200 font-bold" required="" __gcruniqueid="133">
-              <button type="submit" class="px-3 py-2 rounded-xl bg-rose-600 text-white font-bold">+ Exp</button>
-            </form>
-          </section>
-
-          <section class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs space-y-2.5 text-xs">
-            <h3 class="text-sm font-extrabold text-slate-900">☁️ Cloud Sync &amp; Live Export</h3>
-            <div class="grid grid-cols-2 gap-2">
-              <button id="openFirebaseConfigBtn" type="button" class="py-2.5 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-extrabold">🔌 Update Firebase</button>
-              <button id="exportJsonBtn" type="button" class="py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold">⬇️ Export JSON</button>
-            </div>
-            <button id="downloadLiveHtmlBtn" type="button" class="w-full py-2.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-extrabold">📄 Download Pre-Configured Live HTML</button>
-            <label for="importJsonInput" class="block w-full py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-center text-slate-700 font-bold cursor-pointer">⬆️ Restore JSON Snapshot</label>
-            <input id="importJsonInput" type="file" accept=".json" class="hidden">
-            <button id="freshResetDataBtn" type="button" class="w-full py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold">🗑️ Fresh Start / Reset Financial Data</button>
-          </section>
-
-          
-        <section class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs space-y-3">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5"><span>🗂️</span><span>Closed Cycle Archives</span></h3>
-              <p class="text-[11px] font-medium text-indigo-600 mt-0.5">Monthly &amp; Fiscal Year Snapshots</p>
-            </div>
-            <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-extrabold shrink-0">0 Closed</span>
-          </div>
-
-          <div class="space-y-1.5">
-            <p class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700 flex items-center gap-1.5"><span>📕</span><span>FISCAL YEAR CLOSED SUMMARY</span></p>
-            <div class="p-3.5 rounded-2xl bg-slate-50/90 border border-slate-200/70 text-center text-[11px] font-medium text-slate-500">No fiscal year closed yet.</div>
-          </div>
-
-          <div class="space-y-1.5">
-            <p class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-800 flex items-center gap-1.5"><span>📅</span><span>MONTHLY CLOSED SUMMARY</span></p>
-            <div class="p-3.5 rounded-2xl bg-slate-50/90 border border-slate-200/70 text-center text-[11px] font-medium text-slate-500">No monthly cycle closed yet.</div>
-          </div>
-        </section>
-      
-        
-      </main>
-    <div id="bottomNavContainer">
-        <button id="openAiBtn" type="button" title="NABHS Smart AI" class="fixed bottom-20 right-4 z-30 flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white text-xs font-extrabold shadow-lg shadow-indigo-600/30 hover:opacity-95 transition">
-          <span>🤖</span>
-          <span>AI</span>
-        </button>
-
-        <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-white border-t border-slate-200/80 nav-pb">
-          <div class="grid grid-cols-5 py-1.5 px-1">
-            
-                  <button data-nav="home" type="button" class="relative flex flex-col items-center justify-center py-1 rounded-2xl transition text-slate-500 font-semibold hover:text-slate-800">
-                    <span class="text-base leading-none">🏠</span>
-                    <span class="text-[10px] mt-1">Home</span>
-                    
-                  </button>
-                
-                  <button data-nav="payloan" type="button" class="relative flex flex-col items-center justify-center py-1 rounded-2xl transition text-slate-500 font-semibold hover:text-slate-800">
-                    <span class="text-base leading-none">💸</span>
-                    <span class="text-[10px] mt-1">Pay/Loan</span>
-                    
-                  </button>
-                
-                  <button data-nav="ledger" type="button" class="relative flex flex-col items-center justify-center py-1 rounded-2xl transition text-slate-500 font-semibold hover:text-slate-800">
-                    <span class="text-base leading-none">📒</span>
-                    <span class="text-[10px] mt-1">Ledger</span>
-                    
-                  </button>
-                
-                  <button data-nav="community" type="button" class="relative flex flex-col items-center justify-center py-1 rounded-2xl transition text-slate-500 font-semibold hover:text-slate-800">
-                    <span class="text-base leading-none">💬</span>
-                    <span class="text-[10px] mt-1">Community</span>
-                    
-                  </button>
-                
-                  <button data-nav="admin" type="button" class="relative flex flex-col items-center justify-center py-1 rounded-2xl transition text-indigo-700 font-extrabold bg-indigo-50/70">
-                    <span class="text-base leading-none">🛡️</span>
-                    <span class="text-[10px] mt-1">Admin</span>
-                    
-                  </button>
-                
-          </div>
-        </nav>
-      </div>
+    <div id="topbarContainer"></div>
+    <main id="mainContent" class="flex-1 px-4 pt-3.5 safe-pb space-y-4 overflow-y-auto"></main>
+    <div id="bottomNavContainer"></div>
   </div>
 
   <!-- Toast Notification -->
@@ -285,24 +80,7 @@
 
   <!-- Modal Backdrop -->
   <div id="modalBackdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 items-end sm:items-center justify-center p-0 sm:p-4 hidden">
-    <div id="modalBox" class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[90vh] overflow-y-auto p-5 animate-pop">
-        <div class="space-y-3 text-xs">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-            <h3 class="text-base font-extrabold text-slate-900">🔌 Connect Firebase Firestore</h3>
-            <button onclick="closeModal()" class="text-slate-400 text-xl font-bold">×</button>
-          </div>
-          <p class="text-slate-500">Enter your Firebase config for this session (stored in memory only—never in browser storage or cookies).</p>
-          <textarea id="fbSnippetPaste" rows="3" placeholder="Paste firebaseConfig = { apiKey: &quot;...&quot;, projectId: &quot;...&quot; } here..." class="w-full p-2.5 rounded-xl border border-slate-200 font-mono text-[10px]" __gcruniqueid="99"></textarea>
-          <form id="fbConfigForm" class="space-y-2" __gcruniqueid="93">
-            <input id="fbApiKey" type="text" value="AIzaSyCzjMcz86iNOFQMzHrMAhnXRWow0elOsNY" placeholder="apiKey" class="w-full p-2 rounded-xl border border-slate-200 font-mono" required="" __gcruniqueid="94">
-            <input id="fbProjectId" type="text" value="nabhs-2ebf5" placeholder="projectId" class="w-full p-2 rounded-xl border border-slate-200 font-mono" required="" __gcruniqueid="95">
-            <input id="fbAuthDomain" type="text" value="nabhs-2ebf5.firebaseapp.com" placeholder="authDomain (optional)" class="w-full p-2 rounded-xl border border-slate-200 font-mono" __gcruniqueid="96">
-            <input id="fbAppId" type="text" value="1:44473469847:web:bae7596462be477fffd2d2" placeholder="appId (optional)" class="w-full p-2 rounded-xl border border-slate-200 font-mono" __gcruniqueid="97">
-            <input id="fbRoomId" type="text" value="nabhs_main_group" placeholder="Group Room ID" class="w-full p-2 rounded-xl border border-slate-200 font-bold" required="" __gcruniqueid="98">
-            <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white font-bold">Connect &amp; Stream Live Firestore</button>
-          </form>
-        </div>
-      </div>
+    <div id="modalBox" class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[90vh] overflow-y-auto p-5 animate-pop"></div>
   </div>
 
   <script>
@@ -315,14 +93,14 @@
     ];
 
     const RUNTIME_FIREBASE_CONFIG = {
-      "apiKey": "AIzaSyCzjMcz86iNOFQMzHrMAhnXRWow0elOsNY",
-      "authDomain": "nabhs-2ebf5.firebaseapp.com",
-      "projectId": "nabhs-2ebf5",
-      "storageBucket": "",
-      "messagingSenderId": "",
-      "appId": "1:44473469847:web:bae7596462be477fffd2d2",
-      "roomId": "nabhs_main_group"
-};
+      apiKey: '',
+      authDomain: '',
+      projectId: '',
+      storageBucket: '',
+      messagingSenderId: '',
+      appId: '',
+      roomId: 'nabhs_main_group'
+    };
 
     const FB_CONFIG_STORAGE_KEY = 'NABHS_FB_CONFIG_ONLY';
 
@@ -345,6 +123,8 @@
         groupName: 'NABHS Cooperative',
         groupSubtitle: 'Better Saving | Smart lending',
         groupLogo: '',
+        paymentQrImage: '',
+        paymentQrNote: '',
         currentBsYear: 2083,
         currentBsMonthIndex: 7,
         currentBsDay: 14,
@@ -699,6 +479,8 @@
         groupName: source.groupName ?? base.groupName,
         groupSubtitle: source.groupSubtitle ?? base.groupSubtitle,
         groupLogo: source.groupLogo ?? base.groupLogo,
+        paymentQrImage: source.paymentQrImage ?? base.paymentQrImage,
+        paymentQrNote: source.paymentQrNote ?? base.paymentQrNote,
         currentBsYear: Number(source.currentBsYear) || base.currentBsYear,
         currentBsMonthIndex: Number(source.currentBsMonthIndex) || base.currentBsMonthIndex,
         currentBsDay: Number(source.currentBsDay) || base.currentBsDay,
@@ -722,6 +504,8 @@
         groupName: full.groupName,
         groupSubtitle: full.groupSubtitle,
         groupLogo: full.groupLogo,
+        paymentQrImage: full.paymentQrImage,
+        paymentQrNote: full.paymentQrNote,
         currentBsYear: full.currentBsYear,
         currentBsMonthIndex: full.currentBsMonthIndex,
         currentBsDay: full.currentBsDay,
@@ -838,7 +622,7 @@
           }
         }
       }
-
+      // Sync member_emails lookup index used by firestore.rules (isRegisteredActiveMember & self-read)
       const emailRef = docRef.collection('member_emails');
       const prevMembers = Array.isArray(prevDraft && prevDraft.members) ? prevDraft.members : [];
       const nextMembers = Array.isArray(nextDraft && nextDraft.members) ? nextDraft.members : [];
@@ -1152,11 +936,14 @@
         state.activeTab = 'home';
 
         const welcomeDraft = postFirstLoginWelcome(matchedMember);
-        if (welcomeDraft) {
+        if (welcomeDraft || !matchedMember.emailVerified) {
           await commitCloudMutation((draft) => {
-            draft.members = welcomeDraft.members;
-            draft.posts = welcomeDraft.posts;
-            draft.welcomedMemberIds = welcomeDraft.welcomedMemberIds;
+            const target = draft.members.find((m) => m.id === matchedMember.id);
+            if (target) target.emailVerified = true;
+            if (welcomeDraft) {
+              draft.posts = welcomeDraft.posts;
+              draft.welcomedMemberIds = welcomeDraft.welcomedMemberIds;
+            }
           });
         }
 
@@ -1831,20 +1618,27 @@
     function getCloudBadgeHtml(btnId) {
       const isSynced = cloudSyncStatus === 'SYNCED';
       const isConnecting = cloudSyncStatus === 'CONNECTING';
+      const isAwaitingAuth = cloudSyncStatus === 'AWAITING_AUTH';
       const bgClass = isSynced
         ? 'bg-sky-50 border-sky-200/80'
         : isConnecting
         ? 'bg-amber-50 border-amber-200/80'
+        : isAwaitingAuth
+        ? 'bg-indigo-50 border-indigo-200/80'
         : 'bg-rose-50 border-rose-200/80';
       const iconColor = isSynced
         ? 'text-sky-500'
         : isConnecting
         ? 'text-amber-500 animate-pulse'
+        : isAwaitingAuth
+        ? 'text-indigo-500'
         : 'text-rose-500';
       const title = isSynced
         ? 'Live Cloud Auto-Synced'
         : isConnecting
         ? 'Connecting to Live Cloud...'
+        : isAwaitingAuth
+        ? 'Cloud Ready — Sign in to sync'
         : hasValidFirebaseConfig(state.firebaseConfig)
         ? `Cloud Sync Issue (${lastCloudError || 'Tap to Retry'})`
         : 'Not Synced / Local Mode (Sign in as Admin to link Firebase)';
@@ -2099,8 +1893,9 @@
     }
 
     function renderLoginScreen() {
-      const logoHtml = state.groupLogo
-        ? `<img src="${state.groupLogo}" class="w-16 h-16 rounded-2xl object-cover mx-auto shadow-md border border-slate-200" />`
+      const safeLogo = isSafeDataUrl(state.groupLogo) ? escapeHtml(state.groupLogo) : '';
+      const logoHtml = safeLogo
+        ? `<img src="${safeLogo}" class="w-16 h-16 rounded-2xl object-cover mx-auto shadow-md border border-slate-200" />`
         : `<div class="flex justify-center">${getShieldSvg('w-16 h-16')}</div>`;
 
       const cloudConfigured = hasValidFirebaseConfig(state.firebaseConfig);
@@ -2238,12 +2033,14 @@
         (n) => (n.targetUserId === 'ALL' || n.targetUserId === user.id) && !(n.readBy || []).includes(user.id)
       ).length;
 
-      const logoHtml = state.groupLogo
-        ? `<img src="${state.groupLogo}" class="w-9 h-9 rounded-xl object-cover border border-slate-200 shrink-0" />`
+      const safeLogo = isSafeDataUrl(state.groupLogo) ? escapeHtml(state.groupLogo) : '';
+      const logoHtml = safeLogo
+        ? `<img src="${safeLogo}" class="w-9 h-9 rounded-xl object-cover border border-slate-200 shrink-0" />`
         : getShieldSvg('w-9 h-9');
 
-      const avatarHtml = user.avatar
-        ? `<img src="${user.avatar}" class="w-8 h-8 rounded-full object-cover border border-slate-200" />`
+      const safeAvatar = isSafeDataUrl(user.avatar) ? escapeHtml(user.avatar) : '';
+      const avatarHtml = safeAvatar
+        ? `<img src="${safeAvatar}" class="w-8 h-8 rounded-full object-cover border border-slate-200" />`
         : `<div class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-800 font-extrabold text-xs flex items-center justify-center border border-indigo-200">${(user.name || 'M').charAt(0).toUpperCase()}</div>`;
 
       const offlineBanner = !navigator.onLine
@@ -2499,7 +2296,10 @@
               </div>
               ${
                 pendingMembersList.length > 0
-                  ? `<button id="homeQuickRemindBtn" type="button" class="no-print px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-[10px] font-extrabold shrink-0 transition">🔔 ${t('remindBtn')}</button>`
+                  ? `<div class="no-print flex items-center gap-1.5 shrink-0">
+                      <button id="homeQuickRemindBtn" type="button" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-[10px] font-extrabold transition">🔔 ${t('remindBtn')}</button>
+                      <button id="homeWhatsAppRemindBtn" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-[10px] font-extrabold transition">💬 WhatsApp</button>
+                    </div>`
                   : `<span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold">All Paid 🎉</span>`
               }
             </div>
@@ -2702,6 +2502,30 @@
         ${
           sub === 'receipt'
             ? `
+          ${
+            state.paymentQrImage && isSafeDataUrl(state.paymentQrImage)
+              ? `
+            <section class="bg-gradient-to-br from-indigo-50/90 to-white rounded-3xl p-4 border border-indigo-200/80 shadow-2xs space-y-2.5 text-xs">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="font-extrabold text-indigo-950 flex items-center gap-1.5"><span>📲</span><span>Scan &amp; Pay</span></h3>
+                  <p class="text-[11px] text-indigo-700 font-medium">Scan with eSewa, Khalti, Fonepay, or Mobile Banking</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-extrabold">Due: ${formatRs(
+                  (Number(state.rules.monthlyDepositAmount) || 0) + sugGenPrin + sugGenInt + sugEmgPrin + sugEmgInt + sugTotalFine
+                )}</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <img id="payQrPreviewImg" src="${escapeHtml(state.paymentQrImage)}" alt="Cooperative Payment QR" class="w-24 h-24 rounded-2xl object-contain bg-white p-1 border border-indigo-200 cursor-pointer shrink-0" />
+                <div class="space-y-1.5 min-w-0 flex-1">
+                  ${state.paymentQrNote ? `<p class="text-[11px] font-bold text-slate-800 whitespace-pre-line">${escapeHtml(state.paymentQrNote)}</p>` : ''}
+                  <p class="text-[10px] text-slate-500">Tap QR to enlarge. After paying, upload your receipt screenshot below—amounts will auto-fill!</p>
+                </div>
+              </div>
+            </section>
+          `
+              : ''
+          }
           <form id="receiptSubmitForm" class="space-y-3 text-xs">
             <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs space-y-2.5">
               <div class="flex items-center justify-between">
@@ -2809,9 +2633,10 @@
               <div>
                 <label for="recProofFile" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200/80 text-slate-800 font-bold text-[11px] cursor-pointer transition">
                   <span>📎</span>
-                  <span>${t('uploadProofLabel')}</span>
+                  <span>${t('uploadProofLabel')} (Auto-Scans Amount)</span>
                 </label>
                 <input id="recProofFile" type="file" accept="image/*" class="hidden" />
+                <div id="recOcrStatus" class="hidden mt-2 p-2.5 rounded-2xl bg-indigo-50 border border-indigo-200/80 text-[11px] font-bold text-indigo-900"></div>
                 <div id="recProofPreviewBox" class="hidden mt-2 relative">
                   <img id="recProofPreviewImg" class="w-full h-32 object-cover rounded-2xl border border-slate-200" />
                   <button id="recProofClearBtn" type="button" class="mt-1 text-[10px] font-bold text-rose-600">Remove Image</button>
@@ -3034,16 +2859,18 @@
       const canManageTarget = isAdminOrCoAdmin(user) && targetMember.active && canManageTargetMember(user, targetMember);
 
       const renderMemberAvatar = (m, isSelected = false) => {
-        if (m.avatar) {
-          return `<img src="${m.avatar}" class="w-9 h-9 rounded-full object-cover border border-slate-200 shrink-0" />`;
+        const safeMAvatar = isSafeDataUrl(m.avatar) ? escapeHtml(m.avatar) : '';
+        if (safeMAvatar) {
+          return `<img src="${safeMAvatar}" class="w-9 h-9 rounded-full object-cover border border-slate-200 shrink-0" />`;
         }
         const initial = (m.name || 'M').trim().charAt(0).toUpperCase();
         const circleBg = isSelected ? 'bg-[#4f46e5] text-white' : 'bg-slate-900 text-white';
         return `<div class="w-9 h-9 rounded-full ${circleBg} font-extrabold text-xs flex items-center justify-center shrink-0">${initial}</div>`;
       };
 
-      const targetAvatarHtml = targetMember.avatar
-        ? `<img src="${targetMember.avatar}" class="w-11 h-11 rounded-full object-cover border border-slate-200 shrink-0" />`
+      const safeTargetAvatar = isSafeDataUrl(targetMember.avatar) ? escapeHtml(targetMember.avatar) : '';
+      const targetAvatarHtml = safeTargetAvatar
+        ? `<img src="${safeTargetAvatar}" class="w-11 h-11 rounded-full object-cover border border-slate-200 shrink-0" />`
         : `<div class="w-11 h-11 rounded-full bg-[#4f46e5] text-white font-extrabold text-sm flex items-center justify-center shrink-0">${(targetMember.name || 'M').trim().charAt(0).toUpperCase()}</div>`;
 
       const pageSize = 10;
@@ -3461,10 +3288,10 @@
                           <h4 class="text-sm font-extrabold text-slate-900">${escapeHtml(p.title)}</h4>
                           <p class="text-slate-700 whitespace-pre-line leading-relaxed">${escapeHtml(p.body)}</p>
                           ${
-                            p.attachment && p.attachment.dataUrl
+                            p.attachment && p.attachment.dataUrl && isSafeDataUrl(p.attachment.dataUrl)
                               ? p.attachment.type && p.attachment.type.startsWith('image/')
-                                ? `<img src="${p.attachment.dataUrl}" class="w-full max-h-56 object-cover rounded-2xl border border-slate-200" />`
-                                : `<a href="${p.attachment.dataUrl}" download="${escapeHtml(p.attachment.name || 'attachment')}" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-[11px]">📎 ${escapeHtml(p.attachment.name || 'Download Attachment')}</a>`
+                                ? `<img src="${escapeHtml(p.attachment.dataUrl)}" class="w-full max-h-56 object-cover rounded-2xl border border-slate-200" />`
+                                : `<a href="${escapeHtml(p.attachment.dataUrl)}" download="${escapeHtml(p.attachment.name || 'attachment')}" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-[11px]">📎 ${escapeHtml(p.attachment.name || 'Download Attachment')}</a>`
                               : ''
                           }
                           ${
@@ -3619,16 +3446,32 @@
             ? `
           <section class="bg-white rounded-3xl p-4 border border-slate-200/80 space-y-3 text-xs">
             <div class="flex items-center justify-between">
-              <h3 class="text-sm font-extrabold text-slate-900">Members (${state.members.length})</h3>
+              <h3 class="text-sm font-extrabold text-slate-900">Active Members (${state.members.filter((m) => m.active).length})</h3>
               <button id="openAddMemberBtn" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white font-bold text-[11px]">➕ Add Member</button>
             </div>
             <div class="space-y-2">
               ${state.members
-                .map((m) => `
+                .filter((m) => m.active)
+                .map((m) => {
+                  const safeAvatar = isSafeDataUrl(m.avatar) ? escapeHtml(m.avatar) : '';
+                  const avatarHtml = safeAvatar
+                    ? `<img src="${safeAvatar}" class="w-9 h-9 rounded-full object-cover border border-slate-200 shrink-0" />`
+                    : `<div class="w-9 h-9 rounded-full bg-indigo-100 text-indigo-800 font-extrabold text-xs flex items-center justify-center border border-indigo-200 shrink-0">${(m.name || 'M').charAt(0).toUpperCase()}</div>`;
+                  const verifiedBadge = m.emailVerified
+                    ? `<span title="Verified Email" class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-sky-100 text-sky-600 text-[10px] font-extrabold shrink-0">✓</span>`
+                    : '';
+                  return `
                   <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/70 flex items-center justify-between gap-2">
-                    <div class="min-w-0">
-                      <p class="font-extrabold text-slate-900 truncate">${escapeHtml(m.name)} <span class="text-[10px] text-slate-500">(@${escapeHtml(m.username)})</span></p>
-                      <p class="text-[10px] text-slate-500 truncate">${escapeHtml(m.email || '')} · ${m.active ? 'Active' : 'Exited'}</p>
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      ${avatarHtml}
+                      <div class="min-w-0">
+                        <p class="font-extrabold text-slate-900 truncate flex items-center gap-1">
+                          <span class="truncate">${escapeHtml(m.name)}</span>
+                          ${verifiedBadge}
+                          <span class="text-[10px] text-slate-500 font-semibold shrink-0">(@${escapeHtml(m.username)})</span>
+                        </p>
+                        <p class="text-[10px] text-slate-500 truncate">${escapeHtml(m.email || '')} · Active</p>
+                      </div>
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
                       ${
@@ -3646,9 +3489,15 @@
                           ? `<button data-reset-pin-member="${m.id}" type="button" class="px-2.5 py-1.5 rounded-xl bg-amber-100 text-amber-900 font-bold text-[10px]">Reset PIN</button>`
                           : ''
                       }
+                      ${
+                        user.role === 'ADMIN' && m.id !== user.id
+                          ? `<button data-delete-member="${m.id}" type="button" title="Delete Member" class="px-2 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[10px]">🗑️</button>`
+                          : ''
+                      }
                     </div>
                   </div>
-                `)
+                `;
+                })
                 .join('')}
             </div>
           </section>
@@ -3664,6 +3513,25 @@
               ${state.groupLogo ? `<button id="removeGroupLogoBtn" type="button" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-700 font-bold">Remove Logo</button>` : ''}
             </div>
             <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white font-bold">Save Branding</button>
+          </form>
+
+          <form id="paymentQrSettingsForm" class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs space-y-2.5 text-xs">
+            <h3 class="text-sm font-extrabold text-slate-900">💳 Payment QR &amp; Bank Details</h3>
+            <p class="text-[11px] text-slate-500">Upload your cooperative's eSewa / Khalti / Bank QR code so members can Scan &amp; Pay directly in the Pay tab.</p>
+            <div class="flex items-center gap-3">
+              ${
+                state.paymentQrImage && isSafeDataUrl(state.paymentQrImage)
+                  ? `<img src="${escapeHtml(state.paymentQrImage)}" class="w-16 h-16 rounded-2xl object-contain border border-slate-200 bg-slate-50 p-1 shrink-0" />`
+                  : `<div class="w-16 h-16 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center text-xl shrink-0">📲</div>`
+              }
+              <div class="flex flex-wrap gap-2">
+                <label for="paymentQrFileInput" class="px-3 py-2 rounded-xl bg-indigo-50 text-indigo-800 font-bold cursor-pointer">Upload QR Code</label>
+                <input id="paymentQrFileInput" type="file" accept="image/*" class="hidden" />
+                ${state.paymentQrImage ? `<button id="removePaymentQrBtn" type="button" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-700 font-bold">Remove QR</button>` : ''}
+              </div>
+            </div>
+            <textarea id="settingPaymentQrNote" rows="2" placeholder="Optional: Bank Name, Account No., or eSewa/Khalti ID..." class="w-full p-3 rounded-2xl bg-slate-50 border border-slate-200/80">${escapeHtml(state.paymentQrNote || '')}</textarea>
+            <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white font-bold">Save Payment QR Details</button>
           </form>
 
           <form id="groupRulesForm" class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs space-y-3 text-xs">
@@ -3782,16 +3650,29 @@
     }
 
     function openProfileModal(user) {
+      const fbUser = (typeof firebase !== 'undefined' && firebase.auth && firebase.auth().currentUser) ? firebase.auth().currentUser : null;
+      const isEmailVerified = fbUser ? Boolean(fbUser.emailVerified) : true;
       openModal(`
         <div class="space-y-3 text-xs">
           <div class="flex items-center justify-between border-b border-slate-100 pb-2">
             <h3 class="text-base font-extrabold text-slate-900">👤 My Profile</h3>
             <button onclick="closeModal()" class="text-slate-400 text-xl font-bold">&times;</button>
           </div>
+          ${
+            fbUser && !isEmailVerified
+              ? `<div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-between gap-2">
+                  <div>
+                    <p class="font-extrabold text-amber-900">⚠️ Email Not Verified</p>
+                    <p class="text-[10px] text-amber-800">Verify your email for extra account security.</p>
+                  </div>
+                  <button id="sendVerifyEmailBtn" type="button" class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-[10px] shrink-0">Verify Email</button>
+                </div>`
+              : ''
+          }
           <div class="flex items-center gap-3">
             ${
-              user.avatar
-                ? `<img id="profAvatarImg" src="${user.avatar}" class="w-14 h-14 rounded-full object-cover border border-slate-200" />`
+              isSafeDataUrl(user.avatar)
+                ? `<img id="profAvatarImg" src="${escapeHtml(user.avatar)}" class="w-14 h-14 rounded-full object-cover border border-slate-200" />`
                 : `<div class="w-14 h-14 rounded-full bg-indigo-100 text-indigo-800 font-extrabold text-lg flex items-center justify-center">${(user.name || 'M').charAt(0).toUpperCase()}</div>`
             }
             <div>
@@ -3847,12 +3728,24 @@
         };
       }
 
+      const verifyEmailBtn = document.getElementById('sendVerifyEmailBtn');
+      if (verifyEmailBtn && fbUser) {
+        verifyEmailBtn.onclick = async () => {
+          try {
+            await fbUser.sendEmailVerification();
+            showToast(`Verification link sent to ${fbUser.email}. Check your inbox!`, 'success');
+          } catch (err) {
+            showToast(`Could not send verification email: ${err && err.message ? err.message : 'Try again later'}`, 'error');
+          }
+        };
+      }
+
       document.getElementById('profileForm').onsubmit = async (e) => {
         e.preventDefault();
         const submitBtn = e.target.querySelector('button[type="submit"]');
         const newPin = document.getElementById('profNewPin').value.trim();
-        if (newPin && newPin.length < 4) {
-          showToast('PIN must be at least 4 characters.', 'error');
+        if (newPin && newPin.length < 6) {
+          showToast('Password / PIN must be at least 6 characters for Email login.', 'error');
           return;
         }
         const nextName = document.getElementById('profName').value.trim() || user.name;
@@ -3860,6 +3753,17 @@
         const nextEmail = document.getElementById('profEmail').value.trim();
         const dobVal = document.getElementById('profDobBs').value.trim();
         const hashedNewPin = newPin ? await hashPin(newPin) : null;
+
+        if (newPin && typeof firebase !== 'undefined' && firebase.auth && firebase.auth().currentUser) {
+          try {
+            await firebase.auth().currentUser.updatePassword(newPin);
+          } catch (authErr) {
+            if (authErr && authErr.code === 'auth/requires-recent-login') {
+              showToast('For security, please sign out and sign in again, or use Forgot Password on the login screen.', 'error');
+              return;
+            }
+          }
+        }
 
         const ok = await runWithButtonSaving(submitBtn, (draft) => {
           const m = draft.members.find((x) => x.id === user.id);
@@ -3872,7 +3776,7 @@
           if (hashedNewPin) m.pin = hashedNewPin;
           m.pinResetRequested = false;
           m.updatedAt = Date.now();
-        }, 'Profile saved to cloud!');
+        }, 'Profile & login password saved!');
 
         if (ok) {
           closeModal();
@@ -3937,7 +3841,7 @@
             <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white font-bold">Save Member Details</button>
           </form>
 
-          <button id="modalResetPinBtn" type="button" class="w-full py-2.5 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-800 font-extrabold">🔐 Reset PIN to Default (1111)</button>
+          <button id="modalResetPinBtn" type="button" class="w-full py-2.5 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-800 font-extrabold">🔐 Approve &amp; Send Password Reset Link</button>
         </div>
       `);
 
@@ -3995,6 +3899,11 @@
 
       document.getElementById('modalResetPinBtn').onclick = async (e) => {
         const defaultHash = await hashPin('1111');
+        if (target.email && typeof firebase !== 'undefined' && firebase.auth) {
+          try {
+            await firebase.auth().sendPasswordResetEmail(target.email);
+          } catch (authErr) {}
+        }
         const ok = await runWithButtonSaving(e.currentTarget, (draft) => {
           const m = draft.members.find((x) => x.id === target.id);
           if (m) {
@@ -4004,7 +3913,7 @@
             m.isLocked = false;
             m.updatedAt = Date.now();
           }
-        }, `${target.name}'s PIN reset to 1111 & unlocked in Firestore.`);
+        }, `${target.name}'s PIN reset & password reset email sent.`);
         if (ok) {
           closeModal();
           render();
@@ -4559,7 +4468,12 @@
               unknownLoginAttempts = 0;
               showToast('Blocked for 60s after 3 wrong attempts.', 'error');
             } else {
-              showToast(`Sign-In failed: ${authErr && authErr.message ? authErr.message : 'Invalid email or password'}`, 'error');
+              const code = authErr && authErr.code ? authErr.code : '';
+              if (code === 'auth/invalid-credential' || code === 'auth/wrong-password') {
+                showToast('Wrong password or Google-only account. Use Google Sign-In or tap Forgot PIN to reset.', 'error');
+              } else {
+                showToast(`Sign-In failed: ${authErr && authErr.message ? authErr.message : 'Invalid email or password'}`, 'error');
+              }
             }
             return;
           }
@@ -4583,11 +4497,13 @@
 
           const welcomeDraft = postFirstLoginWelcome(matched);
           const encryptedHash = await hashPin(password);
-          if (matched.pin !== encryptedHash || welcomeDraft) {
+          const isFbVerified = Boolean(firebase.auth().currentUser && firebase.auth().currentUser.emailVerified);
+          if (matched.pin !== encryptedHash || welcomeDraft || Boolean(matched.emailVerified) !== isFbVerified) {
             await commitCloudMutation((draft) => {
               const target = draft.members.find((m) => m.id === matched.id);
               if (target) {
                 target.pin = encryptedHash;
+                target.emailVerified = isFbVerified;
                 target.failedAttempts = 0;
                 target.isLocked = false;
               }
@@ -4606,20 +4522,8 @@
 
       const forgotBtn = document.getElementById('forgotPinRequestBtn');
       if (forgotBtn) {
-        forgotBtn.onclick = async () => {
-          const ident = (document.getElementById('loginIdentifierInput')?.value || '').trim().toLowerCase().replace(/^@/, '');
-          const m = state.members.find(
-            (x) => x.active && ((x.username || '').toLowerCase() === ident || (x.email || '').toLowerCase() === ident)
-          );
-          if (!m) {
-            showToast('Enter your registered Username or Email first.', 'error');
-            return;
-          }
-          const ok = await commitCloudMutation((draft) => {
-            const target = draft.members.find((x) => x.id === m.id);
-            if (target) target.pinResetRequested = true;
-          }, 'PIN reset request sent to Admin in cloud.');
-          if (ok) render();
+        forgotBtn.onclick = () => {
+          showToast('Please contact your Group Admin to approve and send a password reset link to your email.', 'info');
         };
       }
     }
@@ -4654,138 +4558,108 @@
         };
       }
 
-      document.querySelectorAll('[data-nav]').forEach((btn) => {
-        btn.onclick = () => {
-          state.activeTab = btn.getAttribute('data-nav');
-          render();
-        };
-      });
+      const homeWhatsAppRemindBtn = document.getElementById('homeWhatsAppRemindBtn');
+      if (homeWhatsAppRemindBtn) {
+        homeWhatsAppRemindBtn.onclick = () => {
+          const activeMembers = state.members.filter((m) => m.active);
+          const pendingMembers = activeMembers.filter(
+            (m) =>
+              !state.receipts.some(
+                (r) =>
+                  r.memberId === m.id &&
+                  Number(r.bsYear) === Number(state.currentBsYear) &&
+                  Number(r.bsMonthIndex) === Number(state.currentBsMonthIndex) &&
+                  !r.isDirectAdjustment &&
+                  (r.status === 'VERIFIED' || r.status === 'PENDING') &&
+                  (Number(r.savingAmount) || 0) > 0
+              )
+          );
 
-      document.querySelectorAll('[data-view-closure]').forEach((btn) => {
-        btn.onclick = () => {
-          const c = (state.cycleClosures || []).find((x) => x.id === btn.getAttribute('data-view-closure'));
-          if (!c) return;
+          if (pendingMembers.length === 0) {
+            showToast('All active members have already paid this month!', 'success');
+            return;
+          }
+
+          const formatWaPhone = (rawPhone) => {
+            const digits = String(rawPhone || '').replace(/\D/g, '');
+            if (!digits) return '';
+            if (digits.length === 10 && (digits.startsWith('98') || digits.startsWith('97'))) {
+              return `977${digits}`;
+            }
+            return digits;
+          };
+
           openModal(`
             <div class="space-y-3 text-xs">
               <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-                <h3 class="text-base font-extrabold text-slate-900">🗂️ ${escapeHtml(c.label)}</h3>
+                <h3 class="text-base font-extrabold text-slate-900">💬 Personal WhatsApp Reminders</h3>
                 <button onclick="closeModal()" class="text-slate-400 text-xl font-bold">&times;</button>
               </div>
-              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
-                <div class="flex justify-between"><span>Type:</span><b>${c.type || 'MONTHLY'}</b></div>
-                <div class="flex justify-between"><span>Total Savings:</span><b>${formatRs(c.totalSaving)}</b></div>
-                <div class="flex justify-between"><span>Total Group Fund:</span><b class="text-indigo-800">${formatRs(c.totalFund)}</b></div>
-                <div class="flex justify-between"><span>Closed By:</span><b>${escapeHtml(c.closedBy)}</b></div>
-                <div class="flex justify-between"><span>Closed At:</span><b>${formatBsTimestamp(c.timestampNpt)}</b></div>
+              <p class="text-[11px] text-slate-500">Tap <b>Send</b> next to each pending member to open a personal WhatsApp chat with their pre-filled reminder.</p>
+              <div class="space-y-2 max-h-[55vh] overflow-y-auto">
+                ${pendingMembers
+                  .map((m) => {
+                    const waPhone = formatWaPhone(m.phone);
+                    const personalMsg = `🙏 Namaste ${m.name},\n\nFriendly reminder from *${state.groupName}* for ${getCurrentBsMonthLabel()}: please submit your monthly saving (${formatRs(state.rules.monthlyDepositAmount)}) and any due loan installment before Meeting Day ${state.rules.meetingDayBs} in the NABHS app.\n\nThank you!`;
+                    const waUrl = `https://wa.me/${waPhone}?text=${encodeURIComponent(personalMsg)}`;
+                    return `
+                      <div class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                          <p class="font-extrabold text-slate-900 truncate">${escapeHtml(m.name)}</p>
+                          <p class="text-[10px] text-slate-500">${m.phone ? escapeHtml(m.phone) : 'No phone saved (pick contact in WhatsApp)'}</p>
+                        </div>
+                        <a href="${waUrl}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] shrink-0">💬 Send</a>
+                      </div>
+                    `;
+                  })
+                  .join('')}
               </div>
             </div>
           `);
         };
-      });
+      }
 
-      const bindPagedButtons = (attrName, stateKey) => {
-        document.querySelectorAll(`[data-${attrName}]`).forEach((btn) => {
-          btn.onclick = () => {
-            state[stateKey] = Number(btn.getAttribute(`data-${attrName}`)) || 1;
-            render();
-          };
-        });
+      const autoSplitReceiptAmount = (totalDetected) => {
+        let rem = Math.round(Number(totalDetected) || 0);
+        if (rem <= 0) return;
+
+        const savEl = document.getElementById('recSavingAmt');
+        const genPEl = document.getElementById('recGenPrincipal');
+        const genIEl = document.getElementById('recGenInterest');
+        const emgPEl = document.getElementById('recEmgPrincipal');
+        const emgIEl = document.getElementById('recEmgInterest');
+        const fineEl = document.getElementById('recFineAmt');
+
+        const take = (target) => {
+          const v = Math.min(rem, Math.max(0, Math.round(Number(target) || 0)));
+          rem -= v;
+          return v;
+        };
+
+        const stdSaving = Number(state.rules.monthlyDepositAmount) || 0;
+        const dueGenI = Number(genIEl?.value) || 0;
+        const dueGenP = Number(genPEl?.value) || 0;
+        const dueEmgI = Number(emgIEl?.value) || 0;
+        const dueEmgP = Number(emgPEl?.value) || 0;
+        const dueFine = Number(fineEl?.value) || 0;
+
+        // Priority split: 1) Monthly Saving, 2) Fines, 3) Loan Interest, 4) Loan Principal, 5) Excess to Saving
+        let allocSaving = take(stdSaving);
+        const allocFine = take(dueFine);
+        const allocGenI = take(dueGenI);
+        const allocGenP = take(dueGenP);
+        const allocEmgI = take(dueEmgI);
+        const allocEmgP = take(dueEmgP);
+        if (rem > 0) allocSaving += rem;
+
+        if (savEl) savEl.value = allocSaving;
+        if (fineEl) fineEl.value = allocFine;
+        if (genIEl) genIEl.value = allocGenI;
+        if (genPEl) genPEl.value = allocGenP;
+        if (emgIEl) emgIEl.value = allocEmgI;
+        if (emgPEl) emgPEl.value = allocEmgP;
       };
-      bindPagedButtons('home-act-page', 'homeActivityPage');
-      bindPagedButtons('pipeline-rec-page', 'pipelineReceiptPage');
-      bindPagedButtons('ledger-page', 'ledgerAllPage');
-      bindPagedButtons('ledger-saving-page', 'ledgerSavingPage');
-      bindPagedButtons('ledger-loan-page', 'ledgerLoanPage');
 
-      document.querySelectorAll('[data-print-doc]').forEach((btn) => {
-        btn.onclick = () => {
-          const prevTitle = document.title;
-          const label = btn.getAttribute('data-print-doc') || `${state.groupName} Statement`;
-          document.title = `${label} (${getCurrentBsDateStr()} BS)`;
-          window.print();
-          setTimeout(() => {
-            document.title = prevTitle;
-          }, 400);
-        };
-      });
-
-      const exportCsvBtn = document.getElementById('exportLedgerCsvBtn');
-      if (exportCsvBtn) {
-        exportCsvBtn.onclick = () => {
-          const mId = exportCsvBtn.getAttribute('data-csv-member');
-          const m = state.members.find((x) => x.id === mId) || user;
-          const recs = state.receipts.filter((r) => r.memberId === m.id && r.status === 'VERIFIED');
-          const lns = state.loans.filter((l) => l.memberId === m.id);
-          const rows = [['Date (BS)', 'Type', 'Particulars', 'Amount (Rs.)', 'Status']];
-          recs.forEach((r) => {
-            const tot = (Number(r.savingAmount) || 0) + (Number(r.generalPrincipal) || 0) + (Number(r.generalInterest) || 0) + (Number(r.emergencyPrincipal) || 0) + (Number(r.emergencyInterest) || 0) + (Number(r.fineAmount) || 0);
-            rows.push([r.bsDate || '', r.isDirectAdjustment ? 'ADJUSTMENT' : 'RECEIPT', (r.isDirectAdjustment ? r.adjustmentRemark : r.paymentMethod) || '', tot, r.status]);
-          });
-          lns.forEach((l) => {
-            rows.push([l.issuedDateStr || '', 'LOAN', `${l.type} Loan (${l.purpose || ''})`, l.principal, l.status]);
-          });
-          const csvContent = rows.map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n');
-          const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-          const a = document.createElement('a');
-          a.href = URL.createObjectURL(blob);
-          a.download = `NABHS_Ledger_${m.username}_${getCurrentBsDateStr()}.csv`;
-          a.click();
-          showToast('Ledger exported as CSV!', 'success');
-        };
-      }
-
-      const shareSummaryBtn = document.getElementById('shareLedgerSummaryBtn');
-      if (shareSummaryBtn) {
-        shareSummaryBtn.onclick = async () => {
-          const mId = shareSummaryBtn.getAttribute('data-share-member');
-          const m = state.members.find((x) => x.id === mId) || user;
-          const eq = computeMemberEqualEquity(m.id);
-          const activeLoanBal = state.loans
-            .filter((l) => l.memberId === m.id && l.status === 'DISBURSED')
-            .reduce((s, l) => s + (Number(l.remainingPrincipal) || 0), 0);
-          const shareText = `📊 *${state.groupName}* (${getCurrentBsDateStr()} BS)\n👤 Member: *${m.name}* (@${m.username})\n💰 Equal Saving: ${formatRs(eq.equalBaseSaving)}\n📈 Profit Share: +${formatRs(eq.equalProfitShare)}\n🏦 Net Equity: *${formatRs(eq.totalEquity)}*\n💳 Active Loan Balance: ${formatRs(activeLoanBal)}`;
-          if (navigator.share) {
-            try {
-              await navigator.share({ title: `${state.groupName} Summary`, text: shareText });
-              return;
-            } catch (err) {}
-          }
-          try {
-            await navigator.clipboard.writeText(shareText);
-            showToast('Summary copied! Paste it in WhatsApp or Viber.', 'success');
-          } catch (err) {
-            showToast('Copy failed. Please try again.', 'error');
-          }
-        };
-      }
-
-      // Pay / Loan Events
-      document.querySelectorAll('[data-paytab]').forEach((btn) => {
-        btn.onclick = () => {
-          state.payLoanSubTab = btn.getAttribute('data-paytab');
-          render();
-        };
-      });
-
-      const earlyChk = document.getElementById('recEarlySettlement');
-      if (earlyChk) {
-        earlyChk.onchange = () => {
-          const genP = document.getElementById('recGenPrincipal');
-          const genI = document.getElementById('recGenInterest');
-          const calcBox = document.getElementById('earlySettlementCalcBox');
-          if (earlyChk.checked) {
-            if (genP) genP.value = earlyChk.getAttribute('data-rem');
-            if (genI) genI.value = earlyChk.getAttribute('data-int');
-            if (calcBox) calcBox.classList.remove('hidden');
-          } else {
-            if (genP) genP.value = earlyChk.getAttribute('data-sug');
-            if (genI) genI.value = earlyChk.getAttribute('data-sug-int');
-            if (calcBox) calcBox.classList.add('hidden');
-          }
-        };
-      }
-
-      let pendingProofDataUrl = '';
       const recProofInput = document.getElementById('recProofFile');
       if (recProofInput) {
         recProofInput.onchange = async (e) => {
@@ -4797,6 +4671,36 @@
           if (pendingProofDataUrl && box && img) {
             img.src = pendingProofDataUrl;
             box.classList.remove('hidden');
+          }
+
+          const ocrBox = document.getElementById('recOcrStatus');
+          if (ocrBox && typeof Tesseract !== 'undefined') {
+            ocrBox.classList.remove('hidden');
+            ocrBox.textContent = '🔍 Scanning receipt to detect amount & reference...';
+            try {
+              const res = await Tesseract.recognize(file, 'eng');
+              const text = (res && res.data && res.data.text) || '';
+              const amtMatches = [...text.matchAll(/(?:rs\.?|npr|amount|total|paid)\s*[:\-]?\s*([0-9,]+(?:\.\d{1,2})?)/gi)]
+                .map((m) => Number(String(m[1]).replace(/,/g, '')))
+                .filter((n) => n >= 50 && n <= 10000000);
+              const detectedAmt = amtMatches.length > 0 ? Math.max(...amtMatches) : 0;
+
+              const refMatch = text.match(/(?:ref(?:erence)?|txn|txnid|id|code)\s*[:#\-]?\s*([A-Z0-9\-]{5,20})/i);
+              const detectedRef = refMatch ? refMatch[1] : '';
+              const refEl = document.getElementById('recRef');
+              if (detectedRef && refEl && !refEl.value.trim()) {
+                refEl.value = detectedRef;
+              }
+
+              if (detectedAmt > 0) {
+                autoSplitReceiptAmount(detectedAmt);
+                ocrBox.textContent = `✅ Detected ${formatRs(detectedAmt)}${detectedRef ? ` (Ref: ${detectedRef})` : ''} — Auto-split applied! Please verify below.`;
+              } else {
+                ocrBox.textContent = 'ℹ️ Receipt attached. Could not auto-read amount—please confirm the numbers below.';
+              }
+            } catch (ocrErr) {
+              ocrBox.textContent = 'ℹ️ Receipt attached. Please confirm the numbers below.';
+            }
           }
         };
       }
@@ -5247,11 +5151,11 @@
       document.querySelectorAll('[data-view-proof]').forEach((btn) => {
         btn.onclick = () => {
           const r = state.receipts.find((x) => x.id === btn.getAttribute('data-view-proof'));
-          if (!r || !r.proofImage) return;
+          if (!r || !r.proofImage || !isSafeDataUrl(r.proofImage)) return;
           openModal(`
             <div class="space-y-3">
               <div class="flex justify-between items-center"><h3 class="font-extrabold text-sm">Receipt Proof</h3><button onclick="closeModal()" class="text-xl font-bold">&times;</button></div>
-              <img src="${r.proofImage}" class="w-full rounded-2xl border border-slate-200" />
+              <img src="${escapeHtml(r.proofImage)}" class="w-full rounded-2xl border border-slate-200" />
             </div>
           `);
         };
@@ -5479,6 +5383,11 @@
             showToast('Co-Admin cannot reset the Primary Admin PIN.', 'error');
             return;
           }
+          if (m.email && typeof firebase !== 'undefined' && firebase.auth) {
+            try {
+              await firebase.auth().sendPasswordResetEmail(m.email);
+            } catch (authErr) {}
+          }
           const newHash = await hashPin('1111');
           const ok = await runWithButtonSaving(btn, (draft) => {
             const target = draft.members.find((x) => x.id === memberId);
@@ -5489,7 +5398,7 @@
               target.isLocked = false;
               target.updatedAt = Date.now();
             }
-          }, `${m.name}'s PIN reset & account unlocked in cloud.`);
+          }, `${m.name}'s PIN reset & password reset email sent.`);
           if (ok) render();
         };
       });
@@ -5498,6 +5407,47 @@
         btn.onclick = () => {
           const memberId = btn.getAttribute('data-edit-member');
           openEditMemberModal(memberId, user);
+        };
+      });
+
+      document.querySelectorAll('[data-delete-member]').forEach((btn) => {
+        btn.onclick = () => {
+          if (user.role !== 'ADMIN') return;
+          const memberId = btn.getAttribute('data-delete-member');
+          const target = state.members.find((x) => x.id === memberId);
+          if (!target || target.id === user.id) return;
+
+          openModal(`
+            <div class="space-y-3 text-xs">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                <h3 class="text-base font-extrabold text-rose-700">🗑️ Delete Member Account</h3>
+                <button onclick="closeModal()" class="text-slate-400 text-xl font-bold">&times;</button>
+              </div>
+              <p class="text-slate-600">Are you sure you want to permanently delete <b>${escapeHtml(target.name)}</b> (@${escapeHtml(target.username)})? This is intended for accounts created by mistake.</p>
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <button onclick="closeModal()" type="button" class="py-2.5 rounded-2xl bg-slate-100 text-slate-700 font-bold">Cancel</button>
+                <button id="confirmDeleteMemberBtn" type="button" class="py-2.5 rounded-2xl bg-rose-700 hover:bg-rose-800 text-white font-bold">Delete Permanently</button>
+              </div>
+            </div>
+          `);
+
+          document.getElementById('confirmDeleteMemberBtn').onclick = async (e) => {
+            const ok = await runWithButtonSaving(e.currentTarget, (draft) => {
+              draft.members = draft.members.filter((m) => m.id !== target.id);
+              draft.activityLog.unshift({
+                id: 'act_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+                category: 'MEMBER_DELETED',
+                title: `Deleted member account: ${target.name}`,
+                amount: 0,
+                actor: user.name,
+                timestampNpt: getKathmanduTimestamp()
+              });
+            }, `${target.name} permanently deleted from Firestore.`);
+            if (ok) {
+              closeModal();
+              render();
+            }
+          };
         };
       });
 
@@ -5560,6 +5510,44 @@
           const ok = await runWithButtonSaving(e.currentTarget, (draft) => {
             draft.groupLogo = '';
           }, 'Group logo removed in cloud.');
+          if (ok) render();
+        };
+      }
+
+      const qrSettingsForm = document.getElementById('paymentQrSettingsForm');
+      if (qrSettingsForm) {
+        qrSettingsForm.onsubmit = async (e) => {
+          e.preventDefault();
+          const submitBtn = e.target.querySelector('button[type="submit"]');
+          const note = document.getElementById('settingPaymentQrNote').value.trim();
+          const ok = await runWithButtonSaving(submitBtn, (draft) => {
+            draft.paymentQrNote = note;
+          }, 'Payment QR details saved to cloud!');
+          if (ok) render();
+        };
+      }
+
+      const qrFileInput = document.getElementById('paymentQrFileInput');
+      if (qrFileInput) {
+        qrFileInput.onchange = async (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const dataUrl = await compressImageFile(file, 480);
+          if (dataUrl) {
+            const ok = await commitCloudMutation((draft) => {
+              draft.paymentQrImage = dataUrl;
+            }, 'Payment QR code uploaded to cloud!');
+            if (ok) render();
+          }
+        };
+      }
+
+      const removeQrBtn = document.getElementById('removePaymentQrBtn');
+      if (removeQrBtn) {
+        removeQrBtn.onclick = async (e) => {
+          const ok = await runWithButtonSaving(e.currentTarget, (draft) => {
+            draft.paymentQrImage = '';
+          }, 'Payment QR code removed.');
           if (ok) render();
         };
       }
@@ -5825,5 +5813,5 @@
       initFirebaseAuthAndStream();
     });
   </script>
-
-<iframe ng-non-bindable="" frameborder="0" hspace="0" marginheight="0" marginwidth="0" scrolling="no" tabindex="-1" vspace="0" width="100%" aria-hidden="true" id="I0_1796674506351" name="I0_1796674506351" src="https://nabhs-2ebf5.firebaseapp.com/__/auth/iframe?apiKey=AIzaSyCzjMcz86iNOFQMzHrMAhnXRWow0elOsNY&amp;appName=%5BDEFAULT%5D&amp;v=10.12.2&amp;eid=p&amp;usegapi=1&amp;jsh=m%3B%2F_%2Fscs%2Fabc-static%2F_%2Fjs%2Fk%3Dgapi.lb.en.smUXTMp7CeY.O%2Fd%3D1%2Frs%3DAHpOoo_-UMASGI-dbLvJPxfO6N46l3l46A%2Fm%3D__features__#id=I0_1796674506351&amp;_gfid=I0_1796674506351&amp;parent=https%3A%2F%2Fbijaygm.github.io&amp;pfname=&amp;rpctoken=63390600" __gcrchildframeremotetoken="316c3f46ebd33fca30f75208c5a95b0c" style="position: absolute; top: -100px; width: 1px; height: 1px;"></iframe></body></html>
+</body>
+</html>
