@@ -162,6 +162,7 @@
       firebaseConfig: loadSavedFirebaseConfig(),
       language: 'EN',
       currentUserId: null,
+      adminOriginalUserId: null,
       activeTab: 'home',
       ledgerHistoryTab: 'all',
       ledgerAllPage: 1,
@@ -996,6 +997,7 @@
       googleSignedInEmail = '';
       lastWelcomeToastUserId = null;
       state.currentUserId = null;
+      state.adminOriginalUserId = null;
       state.activeTab = 'home';
       render();
     }
@@ -2074,8 +2076,16 @@
         ? `<div class="bg-rose-600 text-white text-[10px] font-extrabold text-center py-1.5 px-3 flex items-center justify-center gap-1.5"><span>📡</span><span>You are offline — live cloud saves are paused until reconnected.</span></div>`
         : '';
 
+      const impersonationBanner = state.adminOriginalUserId
+        ? `<div class="bg-amber-500 text-slate-950 text-[11px] font-extrabold px-3.5 py-2 flex items-center justify-between gap-2">
+            <span class="truncate">👁️ Testing as: ${escapeHtml(user.name)} (${escapeHtml(user.role)})</span>
+            <button id="exitImpersonationBtn" type="button" class="px-2.5 py-1 rounded-xl bg-slate-900 text-white text-[10px] font-extrabold shrink-0">Return to Admin</button>
+          </div>`
+        : '';
+
       return `
         ${offlineBanner}
+        ${impersonationBanner}
         <header class="sticky top-0 z-30 bg-white border-b border-slate-200/80 px-3.5 py-2.5 flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
             ${logoHtml}
@@ -3512,6 +3522,11 @@
                       }
                       <button data-edit-member="${m.id}" type="button" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 text-indigo-800 font-bold text-[10px]">Edit</button>
                       ${
+                        user.role === 'ADMIN' && m.id !== user.id
+                          ? `<button data-impersonate-member="${m.id}" type="button" title="Test this member's account" class="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-[10px]">👁️ Test</button>`
+                          : ''
+                      }
+                      ${
                         m.pinResetRequested
                           ? `<button data-reset-pin-member="${m.id}" type="button" class="px-2.5 py-1.5 rounded-xl bg-amber-100 text-amber-900 font-bold text-[10px]">Reset PIN</button>`
                           : ''
@@ -4564,6 +4579,19 @@
       });
 
       // Topbar & Floating AI Controls
+      const exitImpBtn = document.getElementById('exitImpersonationBtn');
+      if (exitImpBtn) {
+        exitImpBtn.onclick = () => {
+          if (state.adminOriginalUserId) {
+            state.currentUserId = state.adminOriginalUserId;
+            state.adminOriginalUserId = null;
+            state.activeTab = 'admin';
+            showToast('Returned to Admin account.', 'info');
+            render();
+          }
+        };
+      }
+
       const langBtn = document.getElementById('topbarLangToggleBtn');
       if (langBtn) langBtn.onclick = toggleLanguage;
 
@@ -5403,6 +5431,20 @@
         btn.onclick = () => {
           const memberId = btn.getAttribute('data-edit-member');
           openEditMemberModal(memberId, user);
+        };
+      });
+
+      document.querySelectorAll('[data-impersonate-member]').forEach((btn) => {
+        btn.onclick = () => {
+          if (user.role !== 'ADMIN') return;
+          const memberId = btn.getAttribute('data-impersonate-member');
+          const target = state.members.find((m) => m.id === memberId && m.active);
+          if (!target) return;
+          state.adminOriginalUserId = user.id;
+          state.currentUserId = target.id;
+          state.activeTab = 'home';
+          showToast(`Testing app as ${target.name}`, 'info');
+          render();
         };
       });
 
