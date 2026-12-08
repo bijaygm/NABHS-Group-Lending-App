@@ -4550,6 +4550,156 @@
           }
         };
       }
+    }
+
+    function bindAppEvents(user) {
+      // Bottom Navigation Tabs
+      document.querySelectorAll('[data-nav]').forEach((btn) => {
+        btn.onclick = () => {
+          const nextTab = btn.getAttribute('data-nav');
+          if (!nextTab) return;
+          state.activeTab = nextTab;
+          render();
+        };
+      });
+
+      // Topbar & Floating AI Controls
+      const langBtn = document.getElementById('topbarLangToggleBtn');
+      if (langBtn) langBtn.onclick = toggleLanguage;
+
+      const cloudBtn = document.getElementById('topbarLiveCloudBtn');
+      if (cloudBtn) cloudBtn.onclick = openCloudStatusModal;
+
+      const pinHomeBtn = document.getElementById('topbarPinHomeBtn');
+      if (pinHomeBtn) pinHomeBtn.onclick = openInstallHomeScreenModal;
+
+      const notifBtn = document.getElementById('topbarNotifBtn');
+      if (notifBtn) notifBtn.onclick = () => openNotificationsModal(user);
+
+      const profileBtn = document.getElementById('openProfileBtn');
+      if (profileBtn) profileBtn.onclick = () => openProfileModal(user);
+
+      const aiBtn = document.getElementById('openAiBtn');
+      if (aiBtn) aiBtn.onclick = () => openAiAssistantModal(user);
+
+      // Home Tab Quick Actions & Pagination
+      const quickSecBtn = document.getElementById('quickSecureProfileBtn');
+      if (quickSecBtn) quickSecBtn.onclick = () => openProfileModal(user);
+
+      const quickRemindBtn = document.getElementById('homeQuickRemindBtn');
+      if (quickRemindBtn) {
+        quickRemindBtn.onclick = async () => {
+          await postManualAiDuesReminder(user.name);
+          showToast('Friendly AI dues reminder posted to Community & Alerts!', 'success');
+        };
+      }
+
+      const waRemindBtn = document.getElementById('homeWhatsAppRemindBtn');
+      if (waRemindBtn) {
+        waRemindBtn.onclick = () => {
+          const activeMembers = state.members.filter((m) => m.active);
+          const pending = activeMembers.filter(
+            (m) =>
+              !state.receipts.some(
+                (r) =>
+                  r.memberId === m.id &&
+                  Number(r.bsYear) === Number(state.currentBsYear) &&
+                  Number(r.bsMonthIndex) === Number(state.currentBsMonthIndex) &&
+                  !r.isDirectAdjustment &&
+                  (r.status === 'VERIFIED' || r.status === 'PENDING') &&
+                  (Number(r.savingAmount) || 0) > 0
+              )
+          );
+          openModal(`
+            <div class="space-y-3 text-xs">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                <h3 class="text-base font-extrabold text-slate-900">💬 Personal WhatsApp Reminders</h3>
+                <button onclick="closeModal()" class="text-slate-400 text-xl font-bold">&times;</button>
+              </div>
+              <div class="space-y-2 max-h-[60vh] overflow-y-auto">
+                ${pending
+                  .map((m) => {
+                    const phone = String(m.phone || '').replace(/[^\d]/g, '');
+                    const msg = encodeURIComponent(
+                      `Namaste ${m.name}! Friendly reminder from ${state.groupName} for ${getCurrentBsMonthLabel()} monthly saving (${formatRs(state.rules.monthlyDepositAmount)}). Please submit your receipt in the app when ready. Thank you!`
+                    );
+                    const waUrl = phone ? `https://wa.me/${phone}?text=${msg}` : `https://wa.me/?text=${msg}`;
+                    return `
+                      <div class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                          <p class="font-bold text-slate-900 truncate">${escapeHtml(m.name)}</p>
+                          <p class="text-[10px] text-slate-500">${m.phone ? escapeHtml(m.phone) : 'No phone saved (choose contact in WhatsApp)'}</p>
+                        </div>
+                        <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-[10px] shrink-0">Send</a>
+                      </div>
+                    `;
+                  })
+                  .join('')}
+              </div>
+            </div>
+          `);
+        };
+      }
+
+      document.querySelectorAll('[data-home-act-page]').forEach((btn) => {
+        btn.onclick = () => {
+          state.homeActivityPage = Number(btn.getAttribute('data-home-act-page')) || 1;
+          render();
+        };
+      });
+
+      // Pay / Loan Tab Controls
+      document.querySelectorAll('[data-paytab]').forEach((btn) => {
+        btn.onclick = () => {
+          state.payLoanSubTab = btn.getAttribute('data-paytab');
+          render();
+        };
+      });
+
+      document.querySelectorAll('[data-pipeline-rec-page]').forEach((btn) => {
+        btn.onclick = () => {
+          state.pipelineReceiptPage = Number(btn.getAttribute('data-pipeline-rec-page')) || 1;
+          render();
+        };
+      });
+
+      const earlyChk = document.getElementById('recEarlySettlement');
+      if (earlyChk) {
+        earlyChk.onchange = () => {
+          const prinEl = document.getElementById('recGenPrincipal');
+          const intEl = document.getElementById('recGenInterest');
+          const box = document.getElementById('earlySettlementCalcBox');
+          if (earlyChk.checked) {
+            if (prinEl) prinEl.value = earlyChk.getAttribute('data-rem') || '0';
+            if (intEl) intEl.value = earlyChk.getAttribute('data-int') || '0';
+            if (box) box.classList.remove('hidden');
+          } else {
+            if (prinEl) prinEl.value = earlyChk.getAttribute('data-sug') || '0';
+            if (intEl) intEl.value = earlyChk.getAttribute('data-sug-int') || '0';
+            if (box) box.classList.add('hidden');
+          }
+        };
+      }
+
+      // Ledger Pagination
+      document.querySelectorAll('[data-ledger-page]').forEach((btn) => {
+        btn.onclick = () => {
+          state.ledgerAllPage = Number(btn.getAttribute('data-ledger-page')) || 1;
+          render();
+        };
+      });
+      document.querySelectorAll('[data-ledger-saving-page]').forEach((btn) => {
+        btn.onclick = () => {
+          state.ledgerSavingPage = Number(btn.getAttribute('data-ledger-saving-page')) || 1;
+          render();
+        };
+      });
+      document.querySelectorAll('[data-ledger-loan-page]').forEach((btn) => {
+        btn.onclick = () => {
+          state.ledgerLoanPage = Number(btn.getAttribute('data-ledger-loan-page')) || 1;
+          render();
+        };
+      });
 
       const clearProofBtn = document.getElementById('recProofClearBtn');
       if (clearProofBtn) {
