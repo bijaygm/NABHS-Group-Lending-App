@@ -32,6 +32,12 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .safe-pb { padding-bottom: calc(5.25rem + env(safe-area-inset-bottom)); }
     .nav-pb { padding-bottom: env(safe-area-inset-bottom); }
+    #bottomNavContainer,
+    #bottomNavContainer nav,
+    #bottomNavContainer button {
+      pointer-events: auto;
+      touch-action: manipulation;
+    }
     @keyframes popIn {
       from { opacity: 0; transform: translateY(8px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
@@ -79,7 +85,7 @@
   <div id="toastContainer" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-sm pointer-events-none flex flex-col gap-2"></div>
 
   <!-- Modal Backdrop -->
-  <div id="modalBackdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 items-end sm:items-center justify-center p-0 sm:p-4 hidden">
+  <div id="modalBackdrop" class="fixed inset-0 bg-slate-900/50 z-50 items-end sm:items-center justify-center p-0 sm:p-4 hidden">
     <div id="modalBox" class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[90vh] overflow-y-auto p-5 animate-pop"></div>
   </div>
 
@@ -392,6 +398,9 @@
 
     function getFirebaseAppInstance() {
       if (!hasValidFirebaseConfig(state.firebaseConfig) || typeof firebase === 'undefined') return null;
+      if (!state.firebaseConfig.authDomain && state.firebaseConfig.projectId) {
+        state.firebaseConfig.authDomain = `${state.firebaseConfig.projectId.trim()}.firebaseapp.com`;
+      }
       if (!firebase.apps.length) {
         firebase.initializeApp(state.firebaseConfig);
       }
@@ -2000,18 +2009,18 @@
 
             <div class="relative flex items-center py-0.5">
               <div class="flex-1 border-t border-slate-200"></div>
-              <span class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">or Email / Username &amp; Password</span>
+              <span class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">or Email &amp; Password</span>
               <div class="flex-1 border-t border-slate-200"></div>
             </div>
 
             <form id="loginForm" class="space-y-3.5 text-xs">
               <div>
-                <label class="block font-bold text-slate-700 mb-1">${t('usernameLabel')}</label>
-                <input id="loginIdentifierInput" type="text" placeholder="${t('usernamePlaceholder')}" class="w-full p-3.5 rounded-2xl bg-slate-100/90 border border-slate-200/80 font-semibold text-slate-900 focus:bg-white focus:outline-none focus:border-indigo-600" required />
+                <label class="block font-bold text-slate-700 mb-1">Registered Email Address</label>
+                <input id="loginIdentifierInput" type="email" autocomplete="email" placeholder="name@example.com" class="w-full p-3.5 rounded-2xl bg-slate-100/90 border border-slate-200/80 font-semibold text-slate-900 focus:bg-white focus:outline-none focus:border-indigo-600" required />
               </div>
               <div>
                 <label class="block font-bold text-slate-700 mb-1">Password</label>
-                <input id="loginPinInput" type="password" minlength="6" placeholder="••••••••" class="w-full p-3.5 rounded-2xl bg-slate-100/90 border border-slate-200/80 font-extrabold text-slate-900 tracking-widest focus:bg-white focus:outline-none focus:border-indigo-600" required />
+                <input id="loginPinInput" type="password" autocomplete="current-password" minlength="6" placeholder="Enter your password" class="w-full p-3.5 rounded-2xl bg-slate-100/90 border border-slate-200/80 font-extrabold text-slate-900 tracking-widest focus:bg-white focus:outline-none focus:border-indigo-600" required />
               </div>
               <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] hover:from-[#4c1d95] hover:to-[#5b21b6] text-white font-bold text-sm shadow-lg shadow-indigo-600/25 transition">
                 ${t('signInTitle')}
@@ -2093,25 +2102,25 @@
       }
 
       return `
-        <button id="openAiBtn" type="button" title="NABHS Smart AI" class="fixed bottom-20 right-4 z-30 flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white text-xs font-extrabold shadow-lg shadow-indigo-600/30 hover:opacity-95 transition">
+        <button id="openAiBtn" type="button" title="NABHS Smart AI" class="fixed bottom-20 right-4 z-30 flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white text-xs font-extrabold shadow-lg shadow-indigo-600/30 hover:opacity-95 transition touch-manipulation">
           <span>🤖</span>
           <span>AI</span>
         </button>
 
-        <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-white border-t border-slate-200/80 nav-pb">
+        <nav id="bottomNavBar" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-white border-t border-slate-200/80 nav-pb pointer-events-auto">
           <div class="grid grid-cols-${items.length} py-1.5 px-1">
             ${items
               .map((item) => {
                 const active = state.activeTab === item.id;
                 return `
-                  <button data-nav="${item.id}" type="button" class="relative flex flex-col items-center justify-center py-1 rounded-2xl transition ${
+                  <button data-nav="${item.id}" type="button" class="relative z-10 flex flex-col items-center justify-center py-1.5 rounded-2xl transition cursor-pointer select-none touch-manipulation ${
                     active ? 'text-indigo-700 font-extrabold bg-indigo-50/70' : 'text-slate-500 font-semibold hover:text-slate-800'
                   }">
-                    <span class="text-base leading-none">${item.icon}</span>
-                    <span class="text-[10px] mt-1">${item.label}</span>
+                    <span class="text-base leading-none pointer-events-none">${item.icon}</span>
+                    <span class="text-[10px] mt-1 pointer-events-none">${item.label}</span>
                     ${
                       item.badge > 0
-                        ? `<span class="absolute top-0.5 right-2 px-1.5 min-w-[16px] h-4 rounded-full bg-rose-600 text-white text-[9px] font-bold flex items-center justify-center">${item.badge}</span>`
+                        ? `<span class="absolute top-0.5 right-2 px-1.5 min-w-[16px] h-4 rounded-full bg-rose-600 text-white text-[9px] font-bold flex items-center justify-center pointer-events-none">${item.badge}</span>`
                         : ''
                     }
                   </button>
@@ -4200,7 +4209,7 @@
           <form id="fbConfigForm" class="space-y-2">
             <input id="fbApiKey" type="text" value="${escapeHtml(cfg.apiKey || '')}" placeholder="apiKey" class="w-full p-2 rounded-xl border border-slate-200 font-mono" required />
             <input id="fbProjectId" type="text" value="${escapeHtml(cfg.projectId || '')}" placeholder="projectId" class="w-full p-2 rounded-xl border border-slate-200 font-mono" required />
-            <input id="fbAuthDomain" type="text" value="${escapeHtml(cfg.authDomain || '')}" placeholder="authDomain (optional)" class="w-full p-2 rounded-xl border border-slate-200 font-mono" />
+            <input id="fbAuthDomain" type="text" value="${escapeHtml(cfg.authDomain || '')}" placeholder="authDomain (auto: projectId.firebaseapp.com)" class="w-full p-2 rounded-xl border border-slate-200 font-mono" />
             <input id="fbAppId" type="text" value="${escapeHtml(cfg.appId || '')}" placeholder="appId (optional)" class="w-full p-2 rounded-xl border border-slate-200 font-mono" />
             <input id="fbRoomId" type="text" value="${escapeHtml(cfg.roomId || 'nabhs_main_group')}" placeholder="Group Room ID" class="w-full p-2 rounded-xl border border-slate-200 font-bold" required />
             <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white font-bold">Connect &amp; Stream Live Firestore</button>
@@ -4222,11 +4231,13 @@
 
       document.getElementById('fbConfigForm').onsubmit = async (e) => {
         e.preventDefault();
+        const projId = document.getElementById('fbProjectId').value.trim();
+        const rawAuthDomain = document.getElementById('fbAuthDomain').value.trim();
         state.firebaseConfig = {
           ...state.firebaseConfig,
           apiKey: document.getElementById('fbApiKey').value.trim(),
-          projectId: document.getElementById('fbProjectId').value.trim(),
-          authDomain: document.getElementById('fbAuthDomain').value.trim(),
+          projectId: projId,
+          authDomain: rawAuthDomain || (projId ? `${projId}.firebaseapp.com` : ''),
           appId: document.getElementById('fbAppId').value.trim(),
           roomId: document.getElementById('fbRoomId').value.trim() || 'nabhs_main_group'
         };
@@ -4438,6 +4449,7 @@
       if (form) {
         form.onsubmit = async (e) => {
           e.preventDefault();
+          const submitBtn = e.target.querySelector('button[type="submit"]');
           if (Date.now() < unknownLockUntil) {
             const secs = Math.ceil((unknownLockUntil - Date.now()) / 1000);
             showToast(`Too many failed attempts. Try again in ${secs}s.`, 'error');
@@ -4447,260 +4459,76 @@
           const password = (document.getElementById('loginPinInput').value || '').trim();
           if (!ident || !password) return;
 
-          let loginEmail = ident.includes('@') ? ident : '';
-          if (!loginEmail && Array.isArray(state.members)) {
-            const localMatch = state.members.find((m) => m.active && (m.username || '').toLowerCase() === ident);
-            if (localMatch && localMatch.email) loginEmail = String(localMatch.email).trim().toLowerCase();
-          }
-
-          if (!loginEmail) {
-            showToast('Please enter your registered Email address to sign in with password.', 'error');
+          if (!ident.includes('@')) {
+            showToast('Please enter your registered Email address (e.g. name@gmail.com) to log in with Email + Password.', 'error');
             return;
           }
 
+          setButtonSavingState(submitBtn, true, 'Signing in...');
           try {
-            getFirebaseAppInstance();
-            await firebase.auth().signInWithEmailAndPassword(loginEmail, password);
-          } catch (authErr) {
-            unknownLoginAttempts += 1;
-            if (unknownLoginAttempts >= 3) {
-              unknownLockUntil = Date.now() + 60000;
-              unknownLoginAttempts = 0;
-              showToast('Blocked for 60s after 3 wrong attempts.', 'error');
-            } else {
-              const code = authErr && authErr.code ? authErr.code : '';
-              if (code === 'auth/invalid-credential' || code === 'auth/wrong-password') {
-                showToast('Wrong password or Google-only account. Use Google Sign-In or tap Forgot PIN to reset.', 'error');
-              } else {
-                showToast(`Sign-In failed: ${authErr && authErr.message ? authErr.message : 'Invalid email or password'}`, 'error');
-              }
-            }
-            return;
-          }
+            const loginEmail = ident;
 
-          googleSignedInEmail = loginEmail;
-          await pullLatestFromCloud(true);
-
-          const matched = state.members.find(
-            (m) => m.active && String(m.email || '').trim().toLowerCase() === loginEmail
-          );
-          if (!matched) {
-            await firebase.auth().signOut().catch(() => {});
-            googleSignedInEmail = '';
-            showToast('Access denied: This account is not registered as an active member.', 'error');
-            return;
-          }
-
-          unknownLoginAttempts = 0;
-          state.currentUserId = matched.id;
-          state.activeTab = 'home';
-
-          const welcomeDraft = postFirstLoginWelcome(matched);
-          const encryptedHash = await hashPin(password);
-          const isFbVerified = Boolean(firebase.auth().currentUser && firebase.auth().currentUser.emailVerified);
-          if (matched.pin !== encryptedHash || welcomeDraft || Boolean(matched.emailVerified) !== isFbVerified) {
-            await commitCloudMutation((draft) => {
-              const target = draft.members.find((m) => m.id === matched.id);
-              if (target) {
-                target.pin = encryptedHash;
-                target.emailVerified = isFbVerified;
-                target.failedAttempts = 0;
-                target.isLocked = false;
-              }
-              if (welcomeDraft) {
-                draft.posts = welcomeDraft.posts;
-                draft.welcomedMemberIds = welcomeDraft.welcomedMemberIds;
-              }
-            });
-          }
-
-          runAutomatedBotChecks();
-          showToast(`Welcome, ${matched.name}!`, 'success');
-          render();
-        };
-      }
-
-      const forgotBtn = document.getElementById('forgotPinRequestBtn');
-      if (forgotBtn) {
-        forgotBtn.onclick = () => {
-          showToast('Please contact your Group Admin to approve and send a password reset link to your email.', 'info');
-        };
-      }
-    }
-
-    function bindAppEvents(user) {
-      const topLangBtn = document.getElementById('topbarLangToggleBtn');
-      if (topLangBtn) topLangBtn.onclick = toggleLanguage;
-
-      const topPinHomeBtn = document.getElementById('topbarPinHomeBtn');
-      if (topPinHomeBtn) topPinHomeBtn.onclick = () => openInstallHomeScreenModal();
-
-      const profileBtn = document.getElementById('openProfileBtn');
-      if (profileBtn) profileBtn.onclick = () => openProfileModal(user);
-
-      const quickSecBtn = document.getElementById('quickSecureProfileBtn');
-      if (quickSecBtn) quickSecBtn.onclick = () => openProfileModal(user);
-
-      const notifBtn = document.getElementById('topbarNotifBtn');
-      if (notifBtn) notifBtn.onclick = () => openNotificationsModal(user);
-
-      const aiBtn = document.getElementById('openAiBtn');
-      if (aiBtn) aiBtn.onclick = () => openAiAssistantModal(user);
-
-      const cloudBtn = document.getElementById('topbarLiveCloudBtn');
-      if (cloudBtn) cloudBtn.onclick = () => openCloudStatusModal();
-
-      const homeQuickRemindBtn = document.getElementById('homeQuickRemindBtn');
-      if (homeQuickRemindBtn) {
-        homeQuickRemindBtn.onclick = async () => {
-          await postManualAiDuesReminder(user.name);
-          showToast('Friendly payment reminder posted to Community & Alerts!', 'success');
-        };
-      }
-
-      const homeWhatsAppRemindBtn = document.getElementById('homeWhatsAppRemindBtn');
-      if (homeWhatsAppRemindBtn) {
-        homeWhatsAppRemindBtn.onclick = () => {
-          const activeMembers = state.members.filter((m) => m.active);
-          const pendingMembers = activeMembers.filter(
-            (m) =>
-              !state.receipts.some(
-                (r) =>
-                  r.memberId === m.id &&
-                  Number(r.bsYear) === Number(state.currentBsYear) &&
-                  Number(r.bsMonthIndex) === Number(state.currentBsMonthIndex) &&
-                  !r.isDirectAdjustment &&
-                  (r.status === 'VERIFIED' || r.status === 'PENDING') &&
-                  (Number(r.savingAmount) || 0) > 0
-              )
-          );
-
-          if (pendingMembers.length === 0) {
-            showToast('All active members have already paid this month!', 'success');
-            return;
-          }
-
-          const formatWaPhone = (rawPhone) => {
-            const digits = String(rawPhone || '').replace(/\D/g, '');
-            if (!digits) return '';
-            if (digits.length === 10 && (digits.startsWith('98') || digits.startsWith('97'))) {
-              return `977${digits}`;
-            }
-            return digits;
-          };
-
-          openModal(`
-            <div class="space-y-3 text-xs">
-              <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-                <h3 class="text-base font-extrabold text-slate-900">💬 Personal WhatsApp Reminders</h3>
-                <button onclick="closeModal()" class="text-slate-400 text-xl font-bold">&times;</button>
-              </div>
-              <p class="text-[11px] text-slate-500">Tap <b>Send</b> next to each pending member to open a personal WhatsApp chat with their pre-filled reminder.</p>
-              <div class="space-y-2 max-h-[55vh] overflow-y-auto">
-                ${pendingMembers
-                  .map((m) => {
-                    const waPhone = formatWaPhone(m.phone);
-                    const personalMsg = `🙏 Namaste ${m.name},\n\nFriendly reminder from *${state.groupName}* for ${getCurrentBsMonthLabel()}: please submit your monthly saving (${formatRs(state.rules.monthlyDepositAmount)}) and any due loan installment before Meeting Day ${state.rules.meetingDayBs} in the NABHS app.\n\nThank you!`;
-                    const waUrl = `https://wa.me/${waPhone}?text=${encodeURIComponent(personalMsg)}`;
-                    return `
-                      <div class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2">
-                        <div class="min-w-0">
-                          <p class="font-extrabold text-slate-900 truncate">${escapeHtml(m.name)}</p>
-                          <p class="text-[10px] text-slate-500">${m.phone ? escapeHtml(m.phone) : 'No phone saved (pick contact in WhatsApp)'}</p>
-                        </div>
-                        <a href="${waUrl}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] shrink-0">💬 Send</a>
-                      </div>
-                    `;
-                  })
-                  .join('')}
-              </div>
-            </div>
-          `);
-        };
-      }
-
-      const autoSplitReceiptAmount = (totalDetected) => {
-        let rem = Math.round(Number(totalDetected) || 0);
-        if (rem <= 0) return;
-
-        const savEl = document.getElementById('recSavingAmt');
-        const genPEl = document.getElementById('recGenPrincipal');
-        const genIEl = document.getElementById('recGenInterest');
-        const emgPEl = document.getElementById('recEmgPrincipal');
-        const emgIEl = document.getElementById('recEmgInterest');
-        const fineEl = document.getElementById('recFineAmt');
-
-        const take = (target) => {
-          const v = Math.min(rem, Math.max(0, Math.round(Number(target) || 0)));
-          rem -= v;
-          return v;
-        };
-
-        const stdSaving = Number(state.rules.monthlyDepositAmount) || 0;
-        const dueGenI = Number(genIEl?.value) || 0;
-        const dueGenP = Number(genPEl?.value) || 0;
-        const dueEmgI = Number(emgIEl?.value) || 0;
-        const dueEmgP = Number(emgPEl?.value) || 0;
-        const dueFine = Number(fineEl?.value) || 0;
-
-        // Priority split: 1) Monthly Saving, 2) Fines, 3) Loan Interest, 4) Loan Principal, 5) Excess to Saving
-        let allocSaving = take(stdSaving);
-        const allocFine = take(dueFine);
-        const allocGenI = take(dueGenI);
-        const allocGenP = take(dueGenP);
-        const allocEmgI = take(dueEmgI);
-        const allocEmgP = take(dueEmgP);
-        if (rem > 0) allocSaving += rem;
-
-        if (savEl) savEl.value = allocSaving;
-        if (fineEl) fineEl.value = allocFine;
-        if (genIEl) genIEl.value = allocGenI;
-        if (genPEl) genPEl.value = allocGenP;
-        if (emgIEl) emgIEl.value = allocEmgI;
-        if (emgPEl) emgPEl.value = allocEmgP;
-      };
-
-      const recProofInput = document.getElementById('recProofFile');
-      if (recProofInput) {
-        recProofInput.onchange = async (e) => {
-          const file = e.target.files[0];
-          if (!file) return;
-          pendingProofDataUrl = await compressImageFile(file, 520);
-          const box = document.getElementById('recProofPreviewBox');
-          const img = document.getElementById('recProofPreviewImg');
-          if (pendingProofDataUrl && box && img) {
-            img.src = pendingProofDataUrl;
-            box.classList.remove('hidden');
-          }
-
-          const ocrBox = document.getElementById('recOcrStatus');
-          if (ocrBox && typeof Tesseract !== 'undefined') {
-            ocrBox.classList.remove('hidden');
-            ocrBox.textContent = '🔍 Scanning receipt to detect amount & reference...';
             try {
-              const res = await Tesseract.recognize(file, 'eng');
-              const text = (res && res.data && res.data.text) || '';
-              const amtMatches = [...text.matchAll(/(?:rs\.?|npr|amount|total|paid)\s*[:\-]?\s*([0-9,]+(?:\.\d{1,2})?)/gi)]
-                .map((m) => Number(String(m[1]).replace(/,/g, '')))
-                .filter((n) => n >= 50 && n <= 10000000);
-              const detectedAmt = amtMatches.length > 0 ? Math.max(...amtMatches) : 0;
-
-              const refMatch = text.match(/(?:ref(?:erence)?|txn|txnid|id|code)\s*[:#\-]?\s*([A-Z0-9\-]{5,20})/i);
-              const detectedRef = refMatch ? refMatch[1] : '';
-              const refEl = document.getElementById('recRef');
-              if (detectedRef && refEl && !refEl.value.trim()) {
-                refEl.value = detectedRef;
-              }
-
-              if (detectedAmt > 0) {
-                autoSplitReceiptAmount(detectedAmt);
-                ocrBox.textContent = `✅ Detected ${formatRs(detectedAmt)}${detectedRef ? ` (Ref: ${detectedRef})` : ''} — Auto-split applied! Please verify below.`;
+              getFirebaseAppInstance();
+              await firebase.auth().signInWithEmailAndPassword(loginEmail, password);
+            } catch (authErr) {
+              unknownLoginAttempts += 1;
+              if (unknownLoginAttempts >= 3) {
+                unknownLockUntil = Date.now() + 60000;
+                unknownLoginAttempts = 0;
+                showToast('Blocked for 60s after 3 wrong attempts.', 'error');
               } else {
-                ocrBox.textContent = 'ℹ️ Receipt attached. Could not auto-read amount—please confirm the numbers below.';
+                const code = authErr && authErr.code ? authErr.code : '';
+                if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
+                  showToast('Invalid email or password. (If you only used Google before, sign in with Google once and set a password in My Profile.)', 'error');
+                } else {
+                  showToast(`Sign-In failed: ${authErr && authErr.message ? authErr.message : 'Invalid email or password'}`, 'error');
+                }
               }
-            } catch (ocrErr) {
-              ocrBox.textContent = 'ℹ️ Receipt attached. Please confirm the numbers below.';
+              return;
             }
+
+            googleSignedInEmail = loginEmail;
+            await pullLatestFromCloud(true);
+
+            const matched = state.members.find(
+              (m) => m.active && String(m.email || '').trim().toLowerCase() === loginEmail
+            );
+            if (!matched) {
+              await firebase.auth().signOut().catch(() => {});
+              googleSignedInEmail = '';
+              showToast('Access denied: This account is not registered as an active member.', 'error');
+              return;
+            }
+
+            unknownLoginAttempts = 0;
+            state.currentUserId = matched.id;
+            state.activeTab = 'home';
+
+            const welcomeDraft = postFirstLoginWelcome(matched);
+            const encryptedHash = await hashPin(password);
+            const isFbVerified = Boolean(firebase.auth().currentUser && firebase.auth().currentUser.emailVerified);
+            if (matched.pin !== encryptedHash || welcomeDraft || Boolean(matched.emailVerified) !== isFbVerified) {
+              await commitCloudMutation((draft) => {
+                const target = draft.members.find((m) => m.id === matched.id);
+                if (target) {
+                  target.pin = encryptedHash;
+                  target.emailVerified = isFbVerified;
+                  target.failedAttempts = 0;
+                  target.isLocked = false;
+                }
+                if (welcomeDraft) {
+                  draft.posts = welcomeDraft.posts;
+                  draft.welcomedMemberIds = welcomeDraft.welcomedMemberIds;
+                }
+              });
+            }
+
+            runAutomatedBotChecks();
+            showToast(`Welcome, ${matched.name}!`, 'success');
+            render();
+          } finally {
+            setButtonSavingState(submitBtn, false);
           }
         };
       }
