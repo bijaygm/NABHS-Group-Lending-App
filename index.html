@@ -4565,6 +4565,479 @@
       const aiBtn = document.getElementById('openAiBtn');
       if (aiBtn) aiBtn.onclick = () => openAiAssistantModal(user);
 
+      // Sub-tab Navigation (Pay/Loan, Ledger, Community, Admin)
+      document.querySelectorAll('[data-paytab]').forEach((btn) => {
+        btn.onclick = () => {
+          state.payLoanSubTab = btn.getAttribute('data-paytab') || 'receipt';
+          render();
+        };
+      });
+
+      document.querySelectorAll('[data-ledgertab]').forEach((btn) => {
+        btn.onclick = () => {
+          state.ledgerHistoryTab = btn.getAttribute('data-ledgertab') || 'all';
+          render();
+        };
+      });
+
+      document.querySelectorAll('[data-cfilter]').forEach((btn) => {
+        btn.onclick = () => {
+          state.communityFilter = btn.getAttribute('data-cfilter') || 'all';
+          render();
+        };
+      });
+
+      document.querySelectorAll('[data-admintab]').forEach((btn) => {
+        btn.onclick = () => {
+          state.adminSubTab = btn.getAttribute('data-admintab') || 'approvals';
+          render();
+        };
+      });
+
+      // Pagination & Print Handlers
+      document.querySelectorAll('[data-home-act-page]').forEach((btn) => {
+        btn.onclick = () => {
+          state.homeActivityPage = Number(btn.getAttribute('data-home-act-page')) || 1;
+          render();
+        };
+      });
+      document.querySelectorAll('[data-pipeline-rec-page]').forEach((btn) => {
+        btn.onclick = () => {
+          state.pipelineReceiptPage = Number(btn.getAttribute('data-pipeline-rec-page')) || 1;
+          render();
+        };
+      });
+      document.querySelectorAll('[data-ledger-page]').forEach((btn) => {
+        btn.onclick = () => {
+          state.ledgerAllPage = Number(btn.getAttribute('data-ledger-page')) || 1;
+          render();
+        };
+      });
+      document.querySelectorAll('[data-ledger-saving-page]').forEach((btn) => {
+        btn.onclick = () => {
+          state.ledgerSavingPage = Number(btn.getAttribute('data-ledger-saving-page')) || 1;
+          render();
+        };
+      });
+      document.querySelectorAll('[data-ledger-loan-page]').forEach((btn) => {
+        btn.onclick = () => {
+          state.ledgerLoanPage = Number(btn.getAttribute('data-ledger-loan-page')) || 1;
+          render();
+        };
+      });
+      document.querySelectorAll('[data-print-doc]').forEach((btn) => {
+        btn.onclick = () => window.print();
+      });
+
+      // Home Remind & Personal WhatsApp Reminders
+      const homeRemindBtn = document.getElementById('homeQuickRemindBtn');
+      if (homeRemindBtn) {
+        homeRemindBtn.onclick = async () => {
+          await postManualAiDuesReminder(user.name);
+          showToast('Friendly AI dues reminder posted to Community & Alerts!', 'success');
+        };
+      }
+
+      const waRemindBtn = document.getElementById('homeWhatsAppRemindBtn');
+      if (waRemindBtn) {
+        waRemindBtn.onclick = () => {
+          const activeMembersList = state.members.filter((m) => m.active);
+          const pendingList = activeMembersList.filter(
+            (m) =>
+              !state.receipts.some(
+                (r) =>
+                  r.memberId === m.id &&
+                  Number(r.bsYear) === Number(state.currentBsYear) &&
+                  Number(r.bsMonthIndex) === Number(state.currentBsMonthIndex) &&
+                  !r.isDirectAdjustment &&
+                  (r.status === 'VERIFIED' || r.status === 'PENDING') &&
+                  (Number(r.savingAmount) || 0) > 0
+              )
+          );
+          openModal(`
+            <div class="space-y-3 text-xs">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                <h3 class="text-base font-extrabold text-slate-900">💬 Personal WhatsApp Reminders</h3>
+                <button onclick="closeModal()" class="text-slate-400 text-xl font-bold">&times;</button>
+              </div>
+              <p class="text-slate-500">Tap <b>Send</b> next to any pending member to open a personal WhatsApp message with their pre-filled reminder.</p>
+              <div class="space-y-2 max-h-[55vh] overflow-y-auto">
+                ${pendingList
+                  .map((m) => {
+                    const msg = `Namaste ${m.name} ji! 🙏 Friendly reminder from ${state.groupName}: your ${getCurrentBsMonthLabel()} monthly saving (${formatRs(state.rules.monthlyDepositAmount)}) is pending. Please submit your receipt in the NABHS app when convenient. Thank you!`;
+                    const phoneDigits = String(m.phone || '').replace(/\D/g, '');
+                    const waUrl = phoneDigits
+                      ? `https://wa.me/${phoneDigits}?text=${encodeURIComponent(msg)}`
+                      : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+                    return `
+                      <div class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                          <p class="font-bold text-slate-900 truncate">${escapeHtml(m.name)}</p>
+                          <p class="text-[10px] text-slate-500">${m.phone ? escapeHtml(m.phone) : 'No phone saved (choose contact in WhatsApp)'}</p>
+                        </div>
+                        <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[10px] shrink-0">Send</a>
+                      </div>
+                    `;
+                  })
+                  .join('')}
+              </div>
+            </div>
+          `);
+        };
+      }
+
+      // Pay/Loan: Receipt Upload, Early Settlement, QR Preview & Submit
+      let pendingProofDataUrl = '';
+      const proofFileInp = document.getElementById('recProofFile');
+      const proofPreviewBox = document.getElementById('recProofPreviewBox');
+      const proofPreviewImg = document.getElementById('recProofPreviewImg');
+      const proofClearBtn = document.getElementById('recProofClearBtn');
+      if (proofFileInp) {
+        proofFileInp.onchange = async (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const dataUrl = await compressImageFile(file, 640);
+          if (dataUrl) {
+            pendingProofDataUrl = dataUrl;
+            if (proofPreviewImg) proofPreviewImg.src = dataUrl;
+            if (proofPreviewBox) proofPreviewBox.classList.remove('hidden');
+          }
+        };
+      }
+      if (proofClearBtn) {
+        proofClearBtn.onclick = () => {
+          pendingProofDataUrl = '';
+          if (proofFileInp) proofFileInp.value = '';
+          if (proofPreviewBox) proofPreviewBox.classList.add('hidden');
+        };
+      }
+
+      const earlyChk = document.getElementById('recEarlySettlement');
+      if (earlyChk) {
+        earlyChk.onchange = () => {
+          const genPrinInp = document.getElementById('recGenPrincipal');
+          const genIntInp = document.getElementById('recGenInterest');
+          const calcBox = document.getElementById('earlySettlementCalcBox');
+          if (earlyChk.checked) {
+            if (genPrinInp) genPrinInp.value = earlyChk.getAttribute('data-rem') || 0;
+            if (genIntInp) genIntInp.value = earlyChk.getAttribute('data-int') || 0;
+            if (calcBox) calcBox.classList.remove('hidden');
+          } else {
+            if (genPrinInp) genPrinInp.value = earlyChk.getAttribute('data-sug') || 0;
+            if (genIntInp) genIntInp.value = earlyChk.getAttribute('data-sug-int') || 0;
+            if (calcBox) calcBox.classList.add('hidden');
+          }
+        };
+      }
+
+      const payQrImg = document.getElementById('payQrPreviewImg');
+      if (payQrImg) {
+        payQrImg.onclick = () => {
+          openModal(`
+            <div class="space-y-3 text-center">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                <h3 class="text-base font-extrabold text-slate-900">📲 Scan &amp; Pay</h3>
+                <button onclick="closeModal()" class="text-slate-400 text-xl font-bold">&times;</button>
+              </div>
+              <img src="${escapeHtml(state.paymentQrImage)}" class="w-64 h-64 mx-auto object-contain rounded-2xl border border-slate-200 bg-white p-2" />
+              ${state.paymentQrNote ? `<p class="text-xs font-bold text-slate-700 whitespace-pre-line">${escapeHtml(state.paymentQrNote)}</p>` : ''}
+            </div>
+          `);
+        };
+      }
+
+      const recForm = document.getElementById('receiptSubmitForm');
+      if (recForm) {
+        recForm.onsubmit = async (e) => {
+          e.preventDefault();
+          const submitBtn = e.target.querySelector('button[type="submit"]');
+          const savingAmount = Number(document.getElementById('recSavingAmt')?.value) || 0;
+          const generalPrincipal = Number(document.getElementById('recGenPrincipal')?.value) || 0;
+          const generalInterest = Number(document.getElementById('recGenInterest')?.value) || 0;
+          const emergencyPrincipal = Number(document.getElementById('recEmgPrincipal')?.value) || 0;
+          const emergencyInterest = Number(document.getElementById('recEmgInterest')?.value) || 0;
+          const fineAmount = Number(document.getElementById('recFineAmt')?.value) || 0;
+          const paymentMethod = document.getElementById('recMethod')?.value || 'Bank Transfer';
+          const txRef = (document.getElementById('recRef')?.value || '').trim();
+          const isEarlySettlement = Boolean(document.getElementById('recEarlySettlement')?.checked);
+
+          const total = savingAmount + generalPrincipal + generalInterest + emergencyPrincipal + emergencyInterest + fineAmount;
+          if (total <= 0) {
+            showToast('Please enter a valid payment amount greater than Rs. 0.', 'error');
+            return;
+          }
+
+          const ok = await runWithButtonSaving(submitBtn, (draft) => {
+            draft.receipts.push({
+              id: 'rec_' + Date.now(),
+              memberId: user.id,
+              bsYear: draft.currentBsYear,
+              bsMonthIndex: draft.currentBsMonthIndex,
+              bsDate: getCurrentBsDateStr(),
+              savingAmount,
+              generalPrincipal,
+              generalInterest,
+              emergencyPrincipal,
+              emergencyInterest,
+              fineAmount,
+              paymentMethod,
+              txRef,
+              isEarlySettlement,
+              proofImage: pendingProofDataUrl || '',
+              status: 'PENDING',
+              timestampNpt: getKathmanduTimestamp()
+            });
+          }, 'Receipt submitted to cloud for Admin verification!');
+
+          if (ok) {
+            state.payLoanSubTab = 'pipeline';
+            render();
+          }
+        };
+      }
+
+      // Pay/Loan: Loan Application Form
+      const loanTypeSel = document.getElementById('loanTypeSelect');
+      if (loanTypeSel) {
+        loanTypeSel.onchange = () => {
+          const isEmg = loanTypeSel.value === 'EMERGENCY';
+          const maxAmt = Number(loanTypeSel.getAttribute(isEmg ? 'data-max-emg' : 'data-max-gen')) || 0;
+          const badge = document.getElementById('loanMaxLimitBadge');
+          const remTxt = document.getElementById('loanRemainingLimitText');
+          const amtInp = document.getElementById('loanAmountInput');
+          const instWrap = document.getElementById('loanInstallmentsWrapper');
+          const instInp = document.getElementById('loanInstallmentsInput');
+          const emgBadge = document.getElementById('emergencyFixedTermBadge');
+          if (badge) badge.textContent = `Max Available: ${formatRs(maxAmt)}`;
+          if (remTxt) remTxt.textContent = formatRs(maxAmt);
+          if (amtInp) amtInp.max = maxAmt;
+          if (instWrap) instWrap.classList.toggle('hidden', isEmg);
+          if (emgBadge) emgBadge.classList.toggle('hidden', !isEmg);
+          if (instInp) instInp.required = !isEmg;
+        };
+      }
+
+      const loanForm = document.getElementById('loanApplyForm');
+      if (loanForm) {
+        loanForm.onsubmit = async (e) => {
+          e.preventDefault();
+          const submitBtn = e.target.querySelector('button[type="submit"]');
+          const type = document.getElementById('loanTypeSelect')?.value || 'GENERAL';
+          const principal = Number(document.getElementById('loanAmountInput')?.value) || 0;
+          const installmentsTotal = type === 'EMERGENCY' ? 1 : Math.max(1, Number(document.getElementById('loanInstallmentsInput')?.value) || 6);
+          const purpose = (document.getElementById('loanPurposeInput')?.value || '').trim();
+          if (principal < 500 || !purpose) {
+            showToast('Enter a valid loan amount (min Rs. 500) and purpose.', 'error');
+            return;
+          }
+          const ok = await runWithButtonSaving(submitBtn, (draft) => {
+            draft.loans.push({
+              id: 'loan_' + Date.now(),
+              memberId: user.id,
+              type,
+              principal,
+              remainingPrincipal: principal,
+              installmentsTotal,
+              installmentsPaid: 0,
+              interestRate: type === 'EMERGENCY' ? draft.rules.emergencyInterestRate : draft.rules.generalInterestRate,
+              purpose,
+              status: 'PENDING',
+              issuedBsYear: draft.currentBsYear,
+              issuedBsMonthIndex: draft.currentBsMonthIndex,
+              issuedBsDay: draft.currentBsDay,
+              issuedDateStr: getCurrentBsDateStr(),
+              timestampNpt: getKathmanduTimestamp()
+            });
+          }, 'Loan application submitted to cloud!');
+
+          if (ok) {
+            state.payLoanSubTab = 'pipeline';
+            render();
+          }
+        };
+      }
+
+      // Ledger: Member Inspection, View Toggle, Direct Adjust, Final Exit, CSV & Share
+      document.querySelectorAll('[data-inspect-member]').forEach((btn) => {
+        btn.onclick = () => {
+          state.adminInspectMemberId = btn.getAttribute('data-inspect-member');
+          state.ledgerAllPage = 1;
+          state.ledgerSavingPage = 1;
+          state.ledgerLoanPage = 1;
+          render();
+        };
+      });
+
+      document.querySelectorAll('[data-ledger-view]').forEach((btn) => {
+        btn.onclick = () => {
+          state.ledgerMemberView = btn.getAttribute('data-ledger-view') || 'grid';
+          render();
+        };
+      });
+
+      const directAdjBtn = document.getElementById('openDirectAdjustModalBtn');
+      if (directAdjBtn) {
+        directAdjBtn.onclick = () => openDirectAdjustModal(directAdjBtn.getAttribute('data-adjust-member'), user);
+      }
+
+      const finalExitBtn = document.getElementById('openFinalExitModalBtn');
+      if (finalExitBtn) {
+        finalExitBtn.onclick = () => openFinalExitModal(finalExitBtn.getAttribute('data-exit-member'), user);
+      }
+
+      const csvBtn = document.getElementById('exportLedgerCsvBtn');
+      if (csvBtn) {
+        csvBtn.onclick = () => {
+          const mId = csvBtn.getAttribute('data-csv-member');
+          const m = state.members.find((x) => x.id === mId) || user;
+          const recs = state.receipts.filter((r) => r.memberId === m.id && r.status === 'VERIFIED');
+          const rows = [['Date (BS)', 'Method', 'Saving', 'Loan Principal', 'Interest', 'Fine']];
+          recs.forEach((r) => {
+            rows.push([
+              r.bsDate || '',
+              r.paymentMethod || '',
+              r.savingAmount || 0,
+              (r.generalPrincipal || 0) + (r.emergencyPrincipal || 0),
+              (r.generalInterest || 0) + (r.emergencyInterest || 0),
+              r.fineAmount || 0
+            ]);
+          });
+          const csv = rows.map((row) => row.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+          const blob = new Blob([csv], { type: 'text/csv' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `${m.username || 'member'}_ledger_${getCurrentBsDateStr()}.csv`;
+          a.click();
+          showToast('Ledger CSV exported!', 'success');
+        };
+      }
+
+      const shareBtn = document.getElementById('shareLedgerSummaryBtn');
+      if (shareBtn) {
+        shareBtn.onclick = () => {
+          const mId = shareBtn.getAttribute('data-share-member');
+          const m = state.members.find((x) => x.id === mId) || user;
+          const eq = computeMemberEqualEquity(m.id);
+          const txt = `${state.groupName} — Member Summary (${getCurrentBsDateStr()} BS)\nName: ${m.name}\nEqual Saving: ${formatRs(eq.equalBaseSaving)}\nProfit Share: +${formatRs(eq.equalProfitShare)}\nNet Equity: ${formatRs(eq.totalEquity)}`;
+          window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank', 'noopener,noreferrer');
+        };
+      }
+
+      // Community: Post Form, Poll Options, Reactions, Comments, Mark Read, Load More
+      const postCatSel = document.getElementById('postCategorySelect');
+      if (postCatSel) {
+        postCatSel.onchange = () => {
+          const pollBox = document.getElementById('pollOptionsContainer');
+          if (pollBox) pollBox.classList.toggle('hidden', postCatSel.value !== 'POLL');
+        };
+      }
+
+      const postForm = document.getElementById('communityPostForm');
+      if (postForm) {
+        postForm.onsubmit = async (e) => {
+          e.preventDefault();
+          const submitBtn = e.target.querySelector('button[type="submit"]');
+          const category = document.getElementById('postCategorySelect')?.value || 'UPDATE';
+          const title = (document.getElementById('postTitleInput')?.value || '').trim();
+          const body = (document.getElementById('postBodyInput')?.value || '').trim();
+          if (!title || !body) return;
+
+          const pollOptions = [];
+          if (category === 'POLL') {
+            const opt1 = (document.getElementById('pollOpt1')?.value || '').trim();
+            const opt2 = (document.getElementById('pollOpt2')?.value || '').trim();
+            if (opt1) pollOptions.push({ id: 'opt_1', label: opt1, votes: [] });
+            if (opt2) pollOptions.push({ id: 'opt_2', label: opt2, votes: [] });
+          }
+
+          const ok = await runWithButtonSaving(submitBtn, (draft) => {
+            draft.posts.unshift({
+              id: 'post_' + Date.now(),
+              authorId: user.id,
+              category,
+              title,
+              body,
+              reactions: { '👍': [], '🙏': [], '🎉': [] },
+              pollOptions,
+              comments: [],
+              timestampNpt: getKathmanduTimestamp()
+            });
+          }, 'Posted to Community!');
+
+          if (ok) render();
+        };
+      }
+
+      document.querySelectorAll('[data-vote-post]').forEach((btn) => {
+        btn.onclick = async () => {
+          const pId = btn.getAttribute('data-vote-post');
+          const oId = btn.getAttribute('data-vote-opt');
+          const ok = await commitCloudMutation((draft) => {
+            const p = draft.posts.find((x) => x.id === pId);
+            if (!p || !Array.isArray(p.pollOptions)) return;
+            p.pollOptions.forEach((opt) => {
+              opt.votes = (opt.votes || []).filter((id) => id !== user.id);
+              if (opt.id === oId) opt.votes.push(user.id);
+            });
+          });
+          if (ok) render();
+        };
+      });
+
+      document.querySelectorAll('[data-react-post]').forEach((btn) => {
+        btn.onclick = async () => {
+          const pId = btn.getAttribute('data-react-post');
+          const em = btn.getAttribute('data-react-em');
+          const ok = await commitCloudMutation((draft) => {
+            const p = draft.posts.find((x) => x.id === pId);
+            if (!p) return;
+            if (!p.reactions) p.reactions = {};
+            const arr = Array.isArray(p.reactions[em]) ? p.reactions[em] : [];
+            p.reactions[em] = arr.includes(user.id) ? arr.filter((id) => id !== user.id) : [...arr, user.id];
+          });
+          if (ok) render();
+        };
+      });
+
+      document.querySelectorAll('[data-add-comment]').forEach((btn) => {
+        btn.onclick = async () => {
+          const pId = btn.getAttribute('data-add-comment');
+          const inp = document.getElementById(`commentInput_${pId}`);
+          const text = (inp?.value || '').trim();
+          if (!text) return;
+          const ok = await runWithButtonSaving(btn, (draft) => {
+            const p = draft.posts.find((x) => x.id === pId);
+            if (!p) return;
+            if (!Array.isArray(p.comments)) p.comments = [];
+            p.comments.push({ id: 'cmt_' + Date.now(), authorId: user.id, text, timestampNpt: getKathmanduTimestamp() });
+          });
+          if (ok) render();
+        };
+      });
+
+      const markReadBtn = document.getElementById('markAllReadBtn');
+      if (markReadBtn) {
+        markReadBtn.onclick = async () => {
+          const ok = await commitCloudMutation((draft) => {
+            (draft.notifications || []).forEach((n) => {
+              if (n.targetUserId === 'ALL' || n.targetUserId === user.id) {
+                if (!Array.isArray(n.readBy)) n.readBy = [];
+                if (!n.readBy.includes(user.id)) n.readBy.push(user.id);
+              }
+            });
+          }, 'All alerts marked as read.');
+          if (ok) render();
+        };
+      }
+
+      const loadMoreBtn = document.getElementById('loadMorePostsBtn');
+      if (loadMoreBtn) {
+        loadMoreBtn.onclick = () => {
+          state.communityPostsLimit = (Number(state.communityPostsLimit) || 10) + 10;
+          render();
+        };
+      }
+
       // Home Tab Quick Actions & Pagination
       const quickSecBtn = document.getElementById('quickSecureProfileBtn');
       if (quickSecBtn) quickSecBtn.onclick = () => openProfileModal(user);
