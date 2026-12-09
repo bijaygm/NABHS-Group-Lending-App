@@ -160,7 +160,7 @@
     let state = {
       ...createEmptyGroupData(),
       firebaseConfig: loadSavedFirebaseConfig(),
-      language: 'NE',
+      language: 'EN',
       currentUserId: null,
       adminOriginalUserId: null,
       activeTab: 'home',
@@ -5157,33 +5157,42 @@
         postDocInp.onchange = async (e) => {
           const file = e.target.files[0];
           if (!file) return;
-          if (file.type && file.type.startsWith('image/')) {
-            const dataUrl = await compressImageFile(file, 720);
-            if (!dataUrl || dataUrl.length > 950000) {
-              showToast('Compressed image is still too large for cloud post.', 'error');
-              postDocInp.value = '';
-              return;
-            }
-            state.pendingPostAttachment = { name: file.name, type: file.type, dataUrl };
-          } else {
-            if (file.size > 700 * 1024) {
-              showToast('File too large (max 700 KB for cloud post).', 'error');
-              postDocInp.value = '';
-              return;
-            }
-            const dataUrl = await new Promise((resolve) => {
-              const reader = new FileReader();
-              reader.onload = (ev) => resolve(ev.target.result || '');
-              reader.onerror = () => resolve('');
-              reader.readAsDataURL(file);
-            });
-            if (dataUrl) {
+          try {
+            const isImage = (file.type && file.type.startsWith('image/')) || /\.(jpe?g|png|gif|webp|bmp|heic)$/i.test(file.name || '');
+            if (isImage) {
+              const dataUrl = await compressImageFile(file, 720);
+              if (!dataUrl || dataUrl.length > 750000) {
+                showToast('Compressed image is still too large for cloud post (max 750 KB).', 'error');
+                postDocInp.value = '';
+                return;
+              }
+              state.pendingPostAttachment = { name: file.name, type: file.type || 'image/jpeg', dataUrl };
+            } else {
+              if (file.size > 700 * 1024) {
+                showToast('File too large (max 700 KB for cloud post).', 'error');
+                postDocInp.value = '';
+                return;
+              }
+              const dataUrl = await new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = (ev) => resolve(ev.target.result || '');
+                reader.onerror = () => resolve('');
+                reader.readAsDataURL(file);
+              });
+              if (!dataUrl) {
+                showToast('Could not read the selected file.', 'error');
+                postDocInp.value = '';
+                return;
+              }
               state.pendingPostAttachment = { name: file.name, type: file.type || 'application/octet-stream', dataUrl };
             }
-          }
-          if (state.pendingPostAttachment && postDocPreviewBox && postDocPreviewName) {
-            postDocPreviewName.textContent = `📎 ${state.pendingPostAttachment.name}`;
-            postDocPreviewBox.classList.remove('hidden');
+            if (state.pendingPostAttachment && postDocPreviewBox && postDocPreviewName) {
+              postDocPreviewName.textContent = `📎 ${state.pendingPostAttachment.name}`;
+              postDocPreviewBox.classList.remove('hidden');
+            }
+          } catch (err) {
+            showToast('Failed to attach file. Please try another file.', 'error');
+            postDocInp.value = '';
           }
         };
       }
@@ -5214,7 +5223,6 @@
             if (opt2) pollOptions.push({ id: 'opt_2', label: opt2, votes: [] });
           }
 
-          const attachmentToSave = state.pendingPostAttachment || null;
           const ok = await runWithButtonSaving(submitBtn, (draft) => {
             draft.posts.unshift({
               id: 'post_' + Date.now(),
@@ -5222,7 +5230,7 @@
               category,
               title,
               body,
-              attachment: attachmentToSave,
+              attachment: state.pendingPostAttachment || null,
               reactions: { '👍': [], '🙏': [], '🎉': [] },
               pollOptions,
               comments: [],
@@ -5237,7 +5245,31 @@
         };
       }
 
-      // Admin Approvals: Loan Approve, Disburse & Decline
+      // Admin Approvals: View Proof, Loan Approve, Disburse & Decline
+      document.querySelectorAll('[data-view-proof]').forEach((btn) => {
+        btn.onclick = () => {
+          const recId = btn.getAttribute('data-view-proof');
+          const r = state.receipts.find((x) => x.id === recId);
+          if (!r || !r.proofImage || !isSafeDataUrl(r.proofImage)) {
+            showToast('No valid proof image attached to this receipt.', 'error');
+            return;
+          }
+          const m = state.members.find((x) => x.id === r.memberId) || { name: 'Member' };
+          openModal(`
+            <div class="space-y-3 text-xs">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                <div>
+                  <h3 class="text-base font-extrabold text-slate-900">🧾 Payment Proof</h3>
+                  <p class="text-[10px] text-slate-500">${escapeHtml(m.name)} · ${escapeHtml(r.paymentMethod || '')}${r.txRef ? ` · Ref: ${escapeHtml(r.txRef)}` : ''}</p>
+                </div>
+                <button onclick="closeModal()" class="text-slate-400 text-xl font-bold">&times;</button>
+              </div>
+              <img src="${escapeHtml(r.proofImage)}" alt="Payment Proof" class="w-full max-h-[65vh] object-contain rounded-2xl border border-slate-200 bg-slate-50" />
+            </div>
+          `);
+        };
+      });
+
       document.querySelectorAll('[data-approve-loan]').forEach((btn) => {
         btn.onclick = async () => {
           const loanId = btn.getAttribute('data-approve-loan');
