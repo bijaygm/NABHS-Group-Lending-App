@@ -160,7 +160,7 @@
     let state = {
       ...createEmptyGroupData(),
       firebaseConfig: loadSavedFirebaseConfig(),
-      language: 'EN',
+      language: 'NE',
       currentUserId: null,
       adminOriginalUserId: null,
       activeTab: 'home',
@@ -1786,7 +1786,55 @@
         postToCommunity: 'Post',
         adminApprovals: 'Approvals',
         adminMembers: 'Members',
-        adminSettings: 'Settings'
+        adminSettings: 'Settings',
+        orEmailPassword: 'or Email & Password',
+        registeredEmailLabel: 'Registered Email Address',
+        passwordLabel: 'Password',
+        enterPasswordPh: 'Enter your password',
+        defaultPasswordTitle: 'Default Password Active',
+        defaultPasswordSub: 'Set your private Password & BS Date of Birth in Profile.',
+        updateNowBtn: 'Update Now',
+        tapSliceHint: 'Tap any slice for breakdown',
+        savingsShort: 'Savings',
+        proRataShort: 'Pro-Rata',
+        cashShort: 'Cash',
+        fundShort: 'Fund',
+        fyClosedSummary: 'FISCAL YEAR CLOSED SUMMARY',
+        monthlyClosedSummary: 'MONTHLY CLOSED SUMMARY',
+        noEntriesYet: 'No verified transactions recorded yet.',
+        entriesCount: 'entries',
+        scanAndPay: 'Scan & Pay',
+        scanAndPaySub: 'Scan with eSewa, Khalti, Fonepay, or Mobile Banking',
+        removeImage: 'Remove Image',
+        mySubmittedReceipts: 'My Submitted Receipts',
+        myLoanApps: 'My Loan Applications & Active Loans',
+        printPdf: 'Print / PDF',
+        selectMemberLedger: 'Select Member Ledger',
+        pendingReceiptsTitle: 'Pending Payment Receipts',
+        loanRequestsTitle: 'Loan Requests & Disbursements',
+        activeMembersTitle: 'Active Members',
+        addMemberBtn: 'Add Member',
+        viewProofBtn: 'View Proof',
+        verifyBtn: 'Verify',
+        rejectBtn: 'Reject',
+        approveBtn: 'Approve',
+        disburseBtn: 'Disburse Now',
+        declineBtn: 'Decline',
+        editBtn: 'Edit',
+        testBtn: 'Test',
+        groupBrandingTitle: 'Group Branding',
+        saveBrandingBtn: 'Save Branding',
+        paymentQrTitle: 'Payment QR & Bank Details',
+        saveQrBtn: 'Save Payment QR Details',
+        coopRulesTitle: 'Cooperative Rules',
+        saveRulesBtn: 'Save Rules',
+        cycleArchiveTitle: 'Cycle & Archive',
+        closeMonthBtn: 'Close Month',
+        closeFyBtn: 'Close Fiscal Year',
+        sharedIncExpTitle: 'Shared Income & Group Expenses',
+        cloudSyncExportTitle: 'Cloud Sync & Live Export',
+        exportJsonBtn: 'Export JSON',
+        restoreJsonBtn: 'Restore JSON Snapshot'
       },
       NE: {
         googleSignIn: 'गुगल (Gmail) बाट साइन इन गर्नुहोस्',
@@ -1863,10 +1911,58 @@
         feedAgendas: 'एजेन्डा',
         feedPolls: 'मतदान',
         feedAlerts: 'सूचना',
-        postToCommunity: 'पोस्ट',
+        postToCommunity: 'पोस्ट गर्नुहोस्',
         adminApprovals: 'स्वीकृति',
         adminMembers: 'सदस्यहरू',
-        adminSettings: 'सेटिङ'
+        adminSettings: 'सेटिङ',
+        orEmailPassword: 'वा इमेल र पासवर्ड',
+        registeredEmailLabel: 'दर्ता भएको इमेल ठेगाना',
+        passwordLabel: 'पासवर्ड',
+        enterPasswordPh: 'आफ्नो पासवर्ड लेख्नुहोस्',
+        defaultPasswordTitle: 'सामान्य (Default) पासवर्ड सक्रिय छ',
+        defaultPasswordSub: 'प्रोफाइलमा गएर आफ्नो निजी पासवर्ड र जन्म मिति (BS) राख्नुहोस्।',
+        updateNowBtn: 'अहिले अपडेट गर्नुहोस्',
+        tapSliceHint: 'विवरण हेर्न थिच्नुहोस्',
+        savingsShort: 'बचत',
+        proRataShort: 'प्रति सदस्य',
+        cashShort: 'नगद',
+        fundShort: 'कोष',
+        fyClosedSummary: 'बन्द आर्थिक वर्ष सारांश',
+        monthlyClosedSummary: 'बन्द मासिक सारांश',
+        noEntriesYet: 'अहिलेसम्म कुनै प्रमाणित कारोबार छैन।',
+        entriesCount: 'वटा',
+        scanAndPay: 'स्क्यान र भुक्तानी (Scan & Pay)',
+        scanAndPaySub: 'eSewa, Khalti, Fonepay वा मोबाइल बैंकिङबाट तिर्नुहोस्',
+        removeImage: 'फोटो हटाउनुहोस्',
+        mySubmittedReceipts: 'मैले पठाएका रसिदहरू',
+        myLoanApps: 'मेरो ऋण आवेदन र सक्रिय ऋणहरू',
+        printPdf: 'प्रिन्ट / PDF',
+        selectMemberLedger: 'सदस्यको खाता छान्नुहोस्',
+        pendingReceiptsTitle: 'स्वीकृति बाँकी रसिदहरू',
+        loanRequestsTitle: 'ऋण माग र निकासा',
+        activeMembersTitle: 'सक्रिय सदस्यहरू',
+        addMemberBtn: 'सदस्य थप्नुहोस्',
+        viewProofBtn: 'प्रमाण हेर्नुहोस्',
+        verifyBtn: 'प्रमाणित गर्नुहोस्',
+        rejectBtn: 'अस्वीकार गर्नुहोस्',
+        approveBtn: 'स्वीकृत गर्नुहोस्',
+        disburseBtn: 'निकासा गर्नुहोस्',
+        declineBtn: 'अस्वीकार',
+        editBtn: 'सम्पादन',
+        testBtn: 'परीक्षण',
+        groupBrandingTitle: 'समूहको पहिचान (Branding)',
+        saveBrandingBtn: 'सुरक्षित गर्नुहोस्',
+        paymentQrTitle: 'भुक्तानी QR र बैंक विवरण',
+        saveQrBtn: 'QR विवरण सुरक्षित गर्नुहोस्',
+        coopRulesTitle: 'सहकारी नियमहरू',
+        saveRulesBtn: 'नियम सुरक्षित गर्नुहोस्',
+        cycleArchiveTitle: 'चक्र र अभिलेख',
+        closeMonthBtn: 'महिना बन्द गर्नुहोस्',
+        closeFyBtn: 'आर्थिक वर्ष बन्द गर्नुहोस्',
+        sharedIncExpTitle: 'सामूहिक आम्दानी र समूह खर्च',
+        cloudSyncExportTitle: 'क्लाउड सिंक र ब्याकअप',
+        exportJsonBtn: 'JSON डाउनलोड',
+        restoreJsonBtn: 'JSON बाट पुनःस्थापना गर्नुहोस्'
       }
     };
 
@@ -1909,12 +2005,12 @@
           </div>
 
           <div class="space-y-1.5">
-            <p class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700 flex items-center gap-1.5"><span>📕</span><span>FISCAL YEAR CLOSED SUMMARY</span></p>
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700 flex items-center gap-1.5"><span>📕</span><span>${t('fyClosedSummary')}</span></p>
             ${renderGroup(fyClosures.slice(0, 4), emptyFyMsg)}
           </div>
 
           <div class="space-y-1.5">
-            <p class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-800 flex items-center gap-1.5"><span>📅</span><span>MONTHLY CLOSED SUMMARY</span></p>
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-800 flex items-center gap-1.5"><span>📅</span><span>${t('monthlyClosedSummary')}</span></p>
             ${renderGroup(monthClosures.slice(0, 5), emptyMonthMsg)}
           </div>
         </section>
@@ -2029,18 +2125,18 @@
 
             <div class="relative flex items-center py-0.5">
               <div class="flex-1 border-t border-slate-200"></div>
-              <span class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">or Email &amp; Password</span>
+              <span class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">${t('orEmailPassword')}</span>
               <div class="flex-1 border-t border-slate-200"></div>
             </div>
 
             <form id="loginForm" class="space-y-3.5 text-xs">
               <div>
-                <label class="block font-bold text-slate-700 mb-1">Registered Email Address</label>
+                <label class="block font-bold text-slate-700 mb-1">${t('registeredEmailLabel')}</label>
                 <input id="loginIdentifierInput" type="email" autocomplete="email" placeholder="name@example.com" class="w-full p-3.5 rounded-2xl bg-slate-100/90 border border-slate-200/80 font-semibold text-slate-900 focus:bg-white focus:outline-none focus:border-indigo-600" required />
               </div>
               <div>
-                <label class="block font-bold text-slate-700 mb-1">Password</label>
-                <input id="loginPinInput" type="password" autocomplete="current-password" minlength="6" placeholder="Enter your password" class="w-full p-3.5 rounded-2xl bg-slate-100/90 border border-slate-200/80 font-extrabold text-slate-900 tracking-widest focus:bg-white focus:outline-none focus:border-indigo-600" required />
+                <label class="block font-bold text-slate-700 mb-1">${t('passwordLabel')}</label>
+                <input id="loginPinInput" type="password" autocomplete="current-password" minlength="6" placeholder="${t('enterPasswordPh')}" class="w-full p-3.5 rounded-2xl bg-slate-100/90 border border-slate-200/80 font-extrabold text-slate-900 tracking-widest focus:bg-white focus:outline-none focus:border-indigo-600" required />
               </div>
               <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] hover:from-[#4c1d95] hover:to-[#5b21b6] text-white font-bold text-sm shadow-lg shadow-indigo-600/25 transition">
                 ${t('signInTitle')}
@@ -2224,10 +2320,10 @@
             ? `
           <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200/90 flex items-center justify-between gap-2 text-xs">
             <div class="min-w-0">
-              <p class="font-extrabold text-amber-900">🔐 Default Password Active</p>
-              <p class="text-[10px] text-amber-800 mt-0.5">Set your private Password &amp; BS Date of Birth in Profile.</p>
+              <p class="font-extrabold text-amber-900">🔐 ${t('defaultPasswordTitle')}</p>
+              <p class="text-[10px] text-amber-800 mt-0.5">${t('defaultPasswordSub')}</p>
             </div>
-            <button id="quickSecureProfileBtn" type="button" class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-[10px] font-extrabold shrink-0">Update Now</button>
+            <button id="quickSecureProfileBtn" type="button" class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-[10px] font-extrabold shrink-0">${t('updateNowBtn')}</button>
           </div>
         `
             : ''
@@ -2259,7 +2355,7 @@
           <div class="flex items-start justify-between gap-2">
             <div>
               <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5"><span>🏛️</span><span>${t('groupAssetsTitle')}</span></h3>
-              <p class="text-[11px] font-medium text-indigo-600 mt-0.5">Tap any slice for breakdown · ÷ ${summary.activeCount} ${t('activeMembers')}</p>
+              <p class="text-[11px] font-medium text-indigo-600 mt-0.5">${t('tapSliceHint')} · ÷ ${summary.activeCount} ${t('activeMembers')}</p>
             </div>
             <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-extrabold shrink-0">${formatRs(summary.totalGroupAsset)}</span>
           </div>
@@ -2273,9 +2369,9 @@
                 <circle data-infographic-slice="emergency" cx="50" cy="50" r="${r}" fill="none" stroke="#f43f5e" stroke-width="14" stroke-dasharray="${emgLen} ${circ}" stroke-dashoffset="${-(availLen + normLen)}" class="cursor-pointer transition-opacity hover:opacity-80" />
               </svg>
               <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                <span class="text-[9px] font-bold text-slate-400 uppercase">Fund</span>
+                <span class="text-[9px] font-bold text-slate-400 uppercase">${t('fundShort')}</span>
                 <span class="text-[11px] font-extrabold text-slate-900">${availPct}%</span>
-                <span class="text-[8px] font-semibold text-emerald-700">Cash</span>
+                <span class="text-[8px] font-semibold text-emerald-700">${t('cashShort')}</span>
               </div>
             </div>
             <div class="flex-1 space-y-1.5 text-[11px] min-w-0">
@@ -2296,7 +2392,7 @@
 
           <div class="grid grid-cols-3 gap-2 text-center text-[11px]">
             <div class="p-2.5 rounded-2xl bg-slate-50/90 border border-slate-200/70">
-              <p class="text-[9px] font-bold text-slate-500 uppercase">Savings</p>
+              <p class="text-[9px] font-bold text-slate-500 uppercase">${t('savingsShort')}</p>
               <p class="font-extrabold text-slate-900 mt-0.5">${formatRs(summary.totalVerifiedSaving)}</p>
             </div>
             <div class="p-2.5 rounded-2xl bg-emerald-50/70 border border-emerald-200/70">
@@ -2304,7 +2400,7 @@
               <p class="font-extrabold text-emerald-700 mt-0.5">${summary.incomePool.netProfitPool >= 0 ? '+' : ''}${formatRs(summary.incomePool.netProfitPool)}</p>
             </div>
             <div class="p-2.5 rounded-2xl bg-indigo-50/70 border border-indigo-200/70">
-              <p class="text-[9px] font-bold text-indigo-800 uppercase">Pro-Rata</p>
+              <p class="text-[9px] font-bold text-indigo-800 uppercase">${t('proRataShort')}</p>
               <p class="font-extrabold text-indigo-800 mt-0.5">${formatRs(myEq.proRataAssetShare)}</p>
             </div>
           </div>
@@ -2372,11 +2468,11 @@
         <section class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs space-y-2.5">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5"><span>🕒</span><span>${t('recentActivityTitle')}</span></h3>
-            <span class="text-[10px] font-bold text-slate-400">${actList.length} entries</span>
+            <span class="text-[10px] font-bold text-slate-400">${actList.length} ${t('entriesCount')}</span>
           </div>
           ${
             actList.length === 0
-              ? `<p class="text-[11px] text-slate-400">No verified transactions recorded yet.</p>`
+              ? `<p class="text-[11px] text-slate-400">${t('noEntriesYet')}</p>`
               : `
                 <div class="space-y-2">
                   ${pagedActs
@@ -2498,8 +2594,8 @@
             <section class="bg-gradient-to-br from-indigo-50/90 to-white rounded-3xl p-4 border border-indigo-200/80 shadow-2xs space-y-2.5 text-xs">
               <div class="flex items-center justify-between">
                 <div>
-                  <h3 class="font-extrabold text-indigo-950 flex items-center gap-1.5"><span>📲</span><span>Scan &amp; Pay</span></h3>
-                  <p class="text-[11px] text-indigo-700 font-medium">Scan with eSewa, Khalti, Fonepay, or Mobile Banking</p>
+                  <h3 class="font-extrabold text-indigo-950 flex items-center gap-1.5"><span>📲</span><span>${t('scanAndPay')}</span></h3>
+                  <p class="text-[11px] text-indigo-700 font-medium">${t('scanAndPaySub')}</p>
                 </div>
                 <span class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-extrabold">Due: ${formatRs(
                   (Number(state.rules.monthlyDepositAmount) || 0) + sugGenPrin + sugGenInt + sugEmgPrin + sugEmgInt + sugTotalFine
@@ -2629,7 +2725,7 @@
                 <div id="recOcrStatus" class="hidden mt-2 p-2.5 rounded-2xl bg-indigo-50 border border-indigo-200/80 text-[11px] font-bold text-indigo-900"></div>
                 <div id="recProofPreviewBox" class="hidden mt-2 relative">
                   <img id="recProofPreviewImg" class="w-full h-32 object-cover rounded-2xl border border-slate-200" />
-                  <button id="recProofClearBtn" type="button" class="mt-1 text-[10px] font-bold text-rose-600">Remove Image</button>
+                  <button id="recProofClearBtn" type="button" class="mt-1 text-[10px] font-bold text-rose-600">${t('removeImage')}</button>
                 </div>
               </div>
               <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] hover:from-[#4c1d95] hover:to-[#5b21b6] text-white font-bold text-sm shadow-md shadow-indigo-500/20 transition">
@@ -2704,10 +2800,10 @@
           <div class="space-y-3">
             <section class="bg-white rounded-3xl p-4 border border-slate-200/80 space-y-2.5">
               <div class="flex items-center justify-between gap-2">
-                <h3 class="text-xs font-extrabold text-slate-900">My Submitted Receipts (${myReceipts.length})</h3>
+                <h3 class="text-xs font-extrabold text-slate-900">${t('mySubmittedReceipts')} (${myReceipts.length})</h3>
                 <button data-print-doc="My Payment & Loan History — ${escapeHtml(user.name)}" type="button" class="no-print px-3 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-[10px] font-extrabold flex items-center gap-1 transition">
                   <span>🖨️</span>
-                  <span>Print / PDF</span>
+                  <span>${t('printPdf')}</span>
                 </button>
               </div>
               ${
@@ -2759,7 +2855,7 @@
             </section>
 
             <section class="bg-white rounded-3xl p-4 border border-slate-200/80 space-y-2.5">
-              <h3 class="text-xs font-extrabold text-slate-900">My Loan Applications &amp; Active Loans (${myLoansAll.length})</h3>
+              <h3 class="text-xs font-extrabold text-slate-900">${t('myLoanApps')} (${myLoansAll.length})</h3>
               ${
                 myLoansAll.length === 0
                   ? `<p class="text-[11px] text-slate-400">No loans applied yet.</p>`
@@ -3014,7 +3110,7 @@
                 <p class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600">ADMIN &amp; CO-ADMIN INSPECTION</p>
                 <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5 mt-0.5">
                   <span>👥</span>
-                  <span>Select Member Ledger (${activeMembersList.length})</span>
+                  <span>${t('selectMemberLedger')} (${activeMembersList.length})</span>
                 </h3>
               </div>
               <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-full shrink-0">
@@ -3378,7 +3474,7 @@
           sub === 'approvals'
             ? `
           <section class="bg-white rounded-3xl p-4 border border-slate-200/80 space-y-3 text-xs">
-            <h3 class="text-sm font-extrabold text-slate-900">Pending Payment Receipts (${pendingReceipts.length})</h3>
+            <h3 class="text-sm font-extrabold text-slate-900">${t('pendingReceiptsTitle')} (${pendingReceipts.length})</h3>
             ${
               pendingReceipts.length === 0
                 ? `<p class="text-[11px] text-slate-400">No pending receipts to verify.</p>`
@@ -3393,11 +3489,11 @@
                               <p class="font-extrabold text-slate-900">${escapeHtml(m.name)} · ${formatRs(tot)}</p>
                               <p class="text-[10px] text-slate-500">${escapeHtml(r.paymentMethod)} · ${formatBsTimestamp(r.timestampNpt, r.bsDate)}</p>
                             </div>
-                            ${r.proofImage ? `<button data-view-proof="${r.id}" type="button" class="px-2.5 py-1 rounded-xl bg-indigo-50 text-indigo-700 font-bold text-[10px]">View Proof</button>` : ''}
+                            ${r.proofImage ? `<button data-view-proof="${r.id}" type="button" class="px-2.5 py-1 rounded-xl bg-indigo-50 text-indigo-700 font-bold text-[10px]">${t('viewProofBtn')}</button>` : ''}
                           </div>
                           <div class="grid grid-cols-2 gap-2">
-                            <button data-approve-rec="${r.id}" type="button" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Verify</button>
-                            <button data-reject-rec="${r.id}" type="button" class="py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold">Reject</button>
+                            <button data-approve-rec="${r.id}" type="button" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">${t('verifyBtn')}</button>
+                            <button data-reject-rec="${r.id}" type="button" class="py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold">${t('rejectBtn')}</button>
                           </div>
                         </div>
                       `;
@@ -3407,7 +3503,7 @@
           </section>
 
           <section class="bg-white rounded-3xl p-4 border border-slate-200/80 space-y-3 text-xs">
-            <h3 class="text-sm font-extrabold text-slate-900">Loan Requests &amp; Disbursements (${pendingLoans.length + approvedLoans.length})</h3>
+            <h3 class="text-sm font-extrabold text-slate-900">${t('loanRequestsTitle')} (${pendingLoans.length + approvedLoans.length})</h3>
             ${
               pendingLoans.length + approvedLoans.length === 0
                 ? `<p class="text-[11px] text-slate-400">No pending or awaiting-disbursement loans.</p>`
@@ -3425,10 +3521,10 @@
                           <div class="grid grid-cols-2 gap-2">
                             ${
                               l.status === 'PENDING'
-                                ? `<button data-approve-loan="${l.id}" type="button" class="py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold">Approve</button>`
-                                : `<button data-disburse-loan="${l.id}" type="button" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Disburse Now</button>`
+                                ? `<button data-approve-loan="${l.id}" type="button" class="py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold">${t('approveBtn')}</button>`
+                                : `<button data-disburse-loan="${l.id}" type="button" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">${t('disburseBtn')}</button>`
                             }
-                            <button data-reject-loan="${l.id}" type="button" class="py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold">Decline</button>
+                            <button data-reject-loan="${l.id}" type="button" class="py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold">${t('declineBtn')}</button>
                           </div>
                         </div>
                       `;
@@ -3441,8 +3537,8 @@
             ? `
           <section class="bg-white rounded-3xl p-4 border border-slate-200/80 space-y-3 text-xs">
             <div class="flex items-center justify-between">
-              <h3 class="text-sm font-extrabold text-slate-900">Active Members (${state.members.filter((m) => m.active).length})</h3>
-              <button id="openAddMemberBtn" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white font-bold text-[11px]">➕ Add Member</button>
+              <h3 class="text-sm font-extrabold text-slate-900">${t('activeMembersTitle')} (${state.members.filter((m) => m.active).length})</h3>
+              <button id="openAddMemberBtn" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white font-bold text-[11px]">➕ ${t('addMemberBtn')}</button>
             </div>
             <div class="space-y-2">
               ${state.members
@@ -3478,10 +3574,10 @@
                             </select>`
                           : `<span class="px-2 py-0.5 rounded-lg bg-slate-200 text-slate-700 text-[9px] font-extrabold">${escapeHtml(m.role)}</span>`
                       }
-                      <button data-edit-member="${m.id}" type="button" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 text-indigo-800 font-bold text-[10px]">Edit</button>
+                      <button data-edit-member="${m.id}" type="button" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 text-indigo-800 font-bold text-[10px]">${t('editBtn')}</button>
                       ${
                         user.role === 'ADMIN' && m.id !== user.id
-                          ? `<button data-impersonate-member="${m.id}" type="button" title="Test this member's account" class="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-[10px]">👁️ Test</button>`
+                          ? `<button data-impersonate-member="${m.id}" type="button" title="Test this member's account" class="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-[10px]">👁️ ${t('testBtn')}</button>`
                           : ''
                       }
                       ${
@@ -3504,7 +3600,7 @@
         `
             : `
           <form id="groupBrandingForm" class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs space-y-2.5 text-xs">
-            <h3 class="text-sm font-extrabold text-slate-900">🏛️ Group Branding</h3>
+            <h3 class="text-sm font-extrabold text-slate-900">🏛️ ${t('groupBrandingTitle')}</h3>
             <input id="settingGroupName" type="text" value="${escapeHtml(state.groupName)}" class="w-full p-3 rounded-2xl bg-slate-50 border border-slate-200/80 font-bold" required />
             <input id="settingGroupSubtitle" type="text" value="${escapeHtml(state.groupSubtitle || '')}" class="w-full p-3 rounded-2xl bg-slate-50 border border-slate-200/80" />
             <div class="flex items-center gap-2">
@@ -3512,11 +3608,11 @@
               <input id="groupLogoFileInput" type="file" accept="image/*" class="hidden" />
               ${state.groupLogo ? `<button id="removeGroupLogoBtn" type="button" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-700 font-bold">Remove Logo</button>` : ''}
             </div>
-            <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white font-bold">Save Branding</button>
+            <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white font-bold">${t('saveBrandingBtn')}</button>
           </form>
 
           <form id="paymentQrSettingsForm" class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs space-y-2.5 text-xs">
-            <h3 class="text-sm font-extrabold text-slate-900">💳 Payment QR &amp; Bank Details</h3>
+            <h3 class="text-sm font-extrabold text-slate-900">💳 ${t('paymentQrTitle')}</h3>
             <p class="text-[11px] text-slate-500">Upload your cooperative's eSewa / Khalti / Bank QR code so members can Scan &amp; Pay directly in the Pay tab.</p>
             <div class="flex items-center gap-3">
               ${
@@ -3531,13 +3627,13 @@
               </div>
             </div>
             <textarea id="settingPaymentQrNote" rows="2" placeholder="Optional: Bank Name, Account No., or eSewa/Khalti ID..." class="w-full p-3 rounded-2xl bg-slate-50 border border-slate-200/80">${escapeHtml(state.paymentQrNote || '')}</textarea>
-            <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white font-bold">Save Payment QR Details</button>
+            <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white font-bold">${t('saveQrBtn')}</button>
           </form>
 
           <form id="groupRulesForm" class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs space-y-3 text-xs">
             <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5"><span>⚙️</span><span>Cooperative Rules</span></h3>
-              <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white font-bold text-[11px]">Save Rules</button>
+              <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5"><span>⚙️</span><span>${t('coopRulesTitle')}</span></h3>
+              <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white font-bold text-[11px]">${t('saveRulesBtn')}</button>
             </div>
             <div class="grid grid-cols-2 gap-2.5">
               <div>
@@ -3591,16 +3687,16 @@
           </form>
 
           <section class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs space-y-2.5 text-xs">
-            <h3 class="text-sm font-extrabold text-slate-900">📅 Cycle &amp; Archive</h3>
+            <h3 class="text-sm font-extrabold text-slate-900">📅 ${t('cycleArchiveTitle')}</h3>
             <div class="grid grid-cols-2 gap-2">
-              <button id="advanceBsMonthBtn" type="button" class="py-2.5 px-3 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-extrabold">Close Month (${getCurrentBsMonthLabel()})</button>
-              <button id="closeFiscalYearBtn" type="button" class="py-2.5 px-3 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold">Close Fiscal Year (${state.currentBsYear})</button>
+              <button id="advanceBsMonthBtn" type="button" class="py-2.5 px-3 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-extrabold">${t('closeMonthBtn')} (${getCurrentBsMonthLabel()})</button>
+              <button id="closeFiscalYearBtn" type="button" class="py-2.5 px-3 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold">${t('closeFyBtn')} (${state.currentBsYear})</button>
             </div>
-            <button id="adminSettingsDirectAdjustBtn" type="button" class="w-full py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold">⚖️ Direct Balance Adjustment</button>
+            <button id="adminSettingsDirectAdjustBtn" type="button" class="w-full py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold">⚖️ ${t('directAdjustBtn')}</button>
           </section>
 
           <section class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs space-y-3 text-xs">
-            <h3 class="text-sm font-extrabold text-slate-900">💵 Shared Income &amp; Group Expenses</h3>
+            <h3 class="text-sm font-extrabold text-slate-900">💵 ${t('sharedIncExpTitle')}</h3>
             <form id="addIncomeForm" class="flex gap-2">
               <input id="incTitle" type="text" placeholder="Income source..." class="flex-1 p-2.5 rounded-xl bg-slate-50 border border-slate-200" required />
               <input id="incAmount" type="number" min="1" placeholder="Rs." class="w-24 p-2.5 rounded-xl bg-slate-50 border border-slate-200 font-bold" required />
@@ -3614,21 +3710,21 @@
           </section>
 
           <section class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-2xs space-y-2.5 text-xs">
-            <h3 class="text-sm font-extrabold text-slate-900">☁️ Cloud Sync &amp; Live Export</h3>
+            <h3 class="text-sm font-extrabold text-slate-900">☁️ ${t('cloudSyncExportTitle')}</h3>
             <div class="${user.role === 'ADMIN' ? 'grid grid-cols-2 gap-2' : 'grid grid-cols-1'}">
               ${
                 user.role === 'ADMIN'
                   ? `<button id="openFirebaseConfigBtn" type="button" class="py-2.5 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-extrabold">${isCloudReady ? '🔌 Update Firebase' : '🔌 Connect Firebase'}</button>`
                   : ''
               }
-              <button id="exportJsonBtn" type="button" class="py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold">⬇️ Export JSON</button>
+              <button id="exportJsonBtn" type="button" class="py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold">⬇️ ${t('exportJsonBtn')}</button>
             </div>
             ${
               user.role === 'ADMIN'
                 ? `<button id="downloadLiveHtmlBtn" type="button" class="w-full py-2.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-extrabold">📄 Download Pre-Configured Live HTML</button>`
                 : ''
             }
-            <label for="importJsonInput" class="block w-full py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-center text-slate-700 font-bold cursor-pointer">⬆️ Restore JSON Snapshot</label>
+            <label for="importJsonInput" class="block w-full py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-center text-slate-700 font-bold cursor-pointer">⬆️ ${t('restoreJsonBtn')}</label>
             <input id="importJsonInput" type="file" accept=".json" class="hidden" />
             ${
               user.role === 'ADMIN'
@@ -4378,6 +4474,24 @@
         };
       }
 
+      const forgotBtn = document.getElementById('forgotPinRequestBtn');
+      if (forgotBtn) {
+        forgotBtn.onclick = async () => {
+          const emailVal = (document.getElementById('loginIdentifierInput')?.value || '').trim().toLowerCase();
+          if (!emailVal || !emailVal.includes('@')) {
+            showToast('Enter your registered email address above first, then tap Forgot PIN.', 'info');
+            return;
+          }
+          try {
+            getFirebaseAppInstance();
+            await firebase.auth().sendPasswordResetEmail(emailVal);
+            showToast(`Password reset link sent to ${emailVal}! Check your inbox.`, 'success');
+          } catch (err) {
+            showToast(`Could not send reset email: ${err && err.message ? err.message : 'Check email address'}`, 'error');
+          }
+        };
+      }
+
       const setupForm = document.getElementById('firstAdminSetupForm');
       if (setupForm) {
         setupForm.onsubmit = async (e) => {
@@ -4687,28 +4801,123 @@
       }
 
       // Pay/Loan: Receipt Upload, Early Settlement, QR Preview & Submit
-      let pendingProofDataUrl = '';
       const proofFileInp = document.getElementById('recProofFile');
       const proofPreviewBox = document.getElementById('recProofPreviewBox');
       const proofPreviewImg = document.getElementById('recProofPreviewImg');
       const proofClearBtn = document.getElementById('recProofClearBtn');
+      const ocrStatusBox = document.getElementById('recOcrStatus');
+
+      if (state.pendingProofDataUrl && proofPreviewImg && proofPreviewBox) {
+        proofPreviewImg.src = state.pendingProofDataUrl;
+        proofPreviewBox.classList.remove('hidden');
+      }
+
+      const applyScannedAmountSplit = (scannedTotal, detectedRef = '') => {
+        const refEl = document.getElementById('recRef');
+        if (refEl && detectedRef && !refEl.value.trim()) {
+          refEl.value = detectedRef;
+        }
+        const fineEl = document.getElementById('recFineAmt');
+        const emgIntEl = document.getElementById('recEmgInterest');
+        const emgPrinEl = document.getElementById('recEmgPrincipal');
+        const genIntEl = document.getElementById('recGenInterest');
+        const genPrinEl = document.getElementById('recGenPrincipal');
+        const savingEl = document.getElementById('recSavingAmt');
+
+        let remaining = Math.max(0, Math.round(Number(scannedTotal) || 0));
+
+        const take = (el) => {
+          if (!el) return 0;
+          const cap = Math.max(0, Number(el.value) || 0);
+          const used = Math.min(remaining, cap);
+          el.value = used;
+          remaining -= used;
+          return used;
+        };
+
+        const fineUsed = take(fineEl);
+        const emgIntUsed = take(emgIntEl);
+        const emgPrinUsed = take(emgPrinEl);
+        const genIntUsed = take(genIntEl);
+        const genPrinUsed = take(genPrinEl);
+
+        if (savingEl) {
+          savingEl.value = Math.max(0, remaining);
+        }
+
+        if (ocrStatusBox) {
+          const parts = [];
+          if (remaining > 0) parts.push(`Saving: ${formatRs(remaining)}`);
+          if (genPrinUsed + genIntUsed > 0) parts.push(`Normal Loan: ${formatRs(genPrinUsed + genIntUsed)}`);
+          if (emgPrinUsed + emgIntUsed > 0) parts.push(`Emergency: ${formatRs(emgPrinUsed + emgIntUsed)}`);
+          if (fineUsed > 0) parts.push(`Fine: ${formatRs(fineUsed)}`);
+          ocrStatusBox.classList.remove('hidden');
+          ocrStatusBox.innerHTML = `✅ Scanned <b>${formatRs(scannedTotal)}</b>${detectedRef ? ` (Ref: <b>${escapeHtml(detectedRef)}</b>)` : ''} → ${parts.join(' · ') || 'Applied to Saving'}`;
+        }
+      };
+
+      const scanReceiptProofOcr = async (dataUrl) => {
+        if (!dataUrl || typeof Tesseract === 'undefined') return;
+        if (ocrStatusBox) {
+          ocrStatusBox.classList.remove('hidden');
+          ocrStatusBox.textContent = '🔍 Scanning receipt screenshot for amount & reference...';
+        }
+        try {
+          const result = await Tesseract.recognize(dataUrl, 'eng');
+          const text = (result && result.data && result.data.text) ? result.data.text : '';
+
+          // Extract transaction reference
+          const refMatch = text.match(/(?:ref(?:erence)?|txn|transaction|trx|code|id)[\s:#-]*([A-Z0-9-]{5,20})/i);
+          const detectedRef = refMatch ? refMatch[1].trim() : '';
+
+          // Extract currency amounts (e.g. Rs. 3,000.00, NPR 4500, Amount: 3000)
+          const amountMatches = [...text.matchAll(/(?:rs\.?|npr|amount|total|paid)[\s:]*([0-9]{1,3}(?:,[0-9]{3})*(?:\.[0-9]{1,2})?|[0-9]+(?:\.[0-9]{1,2})?)/gi)];
+          let scannedTotal = 0;
+          if (amountMatches.length > 0) {
+            const nums = amountMatches
+              .map((m) => Number(String(m[1]).replace(/,/g, '')))
+              .filter((n) => Number.isFinite(n) && n >= 10 && n <= 1000000);
+            if (nums.length > 0) scannedTotal = Math.max(...nums);
+          }
+
+          if (scannedTotal > 0) {
+            applyScannedAmountSplit(scannedTotal, detectedRef);
+          } else if (ocrStatusBox) {
+            ocrStatusBox.classList.remove('hidden');
+            ocrStatusBox.textContent = detectedRef
+              ? `ℹ️ Detected Ref: ${detectedRef}. Could not read total amount—please verify amounts below.`
+              : 'ℹ️ Screenshot attached. Could not auto-detect amount—please enter amounts manually.';
+          }
+        } catch (err) {
+          if (ocrStatusBox) {
+            ocrStatusBox.classList.remove('hidden');
+            ocrStatusBox.textContent = 'ℹ️ Screenshot attached. Auto-scan unavailable—please verify amounts manually.';
+          }
+        }
+      };
+
       if (proofFileInp) {
         proofFileInp.onchange = async (e) => {
           const file = e.target.files[0];
           if (!file) return;
           const dataUrl = await compressImageFile(file, 640);
-          if (dataUrl) {
-            pendingProofDataUrl = dataUrl;
-            if (proofPreviewImg) proofPreviewImg.src = dataUrl;
-            if (proofPreviewBox) proofPreviewBox.classList.remove('hidden');
+          if (!dataUrl || dataUrl.length > 950000) {
+            showToast('Compressed receipt image is still too large for cloud upload.', 'error');
+            proofFileInp.value = '';
+            return;
           }
+          state.pendingProofDataUrl = dataUrl;
+          if (proofPreviewImg) proofPreviewImg.src = dataUrl;
+          if (proofPreviewBox) proofPreviewBox.classList.remove('hidden');
+          await scanReceiptProofOcr(dataUrl);
         };
       }
       if (proofClearBtn) {
         proofClearBtn.onclick = () => {
-          pendingProofDataUrl = '';
+          state.pendingProofDataUrl = '';
           if (proofFileInp) proofFileInp.value = '';
           if (proofPreviewBox) proofPreviewBox.classList.add('hidden');
+          if (ocrStatusBox) ocrStatusBox.classList.add('hidden');
         };
       }
 
@@ -4767,6 +4976,7 @@
             return;
           }
 
+          const proofToSave = state.pendingProofDataUrl || '';
           const ok = await runWithButtonSaving(submitBtn, (draft) => {
             draft.receipts.push({
               id: 'rec_' + Date.now(),
@@ -4783,13 +4993,14 @@
               paymentMethod,
               txRef,
               isEarlySettlement,
-              proofImage: pendingProofDataUrl || '',
+              proofImage: proofToSave,
               status: 'PENDING',
               timestampNpt: getKathmanduTimestamp()
             });
           }, 'Receipt submitted to cloud for Admin verification!');
 
           if (ok) {
+            state.pendingProofDataUrl = '';
             state.payLoanSubTab = 'pipeline';
             render();
           }
@@ -4932,6 +5143,59 @@
         };
       }
 
+      const postDocInp = document.getElementById('postDocFile');
+      const postDocPreviewBox = document.getElementById('postDocPreviewBox');
+      const postDocPreviewName = document.getElementById('postDocPreviewName');
+      const postDocClearBtn = document.getElementById('postDocClearBtn');
+
+      if (state.pendingPostAttachment && postDocPreviewBox && postDocPreviewName) {
+        postDocPreviewName.textContent = `📎 ${state.pendingPostAttachment.name}`;
+        postDocPreviewBox.classList.remove('hidden');
+      }
+
+      if (postDocInp) {
+        postDocInp.onchange = async (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          if (file.type && file.type.startsWith('image/')) {
+            const dataUrl = await compressImageFile(file, 720);
+            if (!dataUrl || dataUrl.length > 950000) {
+              showToast('Compressed image is still too large for cloud post.', 'error');
+              postDocInp.value = '';
+              return;
+            }
+            state.pendingPostAttachment = { name: file.name, type: file.type, dataUrl };
+          } else {
+            if (file.size > 700 * 1024) {
+              showToast('File too large (max 700 KB for cloud post).', 'error');
+              postDocInp.value = '';
+              return;
+            }
+            const dataUrl = await new Promise((resolve) => {
+              const reader = new FileReader();
+              reader.onload = (ev) => resolve(ev.target.result || '');
+              reader.onerror = () => resolve('');
+              reader.readAsDataURL(file);
+            });
+            if (dataUrl) {
+              state.pendingPostAttachment = { name: file.name, type: file.type || 'application/octet-stream', dataUrl };
+            }
+          }
+          if (state.pendingPostAttachment && postDocPreviewBox && postDocPreviewName) {
+            postDocPreviewName.textContent = `📎 ${state.pendingPostAttachment.name}`;
+            postDocPreviewBox.classList.remove('hidden');
+          }
+        };
+      }
+
+      if (postDocClearBtn) {
+        postDocClearBtn.onclick = () => {
+          state.pendingPostAttachment = null;
+          if (postDocInp) postDocInp.value = '';
+          if (postDocPreviewBox) postDocPreviewBox.classList.add('hidden');
+        };
+      }
+
       const postForm = document.getElementById('communityPostForm');
       if (postForm) {
         postForm.onsubmit = async (e) => {
@@ -4950,6 +5214,7 @@
             if (opt2) pollOptions.push({ id: 'opt_2', label: opt2, votes: [] });
           }
 
+          const attachmentToSave = state.pendingPostAttachment || null;
           const ok = await runWithButtonSaving(submitBtn, (draft) => {
             draft.posts.unshift({
               id: 'post_' + Date.now(),
@@ -4957,6 +5222,7 @@
               category,
               title,
               body,
+              attachment: attachmentToSave,
               reactions: { '👍': [], '🙏': [], '🎉': [] },
               pollOptions,
               comments: [],
@@ -4964,227 +5230,34 @@
             });
           }, 'Posted to Community!');
 
-          if (ok) render();
+          if (ok) {
+            state.pendingPostAttachment = null;
+            render();
+          }
         };
       }
 
-      document.querySelectorAll('[data-vote-post]').forEach((btn) => {
-        btn.onclick = async () => {
-          const pId = btn.getAttribute('data-vote-post');
-          const oId = btn.getAttribute('data-vote-opt');
-          const ok = await commitCloudMutation((draft) => {
-            const p = draft.posts.find((x) => x.id === pId);
-            if (!p || !Array.isArray(p.pollOptions)) return;
-            p.pollOptions.forEach((opt) => {
-              opt.votes = (opt.votes || []).filter((id) => id !== user.id);
-              if (opt.id === oId) opt.votes.push(user.id);
-            });
-          });
-          if (ok) render();
-        };
-      });
-
-      document.querySelectorAll('[data-react-post]').forEach((btn) => {
-        btn.onclick = async () => {
-          const pId = btn.getAttribute('data-react-post');
-          const em = btn.getAttribute('data-react-em');
-          const ok = await commitCloudMutation((draft) => {
-            const p = draft.posts.find((x) => x.id === pId);
-            if (!p) return;
-            if (!p.reactions) p.reactions = {};
-            const arr = Array.isArray(p.reactions[em]) ? p.reactions[em] : [];
-            p.reactions[em] = arr.includes(user.id) ? arr.filter((id) => id !== user.id) : [...arr, user.id];
-          });
-          if (ok) render();
-        };
-      });
-
-      document.querySelectorAll('[data-add-comment]').forEach((btn) => {
-        btn.onclick = async () => {
-          const pId = btn.getAttribute('data-add-comment');
-          const inp = document.getElementById(`commentInput_${pId}`);
-          const text = (inp?.value || '').trim();
-          if (!text) return;
-          const ok = await runWithButtonSaving(btn, (draft) => {
-            const p = draft.posts.find((x) => x.id === pId);
-            if (!p) return;
-            if (!Array.isArray(p.comments)) p.comments = [];
-            p.comments.push({ id: 'cmt_' + Date.now(), authorId: user.id, text, timestampNpt: getKathmanduTimestamp() });
-          });
-          if (ok) render();
-        };
-      });
-
-      const markReadBtn = document.getElementById('markAllReadBtn');
-      if (markReadBtn) {
-        markReadBtn.onclick = async () => {
-          const ok = await commitCloudMutation((draft) => {
-            (draft.notifications || []).forEach((n) => {
-              if (n.targetUserId === 'ALL' || n.targetUserId === user.id) {
-                if (!Array.isArray(n.readBy)) n.readBy = [];
-                if (!n.readBy.includes(user.id)) n.readBy.push(user.id);
-              }
-            });
-          }, 'All alerts marked as read.');
-          if (ok) render();
-        };
-      }
-
-      const loadMoreBtn = document.getElementById('loadMorePostsBtn');
-      if (loadMoreBtn) {
-        loadMoreBtn.onclick = () => {
-          state.communityPostsLimit = (Number(state.communityPostsLimit) || 10) + 10;
-          render();
-        };
-      }
-
-      // Home Tab Quick Actions & Pagination
-      const quickSecBtn = document.getElementById('quickSecureProfileBtn');
-      if (quickSecBtn) quickSecBtn.onclick = () => openProfileModal(user);
-
-      document.querySelectorAll('[data-infographic-slice]').forEach((el) => {
-        el.onclick = () => {
-          const slice = el.getAttribute('data-infographic-slice');
-          const summary = computeFinancialSummary();
-          const titleMap = {
-            cash: '💵 Available Cash / Liquidity',
-            normal: '🏦 Normal Loan Portfolio',
-            emergency: '⚡ Emergency Loan Portfolio'
-          };
-          const activeLoans = state.loans.filter((l) => l.status === 'DISBURSED' && (Number(l.remainingPrincipal) || 0) > 0);
-          const list =
-            slice === 'normal'
-              ? activeLoans.filter((l) => l.type !== 'EMERGENCY')
-              : slice === 'emergency'
-              ? activeLoans.filter((l) => l.type === 'EMERGENCY')
-              : [];
-          openModal(`
-            <div class="space-y-3 text-xs">
-              <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-                <h3 class="text-base font-extrabold text-slate-900">${titleMap[slice] || 'Fund Breakdown'}</h3>
-                <button onclick="closeModal()" class="text-slate-400 text-xl font-bold">&times;</button>
-              </div>
-              ${
-                slice === 'cash'
-                  ? `<div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-1.5">
-                      <div class="flex justify-between"><span>Total Member Savings:</span><b>${formatRs(summary.totalVerifiedSaving)}</b></div>
-                      <div class="flex justify-between"><span>Net Profit Pool:</span><b>+${formatRs(summary.incomePool.netProfitPool)}</b></div>
-                      <div class="flex justify-between"><span>Active Loans Out:</span><b class="text-rose-700">-${formatRs(summary.totalLoanReceivable)}</b></div>
-                      <div class="flex justify-between border-t border-emerald-200 pt-1 text-sm"><span>Available Balance:</span><b class="text-emerald-800">${formatRs(summary.availableLiquidity)}</b></div>
-                    </div>`
-                  : `<div class="space-y-2 max-h-[50vh] overflow-y-auto">
-                      ${
-                        list.length === 0
-                          ? `<p class="text-center text-slate-400 py-4">No active loans in this category.</p>`
-                          : list
-                              .map((l) => {
-                                const m = state.members.find((x) => x.id === l.memberId) || { name: 'Member' };
-                                return `<div class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200 flex justify-between items-center">
-                                  <div><p class="font-bold text-slate-900">${escapeHtml(m.name)}</p><p class="text-[10px] text-slate-500">Issued: ${escapeHtml(l.issuedDateStr || '')}</p></div>
-                                  <b class="text-indigo-800">${formatRs(l.remainingPrincipal)}</b>
-                                </div>`;
-                              })
-                              .join('')
-                      }
-                    </div>`
-              }
-            </div>
-          `);
-        };
-      });
-
-      document.querySelectorAll('[data-approve-rec]').forEach((btn) => {
-        btn.onclick = async () => {
-          const recId = btn.getAttribute('data-approve-rec');
-          const r = state.receipts.find((x) => x.id === recId);
-          if (!r) return;
-          const m = state.members.find((x) => x.id === r.memberId) || { name: 'Member' };
-          const tot =
-            (r.savingAmount || 0) +
-            (r.generalPrincipal || 0) +
-            (r.generalInterest || 0) +
-            (r.emergencyPrincipal || 0) +
-            (r.emergencyInterest || 0) +
-            (r.fineAmount || 0);
-
-          const ok = await runWithButtonSaving(btn, (draft) => {
-            const dRec = draft.receipts.find((x) => x.id === recId);
-            if (!dRec) return;
-            dRec.status = 'VERIFIED';
-            dRec.reviewedBy = user.name;
-
-            if ((Number(dRec.generalPrincipal) || 0) > 0) {
-              let remainingPay = Number(dRec.generalPrincipal) || 0;
-              const genLoans = draft.loans.filter(
-                (l) => l.memberId === dRec.memberId && l.type !== 'EMERGENCY' && l.status === 'DISBURSED' && (Number(l.remainingPrincipal) || 0) > 0
-              );
-              for (const genLoan of genLoans) {
-                if (remainingPay <= 0) break;
-                const rem = Number(genLoan.remainingPrincipal) || 0;
-                const deduct = Math.min(rem, remainingPay);
-                genLoan.remainingPrincipal = Math.max(0, rem - deduct);
-                genLoan.installmentsPaid = (genLoan.installmentsPaid || 0) + 1;
-                if (genLoan.remainingPrincipal <= 0) genLoan.status = 'SETTLED';
-                remainingPay -= deduct;
-              }
-            }
-            if ((Number(dRec.emergencyPrincipal) || 0) > 0) {
-              const emgLoan = draft.loans.find((l) => l.memberId === dRec.memberId && l.type === 'EMERGENCY' && l.status === 'DISBURSED');
-              if (emgLoan) {
-                emgLoan.remainingPrincipal = Math.max(0, (Number(emgLoan.remainingPrincipal) || 0) - Number(dRec.emergencyPrincipal));
-                emgLoan.installmentsPaid = (emgLoan.installmentsPaid || 0) + 1;
-                if (emgLoan.remainingPrincipal <= 0) emgLoan.status = 'SETTLED';
-              }
-            }
-            draft.activityLog.unshift({
-              id: 'act_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
-              category: 'RECEIPT',
-              title: `Payment verified for ${m.name}`,
-              amount: tot,
-              actor: user.name,
-              timestampNpt: getKathmanduTimestamp()
-            });
-          }, `Verified receipt for ${m.name} in cloud!`);
-          if (ok) render();
-        };
-      });
-
-      document.querySelectorAll('[data-reject-rec]').forEach((btn) => {
-        btn.onclick = async () => {
-          const recId = btn.getAttribute('data-reject-rec');
-          const ok = await runWithButtonSaving(btn, (draft) => {
-            const dRec = draft.receipts.find((x) => x.id === recId);
-            if (dRec) {
-              dRec.status = 'REJECTED';
-              dRec.reviewedBy = user.name;
-            }
-          }, 'Receipt marked rejected in cloud.');
-          if (ok) render();
-        };
-      });
-
+      // Admin Approvals: Loan Approve, Disburse & Decline
       document.querySelectorAll('[data-approve-loan]').forEach((btn) => {
         btn.onclick = async () => {
           const loanId = btn.getAttribute('data-approve-loan');
           const l = state.loans.find((x) => x.id === loanId);
           if (!l) return;
           const m = state.members.find((x) => x.id === l.memberId) || { name: 'Member' };
-
           const ok = await runWithButtonSaving(btn, (draft) => {
             const dLoan = draft.loans.find((x) => x.id === loanId);
             if (!dLoan) return;
             dLoan.status = 'APPROVED';
             dLoan.approvedBy = user.name;
-            dLoan.approvedDateStr = getCurrentBsDateStr();
             draft.activityLog.unshift({
               id: 'act_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
               category: 'LOAN_APPROVED',
-              title: `${dLoan.type} loan approved for ${m.name}`,
+              title: `Approved ${dLoan.type} loan for ${m.name}`,
               amount: dLoan.principal,
               actor: user.name,
               timestampNpt: getKathmanduTimestamp()
             });
-          }, l.type === 'EMERGENCY' ? 'Emergency loan approved in cloud!' : `Normal loan approved for Meeting Day ${state.rules.meetingDayBs}!`);
+          }, `Loan approved for ${m.name}! Ready to disburse.`);
           if (ok) render();
         };
       });
@@ -5193,32 +5266,25 @@
         btn.onclick = async () => {
           const loanId = btn.getAttribute('data-disburse-loan');
           const l = state.loans.find((x) => x.id === loanId);
-          if (!l || l.status !== 'APPROVED') return;
-          const avail = Math.max(0, Number(computeFinancialSummary().availableLiquidity) || 0);
-          if ((Number(l.principal) || 0) > avail) {
-            showToast(`Insufficient group liquidity (${formatRs(avail)}) to disburse ${formatRs(l.principal)}.`, 'error');
-            return;
-          }
+          if (!l) return;
           const m = state.members.find((x) => x.id === l.memberId) || { name: 'Member' };
-
           const ok = await runWithButtonSaving(btn, (draft) => {
             const dLoan = draft.loans.find((x) => x.id === loanId);
-            if (!dLoan || dLoan.status !== 'APPROVED') return;
+            if (!dLoan) return;
             dLoan.status = 'DISBURSED';
             dLoan.disbursedBy = user.name;
             dLoan.disbursedBsYear = draft.currentBsYear;
             dLoan.disbursedBsMonthIndex = draft.currentBsMonthIndex;
             dLoan.disbursedBsDay = draft.currentBsDay;
-            dLoan.disbursedDateStr = getCurrentBsDateStr();
             draft.activityLog.unshift({
               id: 'act_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
               category: 'LOAN_DISBURSED',
-              title: `${dLoan.type} loan disbursed to ${m.name}`,
+              title: `Disbursed ${dLoan.type} loan to ${m.name}`,
               amount: dLoan.principal,
               actor: user.name,
               timestampNpt: getKathmanduTimestamp()
             });
-          }, `${l.type} loan disbursed to ${m.name} in cloud!`);
+          }, `Loan disbursed to ${m.name}!`);
           if (ok) render();
         };
       });
@@ -5228,370 +5294,14 @@
           const loanId = btn.getAttribute('data-reject-loan');
           const ok = await runWithButtonSaving(btn, (draft) => {
             const dLoan = draft.loans.find((x) => x.id === loanId);
-            if (dLoan) dLoan.status = 'REJECTED';
-          }, 'Loan application declined in cloud.');
+            if (dLoan) {
+              dLoan.status = 'REJECTED';
+              dLoan.rejectedBy = user.name;
+            }
+          }, 'Loan request declined.');
           if (ok) render();
         };
       });
-
-      const addMemBtn = document.getElementById('openAddMemberBtn');
-      if (addMemBtn) {
-        addMemBtn.onclick = () => {
-          openModal(`
-            <div class="space-y-3 text-xs">
-              <div class="flex justify-between items-center border-b border-slate-100 pb-2">
-                <h3 class="text-base font-extrabold text-slate-900">➕ Add Cooperative Member</h3>
-                <button onclick="closeModal()" class="text-xl font-bold text-slate-400">&times;</button>
-              </div>
-              <form id="addMemberForm" class="space-y-2.5">
-                <input id="newMemName" type="text" placeholder="Full Name" class="w-full p-2.5 rounded-xl border border-slate-200 font-bold" required />
-                <input id="newMemUser" type="text" placeholder="Username (e.g. sita)" class="w-full p-2.5 rounded-xl border border-slate-200 font-bold" required />
-                <input id="newMemEmail" type="email" placeholder="Registered Gmail (for Google Sign-In)" class="w-full p-2.5 rounded-xl border border-slate-200" required />
-                <input id="newMemDob" type="text" placeholder="DOB in BS (YYYY-MM-DD, e.g. 2052-04-12)" class="w-full p-2.5 rounded-xl border border-slate-200" />
-                <p class="text-[10px] text-slate-500">Member can sign in immediately with their registered Gmail via Google Sign-In or set their PIN in Profile.</p>
-                <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white font-bold">Add Member to Firestore</button>
-              </form>
-            </div>
-          `);
-          document.getElementById('addMemberForm').onsubmit = async (e) => {
-            e.preventDefault();
-            const submitBtn = e.target.querySelector('button[type="submit"]');
-            const fullName = document.getElementById('newMemName').value.trim();
-            const uname = document.getElementById('newMemUser').value.trim().toLowerCase().replace(/^@/, '');
-            const email = document.getElementById('newMemEmail').value.trim().toLowerCase();
-            if (state.members.some((m) => m.username.toLowerCase() === uname)) {
-              showToast('Username already exists.', 'error');
-              return;
-            }
-            if (state.members.some((m) => m.active && (m.email || '').toLowerCase() === email)) {
-              showToast('This Gmail is already registered to an active member.', 'error');
-              return;
-            }
-            const dob = document.getElementById('newMemDob').value.trim();
-            const defaultPassword = 'password123';
-            try {
-              const secAppName = 'SecondaryMemberAuth';
-              const secApp = firebase.apps.find((a) => a.name === secAppName) || firebase.initializeApp(state.firebaseConfig, secAppName);
-              await secApp.auth().createUserWithEmailAndPassword(email, defaultPassword);
-              await secApp.auth().signOut();
-            } catch (authErr) {
-              if (!authErr || authErr.code !== 'auth/email-already-in-use') {
-                console.warn('Secondary auth creation note:', authErr);
-              }
-            }
-            const hashedDefaultPin = await hashPin(defaultPassword);
-            const newId = 'm_' + Date.now();
-
-            const ok = await runWithButtonSaving(submitBtn, (draft) => {
-              draft.members.push({
-                id: newId,
-                name: fullName,
-                username: uname,
-                email,
-                role: 'MEMBER',
-                pin: hashedDefaultPin,
-                dobBs: dob,
-                birthdayBs: /^\d{4}-\d{2}-\d{2}$/.test(dob) ? dob.slice(5, 10) : '',
-                avatar: '',
-                joinedBs: getCurrentBsDateStr(),
-                active: true,
-                updatedAt: Date.now()
-              });
-            }, `${fullName} added directly to Firestore!`);
-            if (ok) {
-              closeModal();
-              render();
-            }
-          };
-        };
-      }
-
-      document.querySelectorAll('[data-reset-pin-member]').forEach((btn) => {
-        btn.onclick = async () => {
-          const memberId = btn.getAttribute('data-reset-pin-member');
-          const m = state.members.find((x) => x.id === memberId);
-          if (!m) return;
-          if (!canManageTargetMember(user, m)) {
-            showToast('Co-Admin cannot reset the Primary Admin PIN.', 'error');
-            return;
-          }
-          if (m.email && typeof firebase !== 'undefined' && firebase.auth) {
-            try {
-              await firebase.auth().sendPasswordResetEmail(m.email);
-            } catch (authErr) {}
-          }
-          const newHash = await hashPin('1111');
-          const ok = await runWithButtonSaving(btn, (draft) => {
-            const target = draft.members.find((x) => x.id === memberId);
-            if (target) {
-              target.pin = newHash;
-              target.pinResetRequested = false;
-              target.failedAttempts = 0;
-              target.isLocked = false;
-              target.updatedAt = Date.now();
-            }
-          }, `${m.name}'s PIN reset & password reset email sent.`);
-          if (ok) render();
-        };
-      });
-
-      document.querySelectorAll('[data-edit-member]').forEach((btn) => {
-        btn.onclick = () => {
-          const memberId = btn.getAttribute('data-edit-member');
-          openEditMemberModal(memberId, user);
-        };
-      });
-
-      document.querySelectorAll('[data-impersonate-member]').forEach((btn) => {
-        btn.onclick = () => {
-          if (user.role !== 'ADMIN') return;
-          const memberId = btn.getAttribute('data-impersonate-member');
-          const target = state.members.find((m) => m.id === memberId && m.active);
-          if (!target) return;
-          state.adminOriginalUserId = user.id;
-          state.currentUserId = target.id;
-          state.activeTab = 'home';
-          showToast(`Testing app as ${target.name}`, 'info');
-          render();
-        };
-      });
-
-      document.querySelectorAll('[data-delete-member]').forEach((btn) => {
-        btn.onclick = () => {
-          if (user.role !== 'ADMIN') return;
-          const memberId = btn.getAttribute('data-delete-member');
-          const target = state.members.find((x) => x.id === memberId);
-          if (!target || target.id === user.id) return;
-
-          openModal(`
-            <div class="space-y-3 text-xs">
-              <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-                <h3 class="text-base font-extrabold text-rose-700">🗑️ Delete Member Account</h3>
-                <button onclick="closeModal()" class="text-slate-400 text-xl font-bold">&times;</button>
-              </div>
-              <p class="text-slate-600">Are you sure you want to permanently delete <b>${escapeHtml(target.name)}</b> (@${escapeHtml(target.username)})? This is intended for accounts created by mistake.</p>
-              <div class="grid grid-cols-2 gap-2 pt-1">
-                <button onclick="closeModal()" type="button" class="py-2.5 rounded-2xl bg-slate-100 text-slate-700 font-bold">Cancel</button>
-                <button id="confirmDeleteMemberBtn" type="button" class="py-2.5 rounded-2xl bg-rose-700 hover:bg-rose-800 text-white font-bold">Delete Permanently</button>
-              </div>
-            </div>
-          `);
-
-          document.getElementById('confirmDeleteMemberBtn').onclick = async (e) => {
-            const ok = await runWithButtonSaving(e.currentTarget, (draft) => {
-              draft.members = draft.members.filter((m) => m.id !== target.id);
-              draft.activityLog.unshift({
-                id: 'act_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
-                category: 'MEMBER_DELETED',
-                title: `Deleted member account: ${target.name}`,
-                amount: 0,
-                actor: user.name,
-                timestampNpt: getKathmanduTimestamp()
-              });
-            }, `${target.name} permanently deleted from Firestore.`);
-            if (ok) {
-              closeModal();
-              render();
-            }
-          };
-        };
-      });
-
-      document.querySelectorAll('[data-role-member]').forEach((sel) => {
-        sel.onchange = async () => {
-          if (user.role !== 'ADMIN') return;
-          const memberId = sel.getAttribute('data-role-member');
-          const nextRole = sel.value;
-          const m = state.members.find((x) => x.id === memberId);
-          if (!m) return;
-          sel.disabled = true;
-          try {
-            const ok = await commitCloudMutation((draft) => {
-              const target = draft.members.find((x) => x.id === memberId);
-              if (target) {
-                target.role = nextRole;
-                target.updatedAt = Date.now();
-              }
-            }, `Updated ${m.name}'s role to ${nextRole} in cloud.`);
-            if (ok) render();
-          } finally {
-            sel.disabled = false;
-          }
-        };
-      });
-
-      const brandingForm = document.getElementById('groupBrandingForm');
-      if (brandingForm) {
-        brandingForm.onsubmit = async (e) => {
-          e.preventDefault();
-          const submitBtn = e.target.querySelector('button[type="submit"]');
-          const nextName = document.getElementById('settingGroupName').value.trim() || state.groupName;
-          const nextSub = document.getElementById('settingGroupSubtitle').value.trim();
-          const ok = await runWithButtonSaving(submitBtn, (draft) => {
-            draft.groupName = nextName;
-            draft.groupSubtitle = nextSub;
-          }, 'Group branding saved to cloud!');
-          if (ok) render();
-        };
-      }
-
-      const logoInput = document.getElementById('groupLogoFileInput');
-      if (logoInput) {
-        logoInput.onchange = async (e) => {
-          const file = e.target.files[0];
-          if (!file) return;
-          const dataUrl = await compressImageFile(file, 240);
-          if (dataUrl) {
-            const ok = await commitCloudMutation((draft) => {
-              draft.groupLogo = dataUrl;
-            }, 'Group logo saved to cloud!');
-            if (ok) render();
-          }
-        };
-      }
-
-      const removeLogoBtn = document.getElementById('removeGroupLogoBtn');
-      if (removeLogoBtn) {
-        removeLogoBtn.onclick = async (e) => {
-          const ok = await runWithButtonSaving(e.currentTarget, (draft) => {
-            draft.groupLogo = '';
-          }, 'Group logo removed in cloud.');
-          if (ok) render();
-        };
-      }
-
-      const qrSettingsForm = document.getElementById('paymentQrSettingsForm');
-      if (qrSettingsForm) {
-        qrSettingsForm.onsubmit = async (e) => {
-          e.preventDefault();
-          const submitBtn = e.target.querySelector('button[type="submit"]');
-          const note = document.getElementById('settingPaymentQrNote').value.trim();
-          const ok = await runWithButtonSaving(submitBtn, (draft) => {
-            draft.paymentQrNote = note;
-          }, 'Payment QR details saved to cloud!');
-          if (ok) render();
-        };
-      }
-
-      const qrFileInput = document.getElementById('paymentQrFileInput');
-      if (qrFileInput) {
-        qrFileInput.onchange = async (e) => {
-          const file = e.target.files[0];
-          if (!file) return;
-          const dataUrl = await compressImageFile(file, 480);
-          if (dataUrl) {
-            const ok = await commitCloudMutation((draft) => {
-              draft.paymentQrImage = dataUrl;
-            }, 'Payment QR code uploaded to cloud!');
-            if (ok) render();
-          }
-        };
-      }
-
-      const removeQrBtn = document.getElementById('removePaymentQrBtn');
-      if (removeQrBtn) {
-        removeQrBtn.onclick = async (e) => {
-          const ok = await runWithButtonSaving(e.currentTarget, (draft) => {
-            draft.paymentQrImage = '';
-          }, 'Payment QR code removed.');
-          if (ok) render();
-        };
-      }
-
-      const rulesForm = document.getElementById('groupRulesForm');
-      if (rulesForm) {
-        rulesForm.onsubmit = async (e) => {
-          e.preventDefault();
-          const submitBtn = e.target.querySelector('button[type="submit"]');
-          const nextRules = {
-            monthlyDepositAmount: Number(document.getElementById('ruleDeposit').value) || 3000,
-            meetingDayBs: Number(document.getElementById('ruleMeetingDay').value) || 15,
-            maxGeneralLoan: Number(document.getElementById('ruleMaxGenLoan').value) || 50000,
-            maxEmergencyLoan: Number(document.getElementById('ruleMaxEmgLoan').value) || 15000,
-            generalInterestRate: Number(document.getElementById('ruleGenRate').value) || 1,
-            emergencyInterestRate: Number(document.getElementById('ruleEmgRate').value) || 2,
-            emergencyGraceDays: Number(document.getElementById('ruleGraceDays').value) || 7
-          };
-          const ok = await runWithButtonSaving(submitBtn, (draft) => {
-            draft.rules = { ...draft.rules, ...nextRules };
-          }, 'Cooperative rules updated in cloud!');
-          if (ok) render();
-        };
-      }
-
-      const advMonthBtn = document.getElementById('advanceBsMonthBtn');
-      if (advMonthBtn) {
-        advMonthBtn.onclick = async (e) => {
-          const summary = computeFinancialSummary();
-          const closedLabel = getCurrentBsMonthLabel();
-          const closedYear = state.currentBsYear;
-          const closedMonthIdx = state.currentBsMonthIndex;
-          const closureId = 'cls_' + Date.now();
-
-          const monthVerifiedReceipts = state.receipts.filter(
-            (r) =>
-              r.status === 'VERIFIED' &&
-              Number(r.bsYear) === Number(closedYear) &&
-              Number(r.bsMonthIndex) === Number(closedMonthIdx)
-          );
-
-          const memberDetails = state.members
-            .filter((m) => m.active || monthVerifiedReceipts.some((r) => r.memberId === m.id))
-            .map((m) => {
-              const mRecs = monthVerifiedReceipts.filter((r) => r.memberId === m.id);
-              const saving = mRecs.reduce((s, r) => s + (Number(r.savingAmount) || 0), 0);
-              const loanPrin = mRecs.reduce((s, r) => s + (Number(r.generalPrincipal) || 0) + (Number(r.emergencyPrincipal) || 0), 0);
-              const loanInt = mRecs.reduce((s, r) => s + (Number(r.generalInterest) || 0) + (Number(r.emergencyInterest) || 0), 0);
-              const fine = mRecs.reduce((s, r) => s + (Number(r.fineAmount) || 0), 0);
-              const total = saving + loanPrin + loanInt + fine;
-              return {
-                memberId: m.id,
-                name: m.name,
-                saving,
-                loanPrin,
-                loanInt,
-                fine,
-                total
-              };
-            });
-
-          const ok = await runWithButtonSaving(e.currentTarget, (draft) => {
-            draft.cycleClosures.unshift({
-              id: closureId,
-              type: 'MONTHLY',
-              label: closedLabel,
-              totalSaving: summary.totalVerifiedSaving,
-              totalFund: summary.totalGroupFund,
-              closedBy: user.name,
-              memberDetails,
-              timestampNpt: getKathmanduTimestamp()
-            });
-
-            draft.posts.unshift({
-              id: 'ai_close_' + Date.now(),
-              authorId: 'AI_BOT',
-              category: 'UPDATE',
-              title: `📊 Monthly Closing Report — ${closedLabel}`,
-              body: `Namaste everyone! 🙏 ${closedLabel} has been officially closed by ${user.name}.\n\n• Total Member Savings: ${formatRs(summary.totalVerifiedSaving)}\n• Total Group Fund: ${formatRs(summary.totalGroupFund)}\n• Available Balance: ${formatRs(summary.availableLiquidity)}\n\nTap below to view or download the full member-by-member transaction report as a PDF.`,
-              closureId,
-              reactions: { '👍': [], '🙏': [], '🎉': [] },
-              pollOptions: [],
-              comments: [],
-              timestampNpt: getKathmanduTimestamp()
-            });
-
-            draft.currentBsMonthIndex += 1;
-            if (draft.currentBsMonthIndex >= 12) {
-              draft.currentBsMonthIndex = 0;
-              draft.currentBsYear += 1;
-            }
-          }, `Month closed & PDF report posted to Community!`);
-          if (ok) {
-            runAutomatedBotChecks();
-            render();
-          }
-        };
-      }
 
       document.querySelectorAll('[data-view-closure]').forEach((btn) => {
         btn.onclick = () => {
