@@ -3489,8 +3489,15 @@
                               <p class="font-extrabold text-slate-900">${escapeHtml(m.name)} · ${formatRs(tot)}</p>
                               <p class="text-[10px] text-slate-500">${escapeHtml(r.paymentMethod)} · ${formatBsTimestamp(r.timestampNpt, r.bsDate)}</p>
                             </div>
-                            ${r.proofImage ? `<button data-view-proof="${r.id}" type="button" class="px-2.5 py-1 rounded-xl bg-indigo-50 text-indigo-700 font-bold text-[10px]">${t('viewProofBtn')}</button>` : ''}
+                            ${r.proofImage && isSafeDataUrl(r.proofImage) ? `<button data-view-proof="${r.id}" type="button" class="px-2.5 py-1 rounded-xl bg-indigo-50 text-indigo-700 font-bold text-[10px] shrink-0">${t('viewProofBtn')}</button>` : ''}
                           </div>
+                          ${
+                            r.proofImage && isSafeDataUrl(r.proofImage)
+                              ? `<button data-view-proof="${r.id}" type="button" class="block w-full text-left">
+                                  <img src="${escapeHtml(r.proofImage)}" alt="Uploaded Receipt Proof" class="w-full max-h-44 object-contain rounded-2xl border border-slate-200 bg-white p-1" />
+                                </button>`
+                              : ''
+                          }
                           <div class="grid grid-cols-2 gap-2">
                             <button data-approve-rec="${r.id}" type="button" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">${t('verifyBtn')}</button>
                             <button data-reject-rec="${r.id}" type="button" class="py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold">${t('rejectBtn')}</button>
@@ -3552,11 +3559,11 @@
                     ? `<span title="Verified Email" class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-sky-100 text-sky-600 text-[10px] font-extrabold shrink-0">✓</span>`
                     : '';
                   return `
-                  <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-2.5">
-                    <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-2.5 text-center">
+                    <div class="flex flex-col items-center justify-center gap-1.5 min-w-0">
                       ${avatarHtml}
-                      <div class="min-w-0 flex-1">
-                        <p class="font-extrabold text-slate-900 flex items-center gap-1 flex-wrap">
+                      <div class="min-w-0 w-full">
+                        <p class="font-extrabold text-slate-900 flex items-center justify-center gap-1 flex-wrap">
                           <span class="truncate">${escapeHtml(m.name)}</span>
                           ${verifiedBadge}
                           <span class="text-[10px] text-slate-500 font-semibold">(@${escapeHtml(m.username)})</span>
@@ -3564,7 +3571,7 @@
                         <p class="text-[10px] text-slate-500 truncate">${escapeHtml(m.email || '')} · Active</p>
                       </div>
                     </div>
-                    <div class="flex flex-wrap items-center justify-end gap-1.5 pt-2 border-t border-slate-200/60">
+                    <div class="flex flex-wrap items-center justify-center gap-1.5 pt-2 border-t border-slate-200/60">
                       ${
                         user.role === 'ADMIN' && m.id !== user.id
                           ? `<select data-role-member="${m.id}" class="p-1.5 rounded-xl border border-slate-200 bg-white text-[10px] font-bold">
@@ -4679,6 +4686,77 @@
       const aiBtn = document.getElementById('openAiBtn');
       if (aiBtn) aiBtn.onclick = () => openAiAssistantModal(user);
 
+      // Home: Quick Secure Profile & Interactive Donut Chart Slices
+      const quickProfileBtn = document.getElementById('quickSecureProfileBtn');
+      if (quickProfileBtn) {
+        quickProfileBtn.onclick = () => openProfileModal(user);
+      }
+
+      document.querySelectorAll('[data-infographic-slice]').forEach((el) => {
+        el.onclick = () => {
+          const slice = el.getAttribute('data-infographic-slice');
+          const summary = computeFinancialSummary();
+          const totalAsset = Math.max(1, Number(summary.totalGroupAsset) || 1);
+          const activeLoans = state.loans.filter((l) => l.status === 'DISBURSED' && (Number(l.remainingPrincipal) || 0) > 0);
+
+          let title = '🏛️ Fund Breakdown';
+          let amount = 0;
+          let colorClass = 'text-indigo-700';
+          let detailsHtml = '';
+
+          if (slice === 'cash') {
+            title = '💵 Available Balance (Cash / Bank)';
+            amount = summary.availableLiquidity;
+            colorClass = 'text-emerald-700';
+            detailsHtml = `
+              <div class="flex justify-between"><span>Total Group Fund:</span><b>${formatRs(summary.totalGroupFund)}</b></div>
+              <div class="flex justify-between"><span>Total Member Savings:</span><b>${formatRs(summary.totalVerifiedSaving)}</b></div>
+              <div class="flex justify-between"><span>Net Profit Pool:</span><b class="text-emerald-700">+${formatRs(summary.incomePool.netProfitPool)}</b></div>
+              <div class="flex justify-between"><span>Less Active Loans:</span><b class="text-rose-600">-${formatRs(summary.totalLoanReceivable)}</b></div>
+            `;
+          } else if (slice === 'normal') {
+            title = '🏦 Normal Loan Portfolio';
+            amount = summary.normalLoanReceivable;
+            colorClass = 'text-indigo-700';
+            const normLoans = activeLoans.filter((l) => l.type !== 'EMERGENCY');
+            detailsHtml = normLoans.length === 0
+              ? `<p class="text-slate-400 text-center py-2">No active normal loans.</p>`
+              : normLoans.map((l) => {
+                  const m = state.members.find((x) => x.id === l.memberId) || { name: 'Member' };
+                  return `<div class="flex justify-between"><span>${escapeHtml(m.name)}:</span><b>${formatRs(l.remainingPrincipal)}</b></div>`;
+                }).join('');
+          } else if (slice === 'emergency') {
+            title = '⚡ Emergency Loan Portfolio';
+            amount = summary.emergencyLoanReceivable;
+            colorClass = 'text-rose-600';
+            const emgLoans = activeLoans.filter((l) => l.type === 'EMERGENCY');
+            detailsHtml = emgLoans.length === 0
+              ? `<p class="text-slate-400 text-center py-2">No active emergency loans.</p>`
+              : emgLoans.map((l) => {
+                  const m = state.members.find((x) => x.id === l.memberId) || { name: 'Member' };
+                  return `<div class="flex justify-between"><span>${escapeHtml(m.name)}:</span><b>${formatRs(l.remainingPrincipal)}</b></div>`;
+                }).join('');
+          }
+
+          const pct = Math.round((Math.max(0, amount) / totalAsset) * 100);
+          openModal(`
+            <div class="space-y-3 text-xs">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                <h3 class="text-base font-extrabold text-slate-900">${title}</h3>
+                <button onclick="closeModal()" class="text-slate-400 text-xl font-bold">&times;</button>
+              </div>
+              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between">
+                <span class="font-bold text-slate-600">Share of Total Asset (${pct}%)</span>
+                <span class="text-base font-extrabold ${colorClass}">${formatRs(amount)}</span>
+              </div>
+              <div class="p-3 rounded-2xl bg-white border border-slate-200/80 space-y-1.5 max-h-[45vh] overflow-y-auto">
+                ${detailsHtml}
+              </div>
+            </div>
+          `);
+        };
+      });
+
       // Sub-tab Navigation (Pay/Loan, Ledger, Community, Admin)
       document.querySelectorAll('[data-paytab]').forEach((btn) => {
         btn.onclick = () => {
@@ -5245,6 +5323,89 @@
         };
       }
 
+      document.querySelectorAll('[data-vote-post]').forEach((btn) => {
+        btn.onclick = async () => {
+          const postId = btn.getAttribute('data-vote-post');
+          const optId = btn.getAttribute('data-vote-opt');
+          const ok = await runWithButtonSaving(btn, (draft) => {
+            const p = draft.posts.find((x) => x.id === postId);
+            if (!p || !Array.isArray(p.pollOptions)) return;
+            p.pollOptions.forEach((opt) => {
+              if (!Array.isArray(opt.votes)) opt.votes = [];
+              const idx = opt.votes.indexOf(user.id);
+              if (opt.id === optId) {
+                if (idx === -1) opt.votes.push(user.id);
+                else opt.votes.splice(idx, 1);
+              } else if (idx !== -1) {
+                opt.votes.splice(idx, 1);
+              }
+            });
+          });
+          if (ok) render();
+        };
+      });
+
+      document.querySelectorAll('[data-react-post]').forEach((btn) => {
+        btn.onclick = async () => {
+          const postId = btn.getAttribute('data-react-post');
+          const em = btn.getAttribute('data-react-em');
+          const ok = await runWithButtonSaving(btn, (draft) => {
+            const p = draft.posts.find((x) => x.id === postId);
+            if (!p) return;
+            if (!p.reactions || typeof p.reactions !== 'object') p.reactions = {};
+            if (!Array.isArray(p.reactions[em])) p.reactions[em] = [];
+            const idx = p.reactions[em].indexOf(user.id);
+            if (idx === -1) p.reactions[em].push(user.id);
+            else p.reactions[em].splice(idx, 1);
+          });
+          if (ok) render();
+        };
+      });
+
+      document.querySelectorAll('[data-add-comment]').forEach((btn) => {
+        btn.onclick = async () => {
+          const postId = btn.getAttribute('data-add-comment');
+          const inp = document.getElementById(`commentInput_${postId}`);
+          const text = (inp?.value || '').trim();
+          if (!text) return;
+          const ok = await runWithButtonSaving(btn, (draft) => {
+            const p = draft.posts.find((x) => x.id === postId);
+            if (!p) return;
+            if (!Array.isArray(p.comments)) p.comments = [];
+            p.comments.push({
+              id: 'cmt_' + Date.now(),
+              authorId: user.id,
+              text,
+              timestampNpt: getKathmanduTimestamp()
+            });
+          }, 'Comment added!');
+          if (ok) render();
+        };
+      });
+
+      const markAllReadBtn = document.getElementById('markAllReadBtn');
+      if (markAllReadBtn) {
+        markAllReadBtn.onclick = async () => {
+          const ok = await runWithButtonSaving(markAllReadBtn, (draft) => {
+            (draft.notifications || []).forEach((n) => {
+              if (n.targetUserId === 'ALL' || n.targetUserId === user.id) {
+                if (!Array.isArray(n.readBy)) n.readBy = [];
+                if (!n.readBy.includes(user.id)) n.readBy.push(user.id);
+              }
+            });
+          }, 'All alerts marked as read.');
+          if (ok) render();
+        };
+      }
+
+      const loadMorePostsBtn = document.getElementById('loadMorePostsBtn');
+      if (loadMorePostsBtn) {
+        loadMorePostsBtn.onclick = () => {
+          state.communityPostsLimit = (Number(state.communityPostsLimit) || 10) + 10;
+          render();
+        };
+      }
+
       // Admin Approvals: View Proof, Loan Approve, Disburse & Decline
       document.querySelectorAll('[data-view-proof]').forEach((btn) => {
         btn.onclick = () => {
@@ -5269,6 +5430,426 @@
           `);
         };
       });
+
+      document.querySelectorAll('[data-approve-rec]').forEach((btn) => {
+        btn.onclick = async () => {
+          const recId = btn.getAttribute('data-approve-rec');
+          const r = state.receipts.find((x) => x.id === recId);
+          if (!r) return;
+          const m = state.members.find((x) => x.id === r.memberId) || { name: 'Member' };
+          const tot = (Number(r.savingAmount) || 0) + (Number(r.generalPrincipal) || 0) + (Number(r.generalInterest) || 0) + (Number(r.emergencyPrincipal) || 0) + (Number(r.emergencyInterest) || 0) + (Number(r.fineAmount) || 0);
+          const ok = await runWithButtonSaving(btn, (draft) => {
+            const dRec = draft.receipts.find((x) => x.id === recId);
+            if (!dRec) return;
+            dRec.status = 'VERIFIED';
+            dRec.reviewedBy = user.name;
+            dRec.reviewedAt = getKathmanduTimestamp();
+
+            let genRemPay = Number(dRec.generalPrincipal) || 0;
+            if (genRemPay > 0) {
+              draft.loans
+                .filter((l) => l.memberId === dRec.memberId && l.type !== 'EMERGENCY' && l.status === 'DISBURSED' && l.remainingPrincipal > 0)
+                .forEach((l) => {
+                  if (genRemPay <= 0) return;
+                  const pay = Math.min(Number(l.remainingPrincipal) || 0, genRemPay);
+                  l.remainingPrincipal = Math.max(0, (Number(l.remainingPrincipal) || 0) - pay);
+                  l.installmentsPaid = (Number(l.installmentsPaid) || 0) + 1;
+                  if (l.remainingPrincipal <= 0) l.status = 'SETTLED';
+                  genRemPay -= pay;
+                });
+            }
+
+            let emgRemPay = Number(dRec.emergencyPrincipal) || 0;
+            if (emgRemPay > 0) {
+              draft.loans
+                .filter((l) => l.memberId === dRec.memberId && l.type === 'EMERGENCY' && l.status === 'DISBURSED' && l.remainingPrincipal > 0)
+                .forEach((l) => {
+                  if (emgRemPay <= 0) return;
+                  const pay = Math.min(Number(l.remainingPrincipal) || 0, emgRemPay);
+                  l.remainingPrincipal = Math.max(0, (Number(l.remainingPrincipal) || 0) - pay);
+                  l.installmentsPaid = (Number(l.installmentsPaid) || 0) + 1;
+                  if (l.remainingPrincipal <= 0) l.status = 'SETTLED';
+                  emgRemPay -= pay;
+                });
+            }
+
+            draft.activityLog.unshift({
+              id: 'act_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+              category: 'RECEIPT_VERIFIED',
+              title: `Verified payment from ${m.name}`,
+              amount: tot,
+              actor: user.name,
+              timestampNpt: getKathmanduTimestamp()
+            });
+          }, `Receipt from ${m.name} verified!`);
+          if (ok) render();
+        };
+      });
+
+      document.querySelectorAll('[data-reject-rec]').forEach((btn) => {
+        btn.onclick = async () => {
+          const recId = btn.getAttribute('data-reject-rec');
+          const ok = await runWithButtonSaving(btn, (draft) => {
+            const dRec = draft.receipts.find((x) => x.id === recId);
+            if (dRec) {
+              dRec.status = 'REJECTED';
+              dRec.reviewedBy = user.name;
+              dRec.reviewedAt = getKathmanduTimestamp();
+            }
+          }, 'Receipt rejected.');
+          if (ok) render();
+        };
+      });
+
+      // Admin Members: Add, Edit, Role, Test (Impersonate), Reset PIN, Delete
+      const addMemberBtn = document.getElementById('openAddMemberBtn');
+      if (addMemberBtn) {
+        addMemberBtn.onclick = () => {
+          openModal(`
+            <div class="space-y-3 text-xs">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                <h3 class="text-base font-extrabold text-slate-900">➕ Add New Member</h3>
+                <button onclick="closeModal()" class="text-slate-400 text-xl font-bold">&times;</button>
+              </div>
+              <form id="addMemberForm" class="space-y-2.5">
+                <div>
+                  <label class="font-bold text-slate-600">Full Name</label>
+                  <input id="addMemName" type="text" placeholder="e.g. Sita Sharma" class="w-full mt-1 p-2.5 rounded-xl border border-slate-200 font-bold" required />
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="font-bold text-slate-600">Username</label>
+                    <input id="addMemUser" type="text" placeholder="sita" class="w-full mt-1 p-2.5 rounded-xl border border-slate-200 font-bold" required />
+                  </div>
+                  <div>
+                    <label class="font-bold text-slate-600">Phone</label>
+                    <input id="addMemPhone" type="text" placeholder="98..." class="w-full mt-1 p-2.5 rounded-xl border border-slate-200" />
+                  </div>
+                </div>
+                <div>
+                  <label class="font-bold text-slate-600">Registered Gmail (for Google Sign-In)</label>
+                  <input id="addMemEmail" type="email" placeholder="sita@gmail.com" class="w-full mt-1 p-2.5 rounded-xl border border-slate-200" required />
+                </div>
+                <div>
+                  <label class="font-bold text-slate-600">Role</label>
+                  <select id="addMemRole" class="w-full mt-1 p-2.5 rounded-xl border border-slate-200 font-bold">
+                    <option value="MEMBER">MEMBER</option>
+                    ${user.role === 'ADMIN' ? '<option value="CO_ADMIN">CO_ADMIN</option>' : ''}
+                  </select>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#5b21b6] to-[#6d28d9] text-white font-bold">Add Member to Cloud</button>
+              </form>
+            </div>
+          `);
+
+          document.getElementById('addMemberForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            const name = document.getElementById('addMemName').value.trim();
+            const username = document.getElementById('addMemUser').value.trim().toLowerCase().replace(/^@/, '');
+            const phone = document.getElementById('addMemPhone').value.trim();
+            const email = document.getElementById('addMemEmail').value.trim().toLowerCase();
+            const role = document.getElementById('addMemRole').value || 'MEMBER';
+
+            if (!name || !username || !email) {
+              showToast('Name, username, and Gmail are required.', 'error');
+              return;
+            }
+            if (state.members.some((m) => m.username.toLowerCase() === username)) {
+              showToast('Username already exists.', 'error');
+              return;
+            }
+            if (state.members.some((m) => m.active && (m.email || '').toLowerCase() === email)) {
+              showToast('This Gmail is already registered to an active member.', 'error');
+              return;
+            }
+
+            const defaultHash = await hashPin('1111');
+            const ok = await runWithButtonSaving(submitBtn, (draft) => {
+              draft.members.push({
+                id: 'm_' + Date.now(),
+                name,
+                username,
+                email,
+                phone,
+                role,
+                pin: defaultHash,
+                dobBs: '',
+                birthdayBs: '',
+                avatar: '',
+                joinedBs: getCurrentBsDateStr(),
+                active: true,
+                updatedAt: Date.now()
+              });
+            }, `${name} added to cooperative!`);
+
+            if (ok) {
+              closeModal();
+              render();
+            }
+          };
+        };
+      }
+
+      document.querySelectorAll('[data-edit-member]').forEach((btn) => {
+        btn.onclick = () => openEditMemberModal(btn.getAttribute('data-edit-member'), user);
+      });
+
+      document.querySelectorAll('[data-role-member]').forEach((sel) => {
+        sel.onchange = async () => {
+          const mId = sel.getAttribute('data-role-member');
+          const nextRole = sel.value;
+          const ok = await commitCloudMutation((draft) => {
+            const m = draft.members.find((x) => x.id === mId);
+            if (m) {
+              m.role = nextRole;
+              m.updatedAt = Date.now();
+            }
+          }, `Member role updated to ${nextRole}.`);
+          if (ok) render();
+        };
+      });
+
+      document.querySelectorAll('[data-impersonate-member]').forEach((btn) => {
+        btn.onclick = () => {
+          const mId = btn.getAttribute('data-impersonate-member');
+          const target = state.members.find((m) => m.id === mId && m.active);
+          if (!target) return;
+          state.adminOriginalUserId = user.id;
+          state.currentUserId = target.id;
+          state.activeTab = 'home';
+          showToast(`Testing as ${target.name} (${target.role})`, 'info');
+          render();
+        };
+      });
+
+      document.querySelectorAll('[data-reset-pin-member]').forEach((btn) => {
+        btn.onclick = async () => {
+          const mId = btn.getAttribute('data-reset-pin-member');
+          const target = state.members.find((m) => m.id === mId);
+          if (!target) return;
+          const defaultHash = await hashPin('1111');
+          if (target.email && typeof firebase !== 'undefined' && firebase.auth) {
+            try { await firebase.auth().sendPasswordResetEmail(target.email); } catch (e) {}
+          }
+          const ok = await runWithButtonSaving(btn, (draft) => {
+            const m = draft.members.find((x) => x.id === mId);
+            if (m) {
+              m.pin = defaultHash;
+              m.pinResetRequested = false;
+              m.failedAttempts = 0;
+              m.isLocked = false;
+              m.updatedAt = Date.now();
+            }
+          }, `${target.name}'s PIN reset.`);
+          if (ok) render();
+        };
+      });
+
+      document.querySelectorAll('[data-delete-member]').forEach((btn) => {
+        btn.onclick = () => {
+          const mId = btn.getAttribute('data-delete-member');
+          const target = state.members.find((m) => m.id === mId);
+          if (!target) return;
+          openModal(`
+            <div class="space-y-3 text-xs">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                <h3 class="text-base font-extrabold text-rose-700">🗑️ Remove Member</h3>
+                <button onclick="closeModal()" class="text-slate-400 text-xl font-bold">&times;</button>
+              </div>
+              <p class="text-slate-600">Are you sure you want to remove <b>${escapeHtml(target.name)}</b> (@${escapeHtml(target.username)}) from active members?</p>
+              <button id="confirmDeleteMemBtn" type="button" class="w-full py-3 rounded-2xl bg-rose-700 hover:bg-rose-800 text-white font-bold">Confirm Remove</button>
+            </div>
+          `);
+          document.getElementById('confirmDeleteMemBtn').onclick = async (e) => {
+            const ok = await runWithButtonSaving(e.currentTarget, (draft) => {
+              draft.members = draft.members.filter((m) => m.id !== mId);
+            }, `${target.name} removed.`);
+            if (ok) {
+              closeModal();
+              render();
+            }
+          };
+        };
+      });
+
+      // Admin Settings: Group Branding
+      const brandingForm = document.getElementById('groupBrandingForm');
+      if (brandingForm) {
+        brandingForm.onsubmit = async (e) => {
+          e.preventDefault();
+          const submitBtn = e.target.querySelector('button[type="submit"]');
+          const nextName = document.getElementById('settingGroupName').value.trim();
+          const nextSub = document.getElementById('settingGroupSubtitle').value.trim();
+          if (!nextName) return;
+          const ok = await runWithButtonSaving(submitBtn, (draft) => {
+            draft.groupName = nextName;
+            draft.groupSubtitle = nextSub;
+          }, 'Group branding saved to cloud!');
+          if (ok) render();
+        };
+      }
+
+      const logoInp = document.getElementById('groupLogoFileInput');
+      if (logoInp) {
+        logoInp.onchange = async (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const dataUrl = await compressImageFile(file, 256);
+          if (dataUrl) {
+            const ok = await commitCloudMutation((draft) => {
+              draft.groupLogo = dataUrl;
+            }, 'Group logo updated!');
+            if (ok) {
+              syncPwaManifestAndIcons();
+              render();
+            }
+          }
+        };
+      }
+
+      const removeLogoBtn = document.getElementById('removeGroupLogoBtn');
+      if (removeLogoBtn) {
+        removeLogoBtn.onclick = async () => {
+          const ok = await runWithButtonSaving(removeLogoBtn, (draft) => {
+            draft.groupLogo = '';
+          }, 'Group logo removed.');
+          if (ok) {
+            syncPwaManifestAndIcons();
+            render();
+          }
+        };
+      }
+
+      // Admin Settings: Payment QR & Bank Details
+      const qrFileInp = document.getElementById('paymentQrFileInput');
+      if (qrFileInp) {
+        qrFileInp.onchange = async (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const dataUrl = await compressImageFile(file, 480);
+          if (!dataUrl || dataUrl.length > 750000) {
+            showToast('QR image is too large for cloud storage.', 'error');
+            qrFileInp.value = '';
+            return;
+          }
+          const ok = await commitCloudMutation((draft) => {
+            draft.paymentQrImage = dataUrl;
+          }, 'Payment QR code uploaded!');
+          if (ok) render();
+        };
+      }
+
+      const removeQrBtn = document.getElementById('removePaymentQrBtn');
+      if (removeQrBtn) {
+        removeQrBtn.onclick = async () => {
+          const ok = await runWithButtonSaving(removeQrBtn, (draft) => {
+            draft.paymentQrImage = '';
+          }, 'Payment QR code removed.');
+          if (ok) render();
+        };
+      }
+
+      const qrForm = document.getElementById('paymentQrSettingsForm');
+      if (qrForm) {
+        qrForm.onsubmit = async (e) => {
+          e.preventDefault();
+          const submitBtn = e.target.querySelector('button[type="submit"]');
+          const note = (document.getElementById('settingPaymentQrNote')?.value || '').trim();
+          const ok = await runWithButtonSaving(submitBtn, (draft) => {
+            draft.paymentQrNote = note;
+          }, 'Payment QR & bank details saved!');
+          if (ok) render();
+        };
+      }
+
+      // Admin Settings: Cooperative Rules
+      const rulesForm = document.getElementById('groupRulesForm');
+      if (rulesForm) {
+        rulesForm.onsubmit = async (e) => {
+          e.preventDefault();
+          const submitBtn = e.target.querySelector('button[type="submit"]');
+          const monthlyDepositAmount = Math.max(100, Number(document.getElementById('ruleDeposit')?.value) || 3000);
+          const meetingDayBs = Math.max(1, Math.min(32, Number(document.getElementById('ruleMeetingDay')?.value) || 15));
+          const maxGeneralLoan = Math.max(1000, Number(document.getElementById('ruleMaxGenLoan')?.value) || 50000);
+          const maxEmergencyLoan = Math.max(500, Number(document.getElementById('ruleMaxEmgLoan')?.value) || 15000);
+          const generalInterestRate = Math.max(0, Number(document.getElementById('ruleGenRate')?.value) || 1);
+          const emergencyInterestRate = Math.max(0, Number(document.getElementById('ruleEmgRate')?.value) || 2);
+          const emergencyGraceDays = Math.max(0, Number(document.getElementById('ruleGraceDays')?.value) || 7);
+
+          const ok = await runWithButtonSaving(submitBtn, (draft) => {
+            draft.rules = {
+              ...draft.rules,
+              monthlyDepositAmount,
+              meetingDayBs,
+              maxGeneralLoan,
+              maxEmergencyLoan,
+              generalInterestRate,
+              emergencyInterestRate,
+              emergencyGraceDays
+            };
+          }, 'Cooperative rules saved to cloud!');
+          if (ok) render();
+        };
+      }
+
+      // Admin Settings: Close Month
+      const advanceMonthBtn = document.getElementById('advanceBsMonthBtn');
+      if (advanceMonthBtn) {
+        advanceMonthBtn.onclick = async (e) => {
+          const summary = computeFinancialSummary();
+          const curLabel = getCurrentBsMonthLabel();
+          const curYear = Number(state.currentBsYear);
+          const curMonthIdx = Number(state.currentBsMonthIndex);
+
+          const memberDetails = state.members
+            .filter((m) => m.active)
+            .map((m) => {
+              const mRecs = state.receipts.filter(
+                (r) =>
+                  r.memberId === m.id &&
+                  r.status === 'VERIFIED' &&
+                  Number(r.bsYear) === curYear &&
+                  Number(r.bsMonthIndex) === curMonthIdx
+              );
+              const saving = mRecs.reduce((s, r) => s + (Number(r.savingAmount) || 0), 0);
+              const loanPrin = mRecs.reduce((s, r) => s + (Number(r.generalPrincipal) || 0) + (Number(r.emergencyPrincipal) || 0), 0);
+              const loanInt = mRecs.reduce((s, r) => s + (Number(r.generalInterest) || 0) + (Number(r.emergencyInterest) || 0), 0);
+              const fine = mRecs.reduce((s, r) => s + (Number(r.fineAmount) || 0), 0);
+              return {
+                memberId: m.id,
+                name: m.name,
+                saving,
+                loanPrin,
+                loanInt,
+                fine,
+                total: saving + loanPrin + loanInt + fine
+              };
+            });
+
+          const ok = await runWithButtonSaving(e.currentTarget, (draft) => {
+            draft.cycleClosures.unshift({
+              id: 'mclose_' + Date.now(),
+              type: 'MONTHLY',
+              label: curLabel,
+              totalSaving: summary.totalVerifiedSaving,
+              totalFund: summary.totalGroupFund,
+              memberDetails,
+              closedBy: user.name,
+              timestampNpt: getKathmanduTimestamp()
+            });
+            draft.activityLog.unshift({
+              id: 'act_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+              category: 'MONTH_CLOSED',
+              title: `Closed monthly cycle: ${curLabel}`,
+              amount: summary.totalGroupFund,
+              actor: user.name,
+              timestampNpt: getKathmanduTimestamp()
+            });
+          }, `${curLabel} closed & archived in cloud!`);
+          if (ok) render();
+        };
+      }
 
       document.querySelectorAll('[data-approve-loan]').forEach((btn) => {
         btn.onclick = async () => {
